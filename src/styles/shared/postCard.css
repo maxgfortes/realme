@@ -376,6 +376,10 @@
   font-size: var(--font-size-14);
 }
 
+.post-action-btn span:first-child {
+    display: none;
+}
+
 .carrossel-container {
   position: relative;
 }
