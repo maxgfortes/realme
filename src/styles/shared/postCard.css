@@ -376,9 +376,10 @@
   font-size: var(--font-size-14);
 }
 
+/*
 .post-action-btn:first-of-type span {
     display: none;
-}
+}*/
 
 .carrossel-container {
   position: relative;
