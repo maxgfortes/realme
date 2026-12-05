@@ -376,7 +376,7 @@
   font-size: var(--font-size-14);
 }
 
-.post-action-btn span:first-child {
+.post-action-btn:first-of-type span {
     display: none;
 }
 
