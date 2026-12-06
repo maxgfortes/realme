@@ -460,3 +460,13 @@ html.has-unread-notif .top-btn2::after {
   height: 50px;
   width: 50px;
 }
+
+
+.logo-mobile.xmas {
+  color: transparent;
+  font-size: 0;
+  height: 28px;
+  background-image: url("/public/img/RealMeHolidaysLogo.png");
+  background-position: center;
+  background-repeat: no-repeat;
+}
