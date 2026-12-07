@@ -4,6 +4,7 @@ import "/src/shared/desktopAlert.js";
 import "/src/shared/push.js";
 
 import "/src/js/pages/feed/utils/greeting.js";
+import "/src/js/pages/feed/utils/serverEvent.js";
 import"/src/shared/directDot.js";
 import"/src/shared/ntDot.js";
 import"/src/shared/events/openEvent.js";
