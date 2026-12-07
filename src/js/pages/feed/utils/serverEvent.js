@@ -1,3 +1,5 @@
+import { db } from "../../../../config/config.js";
+
 import {
     doc,
     getDoc
