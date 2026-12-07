@@ -1,3 +1,4 @@
+
 import { db } from "../../../../config/config.js";
 
 import {
@@ -7,25 +8,62 @@ import {
 
 const logo = document.getElementById("logo");
 
-async function checkServerEvents() {
-    const docRef = doc(db, "specialEvents", "christmas");
-    const docSnap = await getDoc(docRef);
+const specialEvent = "specialEvents_christmas";
+const cacheDuration= 1000 * 60 * 120;
 
-    if (!docSnap.exists()) return;
+function applyEvent(data) {
+    const now = Date.now();
 
-    const data = docSnap.data();
-    const now = new Date();
-
-    const startDate = data.startDate.toDate();
-    const endDate = data.endDate.toDate();
+    const startDate = new Date(data.startDate);
+    const endDate = new Date(data.endDate);
 
     if (now >= startDate && now <= endDate) {
-        renderCustomLogo();
+        logo.classList.add("xmas");
+    } else {
+        logo.classList.remove("xmas");
     }
 }
 
-function renderCustomLogo() {
-    logo.classList.add("xmas");
+
+function loadCache() {
+    try {
+        const cached = localStorage.getItem(specialEvent);
+
+        if (!cached) return;
+
+        const { data } = JSON.parse(cached);
+
+        applyEvent(data);
+    } catch (error) {
+        console.warn(error);
+    }
 }
 
-checkServerEvents();
+async function updateEvents() {
+    try {
+        const docRef = doc(db, "specialEvents", "christmas");
+        const docSnap = await getDoc(docRef);
+
+        if (!docSnap.exists()) return;
+
+        const data = docSnap.data();
+
+        const formattedData = {
+            startDate: data.startDate.toDate().toISOString(),
+            endDate: data.endDate.toDate().toISOString()
+        };
+
+        localStorage.setItem(specialEvent, JSON.stringify({
+            data: formattedData,
+            updatedAt: Date.now()
+        }));
+
+        applyEvent(formattedData);
+
+    } catch (error) {
+        console.warn("Não foi possível atualizar os eventos:", error);
+    }
+}
+
+loadCache();
+updateEvents();
