@@ -1,3 +1,8 @@
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 const logo = document.getElementById("logo");
 
 async function checkServerEvents() {
