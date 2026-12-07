@@ -215,7 +215,7 @@
 }
 
 .post-content-media {
-  padding: 0 var(--space-10);
+  padding: 0 var(--space-4);
   width: 100%;
 }
 
@@ -234,8 +234,8 @@
     overflow-x:auto;
     scroll-snap-type:x mandatory;
     scrollbar-width:none;
-    gap: var(--space-10);
-    padding: 0 var(--space-10);
+    gap: var(--space-8);
+    padding: 0 var(--space-4);
 }
 
 .carousel-track .img-card{
