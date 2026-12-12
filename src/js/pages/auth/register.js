@@ -11,92 +11,64 @@ const FUNCTION_URL = IS_LOCAL
     ? "http://127.0.0.1:5001/ifriendmatch/southamerica-east1/createAccount"
     : "https://southamerica-east1-ifriendmatch.cloudfunctions.net/createAccount";
 
-const form =
-    document.querySelector(".form-area");
+const form = document.querySelector(".form-area");
+const steps = [...document.querySelectorAll(".step")];
+const tracks = [...document.querySelectorAll(".step-track")];
+const loadingOverlay = document.getElementById("loadingOverlay");
 
-const nextBtn =
-    document.getElementById("nextBtn");
+const inputEmail = document.getElementById("inputEmail");
+const inputPassword = document.getElementById("inputPassword");
+const inputName = document.getElementById("nome");
+const inputSurname = document.getElementById("sobrenome");
+const inputUsername = document.getElementById("usuario");
+const inputBirthDate = document.getElementById("nascimento");
+const inputGender = document.getElementById("genero");
 
-const backBtn =
-    document.getElementById("backBtn");
+const genderBtns = document.querySelectorAll(".gender-btn");
 
-const createAccountBtn =
-    document.querySelector(".create-btn");
-
-const tabOne =
-    document.getElementById("tabOne");
-
-const tabTwo =
-    document.getElementById("tabTwo");
-
-const inputEmail =
-    document.getElementById("inputEmail");
-
-const inputPassword =
-    document.getElementById("inputPassword");
-
-const inputName =
-    document.getElementById("nome");
-
-const inputSurname =
-    document.getElementById("sobrenome");
-
-const inputUsername =
-    document.getElementById("usuario");
-
-const inputBirthDate =
-    document.getElementById("nascimento");
-
-const inputGender =
-    document.getElementById("genero");
-
-const errorMessageArea =
-    document.getElementById("errorMessageArea");
-
-const errorMessage =
-    document.getElementById("errorMessage");
+const errorMessageArea = document.getElementById("errorMessageArea");
+const errorMessage = document.getElementById("errorMessage");
 
 let creatingAccount = false;
+let currentStep = 0;
+let errorTimeout = null;
+let redirecting = false;
 
-function openNextStep() {
-    tabOne.classList.add("active");
-    tabTwo.classList.add("active");
-}
+function goToStep(index) {
+    currentStep = index;
 
-function backStep() {
-    tabOne.classList.remove("active");
-    tabTwo.classList.remove("active");
+    if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+    }
+
+    steps.forEach((step, i) => {
+        step.classList.toggle("active", i === index);
+        step.classList.toggle("passed", i < index);
+        step.inert = i !== index;
+    });
+
+    tracks.forEach((track, i) => {
+        track.classList.toggle("complete", i < index);
+    });
 }
 
 function validateEmail() {
-    const emailRegex =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    return emailRegex.test(
-        inputEmail.value.trim()
-    );
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(inputEmail.value.trim());
 }
 
 function validatePassword() {
-    const passwordRegex =
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,128}$/;
-
-    return passwordRegex.test(
-        inputPassword.value
-    );
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,128}$/;
+    return passwordRegex.test(inputPassword.value);
 }
 
 function validateName(name) {
-    const nameRegex =
-        /^[A-Za-zÀ-ÿ\s'-]{2,40}$/;
-
+    const nameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,40}$/;
     return nameRegex.test(name);
 }
 
 function validateUsername(username) {
-    const usernameRegex =
-        /^[a-z0-9_]{3,20}$/;
-
+    const usernameRegex = /^[a-z0-9_]{3,20}$/;
     return usernameRegex.test(username);
 }
 
@@ -105,33 +77,19 @@ function validateBirthDate(date) {
         return false;
     }
 
-    const birthDate =
-        new Date(`${date}T00:00:00`);
+    const birthDate = new Date(`${date}T00:00:00`);
+    const today = new Date();
 
-    const today =
-        new Date();
-
-    if (
-        Number.isNaN(birthDate.getTime()) ||
-        birthDate > today
-    ) {
+    if (Number.isNaN(birthDate.getTime()) || birthDate > today) {
         return false;
     }
 
-    let age =
-        today.getFullYear() -
-        birthDate.getFullYear();
-
-    const monthDifference =
-        today.getMonth() -
-        birthDate.getMonth();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDifference = today.getMonth() - birthDate.getMonth();
 
     if (
         monthDifference < 0 ||
-        (
-            monthDifference === 0 &&
-            today.getDate() < birthDate.getDate()
-        )
+        (monthDifference === 0 && today.getDate() < birthDate.getDate())
     ) {
         age--;
     }
@@ -141,60 +99,117 @@ function validateBirthDate(date) {
 
 function showError(message) {
     errorMessageArea.classList.add("active");
+    errorMessage.textContent = message;
 
-    errorMessage.textContent =
-        message;
+    clearTimeout(errorTimeout);
 
-    setTimeout(() => {
-        errorMessageArea.classList.remove(
-            "active"
-        );
+    errorTimeout = setTimeout(() => {
+        errorMessageArea.classList.remove("active");
     }, 6000);
 }
 
 function showLoading(loading) {
     creatingAccount = loading;
 
-    if (createAccountBtn) {
-        createAccountBtn.disabled =
-            loading;
-    }
+    loadingOverlay.classList.toggle("active", loading);
 }
 
-function validateOpenTab() {
-    const email =
-        inputEmail.value.trim();
-
-    const password =
-        inputPassword.value;
-
-    if (
-        email === "" ||
-        password === ""
-    ) {
+function validateStepOne() {
+    if (inputEmail.value.trim() === "" || inputPassword.value === "") {
         showError(t("auth.fillAll"));
-
-        return;
+        return false;
     }
 
     if (!validateEmail()) {
         showError(t("auth.validEmail"));
-
-        return;
+        return false;
     }
 
     if (!validatePassword()) {
         showError(t("auth.passwordRules"));
+        return false;
+    }
 
+    return true;
+}
+
+function validateStepTwo() {
+    const name = inputName.value.trim();
+    const surname = inputSurname.value.trim();
+    const username = inputUsername.value.trim().toLowerCase();
+
+    if (name === "" || surname === "" || username === "") {
+        showError(t("auth.fillAll"));
+        return false;
+    }
+
+    if (!validateName(name)) {
+        showError(t("auth.firstName"));
+        return false;
+    }
+
+    if (!validateName(surname)) {
+        showError(t("auth.lastName"));
+        return false;
+    }
+
+    if (!validateUsername(username)) {
+        showError(t("auth.usernameRules"));
+        return false;
+    }
+
+    return true;
+}
+
+function validateStepThree() {
+    const birthDate = inputBirthDate.value;
+
+    if (birthDate === "") {
+        showError(t("auth.fillAll"));
+        return false;
+    }
+
+    if (!validateBirthDate(birthDate)) {
+        showError(t("auth.minAge"));
+        return false;
+    }
+
+    return true;
+}
+
+function validateStepFour() {
+    if (inputGender.value === "") {
+        showError(t("auth.fillAll"));
+        return false;
+    }
+
+    return true;
+}
+
+const stepValidators = [
+    validateStepOne,
+    validateStepTwo,
+    validateStepThree,
+    validateStepFour
+];
+
+function nextStep() {
+    if (!stepValidators[currentStep]()) {
         return;
     }
 
-    openNextStep();
+    if (currentStep < steps.length - 1) {
+        goToStep(currentStep + 1);
+    }
 }
 
-async function createAccount(event) {
+function previousStep() {
+    if (currentStep > 0) {
+        goToStep(currentStep - 1);
+    }
+}
 
-    event.preventDefault();
+async function createAccount() {
 
     if (creatingAccount) {
         return;
@@ -390,6 +405,7 @@ async function createAccount(event) {
             email,
             password
         );
+        redirecting = true;
         window.location.href = nextPage();
 
     } catch (error) {
@@ -403,21 +419,54 @@ async function createAccount(event) {
 
     } finally {
 
-        showLoading(false);
+        if (!redirecting) {
+            showLoading(false);
+        }
     }
 }
 
-nextBtn.addEventListener(
-    "click",
-    validateOpenTab
-);
+document.querySelectorAll("[data-next]").forEach((btn) => {
+    btn.addEventListener("click", nextStep);
+});
 
-backBtn.addEventListener(
-    "click",
-    backStep
-);
+document.querySelectorAll("[data-back]").forEach((btn) => {
+    btn.addEventListener("click", previousStep);
+});
 
-form.addEventListener(
-    "submit",
-    createAccount
-);
+genderBtns.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+        if (creatingAccount) {
+            return;
+        }
+
+        inputGender.value = btn.dataset.gender;
+
+        genderBtns.forEach((other) => {
+            other.classList.toggle("selected", other === btn);
+        });
+
+        const lastTrack = tracks[tracks.length - 1];
+        lastTrack.classList.add("complete");
+
+        await createAccount();
+
+        if (!redirecting) {
+            lastTrack.classList.remove("complete");
+            inputGender.value = "";
+
+            genderBtns.forEach((other) => {
+                other.classList.remove("selected");
+            });
+        }
+    });
+});
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (currentStep < steps.length - 1) {
+        nextStep();
+    }
+});
+
+goToStep(0);
