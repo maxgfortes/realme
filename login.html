@@ -50,12 +50,6 @@
 </head>
 
 <body>
-  <div class="auth-art-area">
-    <div class="auth-art">
-      <img src="../public/img/conections.png" alt="RealMe">
-    </div>
-  </div>
-
   <div class="main">
     <div class="error-message-area" id="errorMessageArea">
       <div class="error-message" id="errorMessage"></div>
@@ -63,50 +57,24 @@
 
     <div class="step1">
       <div class="create-area">
-
-        <div class="info-area1">
-          <div class="logo-area">
-            <p data-i18n-html="login.entre_no_realme">Entre no <span>RealMe</span></p>
-          </div>
-
-          <div class="page-title" data-i18n="login.bem_vindo_de_volta_entre">
-            Bem-vindo de volta! Entre para continuar na sua conta do RealMe.
-          </div>
+        <div class="logo-area">
+          <div class="logo">RealMe</div>
         </div>
-
         <form>
           <div class="inputs-area">
-
-            <div class="input">
-              <label for="inputEmail" data-i18n="common.e_mail">E-mail</label>
-              <input
-                type="email"
-                id="inputEmail"
-                name="email"
-                placeholder="Seu e-mail" data-i18n-attr="placeholder:login.seu_e_mail"/>
-            </div>
-
-            <div class="input">
-              <label for="inputPassword" data-i18n="common.senha">Senha</label>
-              <input
-                type="password"
-                id="inputPassword"
-                name="senha"
-                placeholder="Sua senha" data-i18n-attr="placeholder:login.sua_senha"/>
-            </div>
-
+            <input class="input" type="email" id="inputEmail" name="email" placeholder="Seu e-mail" data-i18n-attr="placeholder:login.seu_e_mail"/>
+            <input class="input" type="password" id="inputPassword" name="senha" placeholder="Sua senha" data-i18n-attr="placeholder:login.sua_senha"/>
           </div>
-
           <div class="btn-area">
-            <button id="loginBtn" type="submit" data-i18n="common.entrar">Entrar</button>
+            <button class="login-btn" id="loginBtn" type="submit" data-i18n="common.entrar">Entrar</button>
           </div>
         </form>
       </div>
 
       <div class="more" data-language-slot>
         <div class="forgot-password">
-          <button type="button" id="forgetPassword" data-i18n="login.esqueceu_sua_senha">
-            Esqueceu sua senha?
+          <button class="forgot-password-btn" type="button" id="forgetPassword">
+            <p data-i18n="login.esqueceu_sua_senha">Esqueci minha senha</p>
           </button>
         </div>
 

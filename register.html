@@ -6,16 +6,15 @@
   <script src="/src/i18n/i18n-boot.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
   <title>RealMe</title>
-  <link rel="icon" href="./src/icon/icon.png" type="image/png" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <meta name="theme-color" content="0f0f0f0" />
+  <link rel="icon" href="../public/img/icon.png" type="image/png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f0f0f">
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="apple-touch-icon" href="./src/icon/icon.png" />
-  <link rel="stylesheet" href="./src/styles/pages/auth/register.css" />
   <link rel="stylesheet" href="./src/styles/shared/root.css" />
-  <link rel="stylesheet" href="./src/styles/shared/base.css"/>
+  <link rel="stylesheet" href="./src/styles/shared/base.css" />
+  <link rel="stylesheet" href="./src/styles/pages/auth/register.css" />
   <meta name="screen-orientation" content="portrait">
   <meta name="x5-orientation" content="portrait">
 
@@ -49,168 +48,156 @@
 </head>
 
 <body>
-
-<div class="auth-art-area">
-  <div class="auth-art">
-    <img src="./public/img/conections.png">
-  </div>
-</div>
-
-<div class="register-body">
-  <div class="error-message-area" id="errorMessageArea">
-    <div class="error-message" id="errorMessage"></div>
-  </div>
-
-  <form class="form-area">
-
-    <div class="step1" id="tabOne">
-      <div class="create-area">
-
-        <div class="info-area1">
-          <div class="logo-area">
-            <p data-i18n-html="register.crie_sua_conta_no_realme">Crie sua conta no <span>RealMe</span></p>
-          </div>
-
-          <div class="page-title" data-i18n="register.crie_sua_conta_no_realme_2">
-            Crie sua conta no RealMe e conecte-se com seus amigos por perto
-          </div>
-        </div>
-
-        <div class="inputs-area">
-
-          <div class="input">
-            <label for="email" data-i18n="common.e_mail">E-mail</label>
-            <input
-              type="text"
-              id="inputEmail"
-              name="email"
-              placeholder="email@exemplo.com"
-              required data-i18n-attr="placeholder:register.email_exemplo_com"/>
-          </div>
-
-          <div class="input">
-            <label for="password" data-i18n="common.senha">Senha</label>
-            <input
-              type="password"
-              id="inputPassword"
-              name="password"
-              placeholder="Crie uma senha"
-              required
-              minlength="6" data-i18n-attr="placeholder:register.crie_uma_senha"/>
-          </div>
-
-        </div>
-
-        <div class="btn-area">
-          <button type="button" id="nextBtn" class="continuar-btn" data-i18n="register.continuar">
-            Continuar
-          </button>
-        </div>
-
-      </div>
-
-      <div class="more" data-language-slot>
-        <div class="alert1" data-i18n-html="register.ja_tem_uma_conta_entrar">
-          Já tem uma conta?
-          <a href="./login.html">Entrar</a>
-        </div>
-      </div>
+  <div class="main">
+    <div class="error-message-area" id="errorMessageArea">
+      <div class="error-message" id="errorMessage"></div>
     </div>
 
-    <div class="step2" id="tabTwo">
+    <form class="form-area" novalidate>
 
-      <div class="nav-top">
-        <button type="button" id="backBtn" class="voltar">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 511.93">
-            <path d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/>
-          </svg>
-          <span data-i18n="register.voltar">Voltar</span>
-        </button>
+      <div class="step-tracker-area">
+        <div class="step-tracker">
+          <div class="step-track"></div>
+          <div class="step-track"></div>
+          <div class="step-track"></div>
+          <div class="step-track"></div>
+        </div>
       </div>
 
-      <div class="tab-area">
-
-        <div class="info-area2">
-          <div class="logo-area">
-            <span>RealMe</span>
-          </div>
-
-          <div class="page-title" data-i18n="register.quase_la_termine_de_configurar">
-            Quase lá! Termine de configurar sua conta para começar
-          </div>
+      <div class="step step1 active" id="tabOne">
+        <div class="logo-area">
+          <div class="logo">RealMe</div>
         </div>
 
-        <div class="inputs-area">
-
-          <div class="input">
-            <label for="name" data-i18n="common.nome">Nome</label>
-            <input
-              type="text"
-              id="nome"
-              name="name"
-              placeholder="Seu nome"
-              required data-i18n-attr="placeholder:register.seu_nome"/>
-          </div>
-
-          <div class="input">
-            <label for="surname" data-i18n="common.sobrenome">Sobrenome</label>
-            <input
-              type="text"
-              id="sobrenome"
-              name="surname"
-              placeholder="Seu sobrenome"
-              required data-i18n-attr="placeholder:register.seu_sobrenome"/>
-          </div>
-
-          <div class="input">
-            <label for="username" data-i18n="register.nome_de_usuario">Nome de usuário</label>
-            <input
-              type="text"
-              id="usuario"
-              name="username"
-              placeholder="Escolha um nome de usuário"
-              required data-i18n-attr="placeholder:register.escolha_um_nome_de_usuario"/>
-          </div>
-
-          <div class="input">
-            <label for="gender" data-i18n="register.genero">Gênero</label>
-
-            <div class="select-wrapper">
-              <select id="genero" name="gender" required>
-                <option value="" disabled selected data-i18n="register.selecione_seu_genero">
-                  Selecione seu gênero
-                </option>
-                <option value="masculino" data-i18n="common.masculino">Masculino</option>
-                <option value="feminino" data-i18n="common.feminino">Feminino</option>
-              </select>
+        <div class="create-area">
+          <div class="fields">
+            <div class="inputs-area">
+              <input class="input" type="text" id="inputEmail" name="email" placeholder="email@exemplo.com" required data-i18n-attr="placeholder:register.email_exemplo_com"/>
+              <input class="input" type="password" id="inputPassword" name="password" placeholder="Crie uma senha" required minlength="6" data-i18n-attr="placeholder:register.crie_uma_senha"/>
+            </div>
+            <div class="btn-area">
+              <button type="button" class="continuar-btn" data-next data-i18n="register.continuar">Continuar</button>
             </div>
           </div>
-
-          <div class="input">
-            <label for="birthdate" data-i18n="register.data_de_nascimento">Data de nascimento</label>
-            <input
-              type="date"
-              id="nascimento"
-              name="birthdate"
-              required
-            />
-          </div>
-
         </div>
 
-        <div class="btn-area">
-          <button class="create-btn" type="submit" data-i18n="common.criar_conta">
-            Criar conta
+        <div class="more" data-language-slot>
+          <div class="alert1" data-i18n-html="register.ja_tem_uma_conta_entrar">
+            Já tem uma conta?
+            <a href="./login.html">Entrar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step step2" id="tabTwo" inert>
+        <div class="navbar">
+          <button type="button" class="backBtn" data-back>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 511.93"><path d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/></svg>
+            <span data-i18n="register.voltar">Voltar</span>
           </button>
         </div>
 
+        <div class="logo-area">
+          <div class="logo">RealMe</div>
+        </div>
+
+        <div class="create-area">
+          <div class="fields">
+            <div class="inputs-area">
+              <input class="input" type="text" id="nome" name="name" placeholder="Seu nome" required data-i18n-attr="placeholder:register.seu_nome"/>
+              <input class="input" type="text" id="sobrenome" name="surname" placeholder="Seu sobrenome" required data-i18n-attr="placeholder:register.seu_sobrenome"/>
+              <input class="input" type="text" id="usuario" name="username" placeholder="Escolha um nome de usuário" autocapitalize="none" autocomplete="off" required data-i18n-attr="placeholder:register.escolha_um_nome_de_usuario"/>
+            </div>
+            <div class="btn-area">
+              <button type="button" class="continuar-btn" data-next data-i18n="register.continuar">Continuar</button>
+            </div>
+          </div>
+        </div>
+        <div class="more">
+          <div class="alert1">
+            Ao criar uma conta, você aceita os
+            <a href="/terms" target="_blank" rel="noopener">termos de uso</a>.
+          </div>
+        </div>
       </div>
+
+      <div class="step step3" id="tabThree" inert>
+        <div class="navbar">
+          <button type="button" class="backBtn" data-back>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 511.93"><path d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/></svg>
+            <span data-i18n="register.voltar">Voltar</span>
+          </button>
+        </div>
+
+        <div class="logo-area">
+          <div class="logo">RealMe</div>
+        </div>
+
+        <div class="create-area">
+          <div class="fields">
+            <div class="inputs-area">
+              <label class="input input-date" for="nascimento">
+                <span data-i18n="register.data_de_nascimento">Data de nascimento</span>
+                <input type="date" id="nascimento" name="birthdate" required />
+              </label>
+            </div>
+            <div class="btn-area">
+              <button type="button" class="continuar-btn" data-next data-i18n="register.continuar">Continuar</button>
+            </div>
+          </div>
+        </div>
+        <div class="more">
+          <div class="alert1">
+            Você precisa ter 13 anos ou mais para criar uma conta.
+          </div>
+        </div>
+      </div>
+
+      <div class="step step4" id="tabFour" inert>
+        <div class="navbar">
+          <button type="button" class="backBtn" data-back>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 511.93"><path d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/></svg>
+            <span data-i18n="register.voltar">Voltar</span>
+          </button>
+        </div>
+
+        <div class="logo-area">
+          <div class="logo">RealMe</div>
+        </div>
+
+        <div class="create-area">
+          <input type="hidden" id="genero" name="gender" value="" />
+
+          <div class="gender-select-area">
+            <div class="gender-select">
+              <button type="button" class="gender-btn" id="femBtn" data-gender="feminino">
+                <img src="/public/img/chooserFemale.png" alt="Feminino">
+              </button>
+              <div class="gender-name" data-i18n="common.feminino">Feminino</div>
+            </div>
+            <div class="gender-select">
+              <button type="button" class="gender-btn" id="maleBtn" data-gender="masculino">
+                <img src="/public/img/chooserMale.png" alt="Masculino">
+              </button>
+              <div class="gender-name" data-i18n="common.masculino">Masculino</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gender-alert">
+          <div class="gender-alert-text">
+            Você poderá alterar seu gênero ou optar por não informá-lo a qualquer momento nas configurações.
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+    <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+      <img src="/public/img/loading.gif" alt="Carregando" class="loading-gif">
     </div>
+  </div>
 
-  </form>
-</div>
-
-<script type="module" src="/src/js/pages/auth/register.js"></script>
-
+  <script type="module" src="/src/js/pages/auth/register.js"></script>
 </body>
 </html>
