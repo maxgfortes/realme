@@ -75,15 +75,15 @@ function startOfToday() {
 }
 
 function renderWeekdays() {
-    const formatter = new Intl.DateTimeFormat(getLocale(), { weekday: "narrow" });
+    const formatter = new Intl.DateTimeFormat(getLocale(), { weekday: "short" });
     const base = new Date(2024, 0, 7);
 
     weekdays.innerHTML = Array.from({ length: 7 }, (_, index) => {
         const date = new Date(base.getFullYear(), base.getMonth(), base.getDate() + index);
-        return `<span>${escapeHTML(formatter.format(date))}</span>`;
+        const label = formatter.format(date).replace(/[^\p{L}]/gu, "").slice(0, 3);
+        return `<span>${escapeHTML(label.charAt(0).toLocaleUpperCase() + label.slice(1))}</span>`;
     }).join("");
 }
-
 function avatarStack(people) {
     const shown = people.slice(0, 2);
 
