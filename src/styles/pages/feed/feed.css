@@ -33,14 +33,31 @@ body {
   align-items: center;
   justify-content: space-between;
   background: var(--nav-bg);
-  z-index: var(--z-9999);
-  padding: 0 var(--space-4);
+  z-index: 9999;
 }
+
+.header-box {
+  width: 100%;
+  display: flex;
+}
+
+.header-box.right {
+  justify-content: flex-end;
+  padding-right: 20px;
+}
+
+.header-box.left {
+  justify-content: flex-start;
+  padding-left: 20px;
+  gap: 20px;
+}
+
 
 .navbar-top svg {
   width: 24px;
   height: 24px;
   fill: currentColor;
+  color: #cacaca;
 }
 
 .navbar-top.hidden {
@@ -92,6 +109,10 @@ body {
   overflow-y: auto;
   height: 100vh;
   overscroll-behavior-y: contain;
+}
+
+.welcome-container.disable {
+  pointer-events: none;
 }
 
 .welcome-box {
@@ -311,8 +332,8 @@ body {
 .top-btn2::after {
   content: "";
   position: absolute;
-  top: 14px;
-  right: 10px;
+  top: -4px;
+  right: -6px;
   width: 8px;
   height: 8px;
   border-radius: var(--radius-circle);
@@ -462,12 +483,177 @@ html.has-unread-notif .top-btn2::after {
 }
 
 
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  background: var(--bg-modal);
+
+  mask-image: radial-gradient(
+    ellipse 20px 20px at 34px 30px,
+    transparent 98%,
+    black 100%
+  );
+  transition: all 0.6s;
+  opacity: 0;
+}
+
+.onboarding-overlay.active {
+  opacity: 1;
+}
+
+.popup-onboarding {
+  position: fixed;
+  height: 36px;
+  width: auto;
+  min-width: 110px;
+  background: #BBB;
+  background: linear-gradient(0deg, rgba(187, 187, 187, 1) 0%, rgba(255, 255, 255, 1) 60%);
+  border-radius: 6px;
+  top: 66px;
+  left: 12px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: all 0.3s;
+  color: #444;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 0 12px;
+  box-shadow: 0 0 4px 4px var(--bg-modal);
+  transition: 0.4s all;
+  /* transform: scale(0); */
+  opacity: 0;
+  transform-origin: top left;  
+}
+
+.popup-onboarding.active {
+  opacity: 1;
+  transform-origin: top left;    
+  /* transform: scale(1); */
+  opacity: 1;
+}
+
+.popup-onboarding::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: -8px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.popup-onboarding-text {
+  z-index: 2;
+}
+
+
+.side-ad-area {
+  display: none;
+}
+
+
 .logo-mobile.xmas {
   color: transparent;
   font-size: 0;
   height: 28px;
-  background-image: url("/public/img/RealMeChristmasLogo.png");
+  background-image: url("/public/img/RealMeHolidaysLogo.png");
   background-position: center;
   background-repeat: no-repeat;
-  background-size: contain;
+}
+
+
+
+.primary-badge {
+  position: fixed;
+  z-index: 9999;
+  background: red;
+  corner-shape: squircle;
+  display: flex;
+  padding: 12px 16px;
+  font-weight: bold;
+  color: #fff;
+  font-size: 14px;
+  gap: 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px 2px #0f0f0f20;
+  display: none;
+}
+
+.primary-badge svg {
+  height: 16px;
+  width: 16px;
+}
+
+.badge-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.badge-icon {
+  height: 16px;
+}
+
+.badge-label {
+  height: 16px;
+}
+
+.primary-badge::after {
+  content: '';
+  height: 20px;
+  width: 20px;
+  transform: rotate(45deg);
+  border-radius: 5px;
+  background: red;
+  position: absolute;
+  z-index: -1;
+}
+
+.primary-badge.nt {
+  right: 8px;
+  top: 58px;
+}
+
+.primary-badge.nt::after {
+  top: -6px;
+  right: 14px;
+}
+
+
+.primary-badge.dm {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 90px;
+}
+
+.primary-badge.dm::after {
+  bottom: -6px;
+  right: 18px;
+}
+
+
+.primary-badge.act {
+  right: 89px;
+  padding: 18px 12px;
+  border-radius:24px;
+  bottom: 90px;
+  flex-direction: column;
+}
+
+.primary-badge.act::after {
+  bottom: -6px;
+  left: 25px;
 }
