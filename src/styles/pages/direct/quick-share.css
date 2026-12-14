@@ -1,0 +1,53 @@
+.quick-share-page {
+    position: fixed;
+    z-index: 999999;
+    height: 100%;
+    width: 100%;
+    background: #0f0f0f;
+    display: flex;
+    flex-direction: column;
+    display: none;
+}
+
+.quick-share-preview {
+    width: 100%;
+    background: #272727;
+    border-radius: 32px;
+    aspect-ratio: 9/16 !important;
+}
+
+.quick-share-actions {
+    width: 100%;
+    padding: 14px;
+    padding-bottom: 50px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.quick-share-act-btn {
+    height: 68px;
+    width: 68px;
+    border-radius: 50%;
+    color: #fff;
+    background: transparent;
+    font-weight: bold;
+    border: none;
+    font-size: 14px;
+}
+
+.quick-share-act-btn.take {
+    background: #fff;
+    border: 2px solid #0f0f0f;
+    box-shadow: 0 0 0px 2px #fff;
+}
+
+.quick-share-act-btn.exit {
+    position: absolute;
+    right: 14px;
+    width: 56px;
+    height: 56px;
+    color: #999;
+}

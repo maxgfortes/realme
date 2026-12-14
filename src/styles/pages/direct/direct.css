@@ -31,13 +31,19 @@ body {
   gap: var(--space-8);
   width: 100%;
   background: none;
+  background: red;
+  padding: var(--space-12) var(--space-18);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-gray-17);
+}
+
+.dm-search-box svg {
+  color: #aaa;
 }
 
 #dmSearchInput {
   width: 100%;
-  padding: var(--space-12) var(--space-18);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-gray-17);
+  background: transparent;
   border: none;
   color: var(--color-text-pure);
   font-size: var(--font-size-1em);
@@ -318,7 +324,7 @@ body {
 
 .dmMsgInput {
   width: 100%;
-  min-height: 42px;
+  min-height: 40px;
   max-height: 112px;
   height: 20px;
   border: none;
@@ -332,7 +338,7 @@ body {
 
 .input-area {
   width: 100%;
-  min-height: 50px;
+  min-height: 40px;
   max-height: 120px;
   padding: var(--space-4);
   display: flex;
@@ -340,9 +346,15 @@ body {
   gap: var(--space-4);
   align-items: flex-end;
   background: var(--color-bg-surface);
-  height: auto;
+  height: 20px;
   transition: var(--transition-height-fast);
   z-index: var(--z-9999);
+}
+
+.input-content {
+  border-radius: var(--radius-26);
+  background: var(--color-bg-surface);
+  z-index: 4;
 }
 
 .img-btn {
@@ -418,7 +430,7 @@ body {
 }
 
 .box {
-  padding: var(--space-4) 0 var(--space-4) var(--space-10) ;
+  padding: var(--space-4) 0 var(--space-4) var(--space-12) ;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -426,7 +438,7 @@ body {
 }
 
 .box.mine {
-  padding: var(--space-4) var(--space-2) var(--space-4) 0 ;
+  padding: var(--space-5) var(--space-2) var(--space-4) 0 ;
   display: flex;
   flex-direction: column;
   align-items: flex-end;;
@@ -447,7 +459,7 @@ body {
   justify-content: center;
   transition: var(--transition-filter);
   background: var(--color-bg-gray-19);
-  color: var(--color-text-gray-95);
+  color: #fff;
   max-width: 87%;
 }
 
@@ -705,7 +717,7 @@ body {
 .dm-day-separator {
   display: flex;
   justify-content: center;
-  margin: var(--space-16) 0;
+  margin: var(--space-4) 0;
 }
 
 .dm-day-separator span {
@@ -742,9 +754,9 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-10);
-  padding: var(--space-12) var(--space-12) var(--space-24);
-  background: var(--bg-primary);
+  padding: var(--space-12) var(--space-14);
 }
+
 
 .dm-reply-preview-info {
   display: flex;
@@ -759,7 +771,7 @@ body {
 }
 
 .dm-reply-preview-text {
-  font-size: var(--font-size-12);
+  font-size: var(--font-size-14);
   opacity: 0.7;
   white-space: nowrap;
   overflow: hidden;
@@ -1135,10 +1147,7 @@ body {
   transition: scale 120ms ease, opacity 160ms ease;
 }
 
-.input-area {
-  transition: var(--transition-height-fast), box-shadow 200ms ease,
-      background-color 200ms ease;
-}
+
 
 .dm-chat-area.active .dm-chat-header > * {
   animation: dm-header-in 340ms var(--dm-ease) both;
@@ -1300,6 +1309,10 @@ body {
   flex-shrink: 0;
 }
 
+.dm-group-info-btn svg {
+      stroke: var(--color-icon-gray-80)
+}
+
 .dm-compose-btn {
   margin-right: var(--space-8);
 }
@@ -1406,14 +1419,6 @@ body {
   display: none;
 }
 
-.dm-sheet-overlay {
-  position: absolute;
-  inset: 0;
-  background: var(--bg-modal);
-  background: transparent;
-  opacity: 0;
-  transition: opacity 240ms ease;
-}
 
 .dm-sheet {
   position: absolute;
@@ -1426,16 +1431,13 @@ body {
   background: var(--bg-primary);
   border-radius: var(--radius-20) var(--radius-20) 0 0;
   padding-bottom: env(safe-area-inset-bottom);
-  transform: translateY(100%);
-  transition: transform 260ms cubic-bezier(0.22, 0.75, 0.3, 1);
+  transform: translateX(100%);
+  transition: all 0.3s;
 }
 
-.dm-sheet-area.active .dm-sheet-overlay {
-  opacity: 1;
-}
 
 .dm-sheet-area.active .dm-sheet {
-  transform: translateY(0);
+  transform: translateX(0);
 }
 
 .dm-sheet-header {
@@ -1450,7 +1452,7 @@ body {
 }
 
 .dm-sheet-title {
-  font-size: var(--font-size-18);
+  font-size: var(--font-size-16);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-pure);
 }
@@ -1717,4 +1719,57 @@ body {
 
 .group-add-btn svg {
   stroke: var(--color-icon-slate-97);
+}
+
+
+
+.compose-tab {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  transform: translateX(100%);
+  transition: all 0.3s;
+}
+
+.compose-tab.visible {
+  transform: translateX(0);
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  position: fixed;
+  width: 100%;
+  background: var(--bg-primary);
+  z-index: var(--z-1);
+}
+
+.header-block {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.header-block button {
+  height: 100%;
+  aspect-ratio: 1/1;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compose-tab .header-block svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--color-icon-white);
+}
+
+.compose-tab .header-title {
+  font-size: 16px;
 }
