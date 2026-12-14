@@ -5,10 +5,12 @@
     width: 100%;
     display: flex;
     padding: var(--space-12);
+    padding-bottom: 0;
     z-index: var(--z-9999999999);
     background: var(--color-bg-primary);
     transform: translateY(-100%);
     transition: var(--transition-all);
+    background: #0F0F0F;
 }
 
 .notification-item-area.active {
@@ -24,6 +26,7 @@
     padding: var(--space-10);
     gap: var(--space-10);
     text-decoration: none;
+    background: #272727;
 }
 
 .notification-item-pfp-area {

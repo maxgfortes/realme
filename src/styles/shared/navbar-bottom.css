@@ -12,6 +12,10 @@
   padding-top: var(--space-3);
 }
 
+.navbar-bottom.disable {
+  pointer-events: none;
+}
+
 .navbar-bottom-area{
   display: flex;
   justify-content: space-around;
@@ -120,4 +124,55 @@ html.has-unread-dm .navbar-bottom-area a.direct-dot::after {
 html.has-new-activity .navbar-bottom-area a.explore-dot::after {
   opacity: 1;
   transform: scale(1);
+}
+
+@media (min-width: 801px) {
+  .navbar-bottom {
+    display: none;
+  }
+}
+
+
+.sidebar {
+  display: none;
+}
+
+.navbar-desktop {
+  display: none;
+}
+
+
+
+.create-btn-area {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 14px;
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: -80px;
+}
+
+.create-btn {
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #0f0f0f;
+  height: 54px;
+  width: 54px;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 3px 1px #0f0f0f20;
+}
+
+.create-btn.disable {
+  filter: brightness(0.5);
+}
+
+.create-btn svg {
+  height: 24px;
+  width: 24px;
 }

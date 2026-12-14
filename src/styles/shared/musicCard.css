@@ -6,7 +6,7 @@
 
 .music-card {
     background: var(--color-bg-surface);
-
+    background: transparent;
     border-radius: var(--radius-md);
     display: flex;
     flex-direction: column;
@@ -21,9 +21,10 @@
 .music-cover-area {
     display: flex;
     aspect-ratio: 1/1;
-    width: 50px;
-    height: 50px;
+    width:70px;
+    height: 70px;
     padding: var(--space-6);
+    padding: 0;
 }
 
 .music-cover {
@@ -31,24 +32,25 @@
     height: 100%;
     width: 100%;
     border-radius: var(--radius-8);
-    background-image: url("https://f4.bcbits.com/img/a2383768177_5.jpg");
+    background-image: url("/public/img/default-music.png");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
+    border: 0.5px solid #222;
 }
 
 .music-info {
     width: 100%;
-    height: 50px;
+    height: 70px;
     display: flex;
     align-items: center;
-    padding: var(--space-10) var(--space-10) var(--space-10) var(--space-6);
+    padding: var(--space-10) var(--space-10) var(--space-10) var(--space-10);
     box-sizing: border-box;
 }
 
 .music-name {
     font-weight: var(--font-weight-bold);
-    font-size: var(--font-size-13);
+    font-size: var(--font-size-14);
     white-space: normal;
     overflow-wrap: anywhere;
     display: -webkit-box;
@@ -56,6 +58,7 @@
     -webkit-line-clamp: 1;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: #dedede;
 }
 
 .music-card-bottom {
@@ -70,11 +73,13 @@
 
 .music-controls-top {
     display: flex;
-    height: 50px;
+    height: 70px;
+    width: 70px;
     align-items: center;
     justify-content: center;
     gap: var(--space-6);
     padding: var(--space-10);
+    position: absolute;
 }
 
 .music-controls-bottom {
@@ -89,12 +94,13 @@
     height: 4px;
     background: var(--color-bg-gray-27);
     border-radius: var(--radius-pill);
+    display: none;
 }
 
 .music-tracker {
     width: 0;
     height: 100%;
-    background: var(--color-bg-gray-33);
+    background: #999;
     border-radius: var(--radius-pill);
 }
 
@@ -119,6 +125,7 @@
 }
 
 .music-control svg {
-    height: 22px;
-    width: 22px;
+    height: 24px;
+    width: 24px;
+    filter: drop-shadow(0 0 8px rgb(0, 0, 0));
 }
