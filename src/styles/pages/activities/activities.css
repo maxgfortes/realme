@@ -148,7 +148,7 @@ body {
   line-height: var(--line-height-normal);
 }
 
-#searchResults {
+.search-results {
   position: fixed;
   left: 0;
   width: 100vw;
@@ -167,17 +167,17 @@ body {
   padding-bottom: 10rem;
 }
 
-#searchResults.visible {
+.search-results.visible {
   display: block;
 }
 
-#searchResults li {
+.search-results li {
   padding: var(--space-14) var(--space-16);
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
-#searchResults::-webkit-scrollbar {
+.search-results::-webkit-scrollbar {
   display: none;
 }
 
@@ -226,7 +226,17 @@ body {
   justify-content: center;
   gap: var(--space-10);
   padding: var(--space-20);
-  color: var(--color-text-gray-53);
+  font-size: 16px;
+  color: #fff;
+}
+
+.search-loading span {
+  color: #999;
+}
+
+.search-loading img {
+  height: 24px;
+  width: 24px;
 }
 
 .spinner {
@@ -250,17 +260,23 @@ body {
   opacity: 1;
 }
 
-.activities {
-  position: relative;
+
+.active-feed {
   overflow: auto;
-  height: 100vh;
+  min-height: 100%;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.activities {
+  overflow: auto;
+  min-height: 100%;
+  height: 100%;
   width: 100%;
   overflow-x: hidden;
   padding: 0;
   padding-bottom: 200px;
-  margin: 0;
-  border: none;
-  background-color: transparent;
 }
 
 .end-feed {
@@ -321,11 +337,11 @@ body {
 .cancel-search {
   width: 0;
   overflow: hidden;
-  transition: var(--transition-width)
+  transition: all 0.4s;
 }
 
 .cancel-search.active {
-  width: 70px;
+  width: 100px;
 }
 
 .cancel-search-btn {
@@ -336,7 +352,9 @@ body {
   color: var(--color-text-soft);
   font-weight: var(--font-weight-bold);
   background: transparent;
-  padding-left: var(--space-12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .searchTitle {
@@ -542,6 +560,48 @@ body {
   font-size: var(--font-size-26);
   font-weight: var(--font-weight-bold);
   padding: var(--space-4) var(--space-16);
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+.header-page::after {
+  content: '';
+  position: absolute;
+  width: 155px;
+  height: 30px;
+  left: 10px;
+  bottom: 2px;
+  border: 4px;
+  background: rgba(255, 238, 7, 0.3);
+  clip-path: polygon(
+    0% 12%,
+    20% 8%,
+    40% 11%,
+    60% 6%,
+    80% 10%,
+    100% 7%,
+    99% 88%,
+    78% 93%,
+    58% 89%,
+    38% 94%,
+    18% 90%,
+    1% 85%
+  );
+  transform: rotate(-1deg);
+}
+
+.header-page::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 27px;
+  left: 153px;
+  bottom: 5px;
+  background: rgba(255, 238, 7, 0.3);
+  border-radius: 45% 55% 60% 35%;
+  transform: rotate(10deg);
+  z-index: -1;
 }
 
 .xact-list {
