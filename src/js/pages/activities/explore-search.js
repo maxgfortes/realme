@@ -49,7 +49,7 @@ searchInput.addEventListener("input", () => {
 async function searchUsers(term) {
   searchResults.innerHTML = `
     <div class="search-loading">
-      <div class="spinner"></div>
+      <img src="/public/img/loading.gif" alt="Buscando...">
       <span>Buscando...</span>
     </div>
   `;
