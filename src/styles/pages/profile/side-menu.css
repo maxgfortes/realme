@@ -5,7 +5,6 @@
   width: 100%;
   height: 100%;
   transition: var(--transition-all);
-  transform: translate(0);
 }
 
 .profile-page.active {
@@ -13,9 +12,12 @@
 }
 
 .header-block {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
   background: var(--bg-primary);
+  z-index: 999999;
 }
 
 .header-block button {
@@ -53,11 +55,15 @@
   width: 100%;
   height: 100vh;
   background: var(--bg-primary);
-  z-index: var(--z-10001);
+  z-index: var(--z-10001, 10001);
   transform: translate(100%);
   transition: var(--transition-all);
   pointer-events: all;
   overflow-y: hidden;
+}
+
+.menu-header {
+  z-index: 99999;
 }
 
 .side-menu.active {
@@ -67,6 +73,10 @@
 
 .side-menu.active.behind {
   transform: translate(-20%);
+}
+
+.menu-items.birthdays-items {
+  padding-bottom: 100px;
 }
 
 .menu-items {
@@ -116,7 +126,7 @@
 }
 
 .menu-item-link svg {
-  width: 24px; 
+  width: 24px;
   height: 24px;
   fill: var(--color-icon-slate-97);
 }
@@ -128,8 +138,28 @@
 .section-title {
   font-weight: var(--font-weight-bold);
   padding: var(--space-8) var(--space-20);
+  padding-right: 0;
   font-size: var(--font-size-14);
   color: var(--color-text-subtle);
+}
+
+.section-title-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bday-list-icon svg {
+  height: 16px;
+  width: 16px;
+  color: var(--color-text-subtle);
+}
+
+.bday-list-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
 }
 
 .saved-items {
@@ -157,23 +187,88 @@
 }
 
 .bday-calendar {
-  margin: var(--space-8) var(--space-16) var(--space-16);
-  padding: var(--space-12);
-  border-radius: var(--radius-10);
-  background: #272727;
+  margin: var(--space-8) var(--space-16) 20px;
+  background: #eee;
+  position: relative;
+  box-shadow: 0 4px 4px -2px #99999980;
+  border-radius: 5px 5px 0 0;
+}
+
+.bday-calendar::before,
+.bday-calendar::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  background: #eee;
+  pointer-events: none;
+}
+
+.bday-calendar::after {
+  width: 97%;
+  top: 5px;
+  z-index: -1;
+  box-shadow: 0 4px 4px -2px #99999980;
+}
+
+.bday-calendar::before {
+  width: 95%;
+  top: 10px;
+  z-index: -2;
+}
+.bday-month-bar,
+.bday-weekdays,
+.bday-grid {
+  position: relative;
+  z-index: 1;
 }
 
 .bday-month-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: var(--space-10);
+  height: 50px;
+  background: #98322e;
+  border-radius: 4px 4px 0 0;
+  padding: 0 10px;
+  position: relative;
+  background-image: url('/public/img/calendarBg.png');
+  background-repeat: repeat;
+  background-size: 50px;
+  box-shadow: inset 0 6px 6px -5px #ffffff40;
 }
 
+.bday-month-bar::before,
+.bday-month-bar::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  border-radius: 1px;
+  background: #222;
+  background: linear-gradient(90deg, rgba(34, 34, 34, 1) 0%, rgba(153, 153, 153, 1) 10%, rgba(170, 170, 170, 1) 20%, rgba(238, 238, 238, 1) 30%, rgba(170, 170, 170, 1) 40%, rgba(255, 255, 255, 1) 50%, rgba(170, 170, 170, 1) 60%, rgba(238, 238, 238, 1) 70%, rgba(170, 170, 170, 1) 80%, rgba(153, 153, 153, 1) 90%, rgba(34, 34, 34, 1) 100%);
+  pointer-events: none;
+  width: 40px;
+  top: -1px;
+  box-shadow: 0 0 4px 1px #000;
+}
+
+.bday-month-bar::after {
+  z-index: -1;
+  right: 50px;
+}
+
+.bday-month-bar::before {
+  z-index: -1;
+  left: 50px;
+}
+
+
 .bday-month-title {
-  font-size: var(--font-size-16);
+  font-size: var(--font-size-18);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-pure);
+  text-shadow: 0 -1px 0 #631f1c;
 }
 
 .bday-nav {
@@ -185,8 +280,14 @@
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: var(--color-text-pure);
+  color: #fff;
   cursor: pointer;
+}
+
+.bday-nav svg {
+  filter: drop-shadow(0 -1px 0 #00000080);
+  height: 26px;
+  width: 26px;
 }
 
 .bday-weekdays,
@@ -194,14 +295,29 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 4px;
+  padding: 0 6px;
+}
+
+.bday-grid {
+  padding-bottom: 6px;
+}
+
+.bday-weekdays {
+  background: #98322e;
+  background-image: url('/public/img/calendarBg.png');
+  background-repeat: repeat;
+  background-size: 50px;
+  box-shadow: inset 0 -4px 4px 0px #00000020, 0 4px 4px 0px #00000020;
+  border-bottom: 1px solid #dfdfdf;
 }
 
 .bday-weekdays span {
   text-align: center;
-  font-size: var(--font-size-12);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-muted);
+  font-size: var(--font-size-14);
+  color: #fefefe;
   padding-bottom: var(--space-6);
+  text-shadow: 0 -1px 0 #631f1c;
+  font-weight: bold;
 }
 
 .bday-cell {
@@ -215,7 +331,7 @@
   border: none;
   border-radius: var(--radius-8);
   background: transparent;
-  color: var(--color-text-pure);
+  color: #111;
   font-size: var(--font-size-13);
   padding: 0;
 }
@@ -226,18 +342,16 @@
 }
 
 .bday-cell.has-bday {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.05);
+  box-shadow: inset 0 0 6px 0 rgba(0, 0, 0, 0.25), 0 1px 0 #fff;
   cursor: pointer;
 }
 
 .bday-cell.today {
-  background: var(--color-brand);
-  border-radius: 999px;
-} 
-
-.bday-cell.today .bday-day {
-  color: #fff;
-  font-weight: var(--font-weight-bold);
+  background-image: url('/public/img/calendarCheck.png');
+  background-repeat: no-repeat;
+  background-size: 40px;
+  background-position: center;
 }
 
 .bday-cell.selected {
@@ -257,7 +371,7 @@
   height: 16px;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 1.5px var(--color-bg-slate-18);
+  box-shadow: 0 0 0 1.5px #444;
 }
 
 .bday-faces.multi img + img {
@@ -323,6 +437,7 @@
 .menu-item-link.spotify-connect.psn-connect {
   border: none;
 }
+
 .saved-link svg,
 .birthdays-link svg {
   fill: none;
