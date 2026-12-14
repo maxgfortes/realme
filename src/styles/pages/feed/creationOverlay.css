@@ -19,7 +19,7 @@
 }
 
 .feed-page {
-  transition: var(--transition-transform-out); 
+  transition: all 0.3s; 
 }
 
 .header-layer {
