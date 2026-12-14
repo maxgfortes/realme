@@ -20,19 +20,28 @@
   <link rel="stylesheet" href="../src/styles/shared/base.css">
   <link rel="stylesheet" href="../src/styles/shared/root.css">
   <link rel="stylesheet" href="../src/styles/pages/feed/feed.css">
+  <link rel="stylesheet" href="../src/styles/shared/drawer.css">
+  <link rel="stylesheet" href="../src/styles/desktop/pages/feed/feed.css">
   <link rel="stylesheet" href="../src/styles/shared/navbar-bottom.css">
+  <link rel="stylesheet" href="../src/styles/desktop/shared/navbar-bottom.css">
   <link rel="stylesheet" href="../src/styles/shared/navs-pc.css">
   <link rel="stylesheet" href="../src/styles/shared/comments.css">
+  <link rel="stylesheet" href="../src/styles/desktop/shared/comments.css">
   <link rel="stylesheet" href="./src/styles/shared/postCard.css">
+  <link rel="stylesheet" href="../src/styles/desktop/shared/postCard.css">
   <link rel="stylesheet" href="./src/styles/shared/eventCard.css">
   <link rel="stylesheet" href="./src/styles/shared/eventChat.css">
   <link rel="stylesheet" href="./src/styles/shared/musicCard.css">
   <link rel="stylesheet" href="./src//styles/shared/notificationItem.css">
+  <link rel="stylesheet" href="./src//styles/desktop/shared/notificationItem.css">
   <link rel="stylesheet" href="./src/styles/shared/sugestions.css">
   <link rel="stylesheet" href="./src/styles/shared/eventPage.css">
   <link rel="stylesheet" href="./src/styles/pages/feed/creationOverlay.css">
+  <link rel="stylesheet" href="./src/styles/shared/pages/feed/creationOverlay.css">
+  <link rel="stylesheet" href="./src/styles/desktop/pages/feed/creationOverlay.css">
   <link rel="stylesheet" href="../src/styles/shared/menu-bottom.css">
   <link rel="stylesheet" href="./src/styles/pages/direct/feeling-notes.css" />
+  <link rel="stylesheet" href="./src/styles/desktop/pages/direct/feeling-notes.css">
 
   <meta property="og:site_name" content="RealMe">
   <meta property="og:title" content="RealMe">
@@ -391,15 +400,155 @@
   </div>
 </div>
 
-<div class="feed-page" id="feedPage">
-  <div class="navbar-top" id="navbar-top">
-    <button class="top-btn" id="openPostLayerNav">
-      <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"viewBox="0 0 512 512"xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Layer_x0020_1"><path fill="#cacaca" fill-rule="nonzero" d="M154.914 0l202.172 0c42.619,0 81.357,17.421 109.425,45.489l1.202 1.306c27.36,28.002 44.287,66.208 44.287,108.119l0 202.172c0,42.619 -17.421,81.357 -45.489,109.425 -28.068,28.068 -66.806,45.489 -109.425,45.489l-202.172 0c-42.545,0 -81.268,-17.443 -109.381,-45.533 -28.112,-28.024 -45.533,-66.762 -45.533,-109.381l0 -202.172c0,-42.523 17.421,-81.231 45.489,-109.336l0.089 -0.089c28.156,-28.09 66.842,-45.489 109.336,-45.489zm79.607 126.587c0,-11.857 9.621,-21.479 21.479,-21.479 11.858,0 21.479,9.622 21.479,21.479l0 107.934 107.934 0c11.857,0 21.479,9.621 21.479,21.479 0,11.858 -9.622,21.479 -21.479,21.479l-107.934 0 0 107.934c0,11.857 -9.621,21.479 -21.479,21.479 -11.858,0 -21.479,-9.622 -21.479,-21.479l0 -107.934 -107.934 0c-11.857,0 -21.479,-9.621 -21.479,-21.479 0,-11.858 9.622,-21.479 21.479,-21.479l107.934 0 0 -107.934zm122.565 -83.629l-202.172 0c-30.828,0 -58.815,12.573 -79.055,32.813l-0.088 0.088c-20.24,20.24 -32.813,48.227 -32.813,79.055l0 202.172c0,30.762 12.603,58.756 32.901,79.055l0 0.088c20.24,20.24 48.227,32.813 79.055,32.813l202.172 0c30.762,0 58.756,-12.603 79.055,-32.901 20.298,-20.299 32.901,-48.293 32.901,-79.055l0 -202.172c0,-30.312 -12.16,-57.878 -31.802,-78.029l-1.099 -1.026c-20.299,-20.298 -48.293,-32.901 -79.055,-32.901z"/></g></svg>
-    </button>
-    <div class="logo-mobile" id="logo">RealMe</div>
-    <a href="notifications.html" class="top-btn2">
-      <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 456.549"><path fill-rule="nonzero" d="M463.044 117.283c-10.125-26.729-28.412-47.537-50.269-60.578-13.478-8.048-28.343-13.125-43.461-14.808-14.879-1.655-30.018.007-44.284 5.407-37.461 14.189-50.601 41.912-66.522 74.028-3.422 6.887-1.964 6.964-5.893.078-17.576-30.87-33.786-63.684-70.127-75.725-12.879-4.26-26.554-5.408-40.088-3.845-13.83 1.606-27.546 6.028-40.207 12.83-25.068 13.485-45.883 36.215-55.382 64.916-31.525 95.237 83.379 188.376 170.42 258.918 12.97 10.506 25.363 20.547 36.834 30.251 15.449-13.288 32.356-26.695 49.995-40.687 87.815-69.634 195.291-154.872 158.984-250.785zm-29.173-95.842c29.483 17.589 54.094 45.531 67.663 81.351 46.924 123.973-73.479 219.471-171.871 297.485-22.829 18.11-44.418 35.228-61.078 50.41-7.626 7.478-19.85 7.894-27.969.711-13.9-12.323-31.033-26.201-49.312-41.01C94.743 332.128-32.73 228.808 7.688 106.7c12.956-39.151 41.144-70.042 75.028-88.266C99.939 9.175 118.705 3.147 137.724.943c19.337-2.232 38.983-.556 57.65 5.619 22.047 7.302 42.601 20.751 59.55 41.271 16.316-18.527 35.37-31.35 55.614-39.018 20.513-7.759 42.13-10.168 63.283-7.816 20.913 2.324 41.453 9.337 60.05 20.442z"/></svg>
+<div class="drawer" id="drawer">
+  <div class="drawer-area">
+    <div class="profile-drawer">
+      <div class="drawer-profile-pfp">
+        <img id="drawerPfp" src="/public/img/default.jpg">
+      </div>
+      <div class="drawer-profile-info">
+        <div class="drawer-profile-hint">Logado como</div>        
+        <div class="drawer-profile-name" id="drawerName"></div>
+        <a href="/edit.html" class="drawer-profile-act">Editar perfil</a>
+      </div>
+    </div>
+    <div class="drawer-title">Favoritos</div>
+    <a href="/feed.html" class="drawer-item">
+      <div class="drawer-icon">
+        <svg aria-label="Página inicial" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Página inicial</title><path d="m21.762 8.786-7-6.68a3.994 3.994 0 0 0-5.524 0l-7 6.681A4.017 4.017 0 0 0 1 11.68V19c0 2.206 1.794 4 4 4h3.005a1 1 0 0 0 1-1v-7.003a2.997 2.997 0 0 1 5.994 0V22a1 1 0 0 0 1 1H19c2.206 0 4-1.794 4-4v-7.32a4.02 4.02 0 0 0-1.238-2.894Z"></path></svg>
+      </div>
+      <div class="drawer-name">Feed</div>
     </a>
+    <button class="drawer-item" id="openBtnThird">
+      <div class="drawer-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"viewBox="0 0 512 512"xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Layer_x0020_1"><path fill="currentColor" fill-rule="nonzero" d="M154.914 0l202.172 0c42.619,0 81.357,17.421 109.425,45.489l1.202 1.306c27.36,28.002 44.287,66.208 44.287,108.119l0 202.172c0,42.619 -17.421,81.357 -45.489,109.425 -28.068,28.068 -66.806,45.489 -109.425,45.489l-202.172 0c-42.545,0 -81.268,-17.443 -109.381,-45.533 -28.112,-28.024 -45.533,-66.762 -45.533,-109.381l0 -202.172c0,-42.523 17.421,-81.231 45.489,-109.336l0.089 -0.089c28.156,-28.09 66.842,-45.489 109.336,-45.489zm79.607 126.587c0,-11.857 9.621,-21.479 21.479,-21.479 11.858,0 21.479,9.622 21.479,21.479l0 107.934 107.934 0c11.857,0 21.479,9.621 21.479,21.479 0,11.858 -9.622,21.479 -21.479,21.479l-107.934 0 0 107.934c0,11.857 -9.621,21.479 -21.479,21.479 -11.858,0 -21.479,-9.622 -21.479,-21.479l0 -107.934 -107.934 0c-11.857,0 -21.479,-9.621 -21.479,-21.479 0,-11.858 9.622,-21.479 21.479,-21.479l107.934 0 0 -107.934zm122.565 -83.629l-202.172 0c-30.828,0 -58.815,12.573 -79.055,32.813l-0.088 0.088c-20.24,20.24 -32.813,48.227 -32.813,79.055l0 202.172c0,30.762 12.603,58.756 32.901,79.055l0 0.088c20.24,20.24 48.227,32.813 79.055,32.813l202.172 0c30.762,0 58.756,-12.603 79.055,-32.901 20.298,-20.299 32.901,-48.293 32.901,-79.055l0 -202.172c0,-30.312 -12.16,-57.878 -31.802,-78.029l-1.099 -1.026c-20.299,-20.298 -48.293,-32.901 -79.055,-32.901z"/></g></svg>
+      </div>
+      <div class="drawer-name">Criar</div>
+    </button>
+    <a href="/friends.html" class="drawer-item">
+      <div class="drawer-icon">
+        <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve"><g><path d="M384,448v-42.7c0-58.9-47.7-106.7-106.7-106.7H106.7C47.7,298.7,0,346.4,0,405.3V448c0,11.8,9.6,21.3,21.3,21.3c11.8,0,21.3-9.6,21.3-21.3v-42.7c0.1-35.3,28.7-63.9,64-64l170.7,0c35.3,0.1,63.9,28.7,64,64V448c0,11.8,9.6,21.3,21.3,21.3S384,459.8,384,448z"/><path d="M192,64v21.3c35.3,0.1,63.9,28.7,64,64c-0.1,35.3-28.7,63.9-64,64c-35.3-0.1-63.9-28.7-64-64c0.1-35.3,28.7-63.9,64-64V64V42.7c-58.9,0-106.7,47.7-106.7,106.7C85.3,208.3,133.1,256,192,256c58.9,0,106.7-47.7,106.7-106.7c0-58.9-47.7-106.7-106.7-106.7V64z"/><path d="M512,448v-42.7c0-48.6-32.9-91.1-80-103.2c-11.4-2.9-23,3.9-26,15.3c-2.9,11.4,3.9,23,15.3,26c28.2,7.3,48,32.8,48,61.9V448c0,11.8,9.6,21.3,21.3,21.3S512,459.8,512,448z"/><path d="M336,87.4c28.9,7.4,48.1,33.5,48.1,61.9c0,5.2-0.6,10.6-2,15.9c-5.8,22.6-23.5,40.3-46.1,46.1c-11.4,2.9-18.3,14.5-15.4,26c2.9,11.4,14.5,18.3,26,15.4c37.7-9.7,67.2-39.1,76.9-76.9c2.3-8.8,3.4-17.7,3.4-26.5c0-47.6-32-90.9-80.2-103.3c-11.4-2.9-23,4-26,15.4C317.7,72.9,324.6,84.5,336,87.4L336,87.4z"/></g></svg>
+      </div>
+      <div class="drawer-name">Encontrar Amigos</div>
+    </a>
+    <a href="/direct.html" class="drawer-item">
+      <div class="drawer-icon">
+        <svg aria-label="Mensagens" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><path d="M13.973 20.046 21.77 6.928C22.8 5.195 21.55 3 19.535 3H4.466C2.138 3 .984 5.825 2.646 7.456l4.842 4.752 1.723 7.121c.548 2.266 3.571 2.721 4.762.717Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="7.488" x2="15.515" y1="12.208" y2="7.641"></line></svg>
+      </div>
+      <div class="drawer-name">Mensagens</div>
+    </a>
+    <a href="activities.html" class="drawer-item">
+      <div class="drawer-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M225.38 233.37c-12.5 12.5-12.5 32.76 0 45.25 12.49 12.5 32.76 12.5 45.25 0 12.5-12.5 12.5-32.76 0-45.25-12.5-12.49-32.76-12.49-45.25 0zM248 8C111.03 8 0 119.03 0 256s111.03 248 248 248 248-111.03 248-248S384.97 8 248 8zm126.14 148.05L308.17 300.4a31.938 31.938 0 0 1-15.77 15.77l-144.34 65.97c-16.65 7.61-33.81-9.55-26.2-26.2l65.98-144.35a31.938 31.938 0 0 1 15.77-15.77l144.34-65.97c16.65-7.6 33.8 9.55 26.19 26.2z"/></svg>
+      </div>
+      <div class="drawer-name">Atividades</div>
+    </a>
+    <a href="notifications.html" class="drawer-item">
+      <div class="drawer-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 456.549"><path fill-rule="nonzero" d="M463.044 117.283c-10.125-26.729-28.412-47.537-50.269-60.578-13.478-8.048-28.343-13.125-43.461-14.808-14.879-1.655-30.018.007-44.284 5.407-37.461 14.189-50.601 41.912-66.522 74.028-3.422 6.887-1.964 6.964-5.893.078-17.576-30.87-33.786-63.684-70.127-75.725-12.879-4.26-26.554-5.408-40.088-3.845-13.83 1.606-27.546 6.028-40.207 12.83-25.068 13.485-45.883 36.215-55.382 64.916-31.525 95.237 83.379 188.376 170.42 258.918 12.97 10.506 25.363 20.547 36.834 30.251 15.449-13.288 32.356-26.695 49.995-40.687 87.815-69.634 195.291-154.872 158.984-250.785zm-29.173-95.842c29.483 17.589 54.094 45.531 67.663 81.351 46.924 123.973-73.479 219.471-171.871 297.485-22.829 18.11-44.418 35.228-61.078 50.41-7.626 7.478-19.85 7.894-27.969.711-13.9-12.323-31.033-26.201-49.312-41.01C94.743 332.128-32.73 228.808 7.688 106.7c12.956-39.151 41.144-70.042 75.028-88.266C99.939 9.175 118.705 3.147 137.724.943c19.337-2.232 38.983-.556 57.65 5.619 22.047 7.302 42.601 20.751 59.55 41.271 16.316-18.527 35.37-31.35 55.614-39.018 20.513-7.759 42.13-10.168 63.283-7.816 20.913 2.324 41.453 9.337 60.05 20.442z"/></svg>
+      </div>
+      <div class="drawer-name">Notificações</div>
+    </a>
+    <div class="drawer-item disable">
+      <div class="drawer-icon">
+        <svg aria-label="Conteúdo programado" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="18" role="img" viewBox="0 0 24 24" width="18"><title>Conteúdo programado</title><path fill-rule="evenodd" clip-rule="evenodd" d="M19 2.5H18V2C18 1.44727 17.5523 1 17 1C16.4477 1 16 1.44727 16 2V2.5H8V2C8 1.44727 7.55225 1 7 1C6.44775 1 6 1.44727 6 2V2.5H5C2.79443 2.5 1 4.28223 1 6.47266V19.0273C1 21.2178 2.79443 23 5 23H19C21.2056 23 23 21.2178 23 19.0273V6.47266C23 4.28223 21.2056 2.5 19 2.5ZM5 4.5H6V5C6 5.55273 6.44775 6 7 6C7.55225 6 8 5.55273 8 5V4.5H16V5C16 5.55273 16.4477 6 17 6C17.5523 6 18 5.55273 18 5V4.5H19C20.103 4.5 21 5.38477 21 6.47266V7H3V6.47266C3 5.38477 3.89697 4.5 5 4.5ZM19 21H5C3.89697 21 3 20.1152 3 19.0273V9H21V19.0273C21 20.1152 20.103 21 19 21ZM13 12.5C13 13.0523 12.5523 13.5 12 13.5C11.4477 13.5 11 13.0523 11 12.5C11 11.9477 11.4477 11.5 12 11.5C12.5523 11.5 13 11.9477 13 12.5ZM13 17C13 17.5523 12.5523 18 12 18C11.4477 18 11 17.5523 11 17C11 16.4477 11.4477 16 12 16C12.5523 16 13 16.4477 13 17ZM18 12.5C18 13.0523 17.5523 13.5 17 13.5C16.4477 13.5 16 13.0523 16 12.5C16 11.9477 16.4477 11.5 17 11.5C17.5523 11.5 18 11.9477 18 12.5ZM18 17C18 17.5523 17.5523 18 17 18C16.4477 18 16 17.5523 16 17C16 16.4477 16.4477 16 17 16C17.5523 16 18 16.4477 18 17ZM8 12.5C8 13.0523 7.55231 13.5 7 13.5C6.44775 13.5 6 13.0523 6 12.5C6 11.9477 6.44775 11.5 7 11.5C7.55231 11.5 8 11.9477 8 12.5ZM8 17C8 17.5523 7.55231 18 7 18C6.44775 18 6 17.5523 6 17C6 16.4477 6.44775 16 7 16C7.55231 16 8 16.4477 8 17Z"></path></svg>
+      </div>
+      <div class="drawer-name">Eventos</div>
+    </div>
+    <div class="drawer-item disable">
+      <div class="drawer-icon">
+        <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve"><g transform="translate(256,256) scale(0.77) translate(-192,-256)"><g transform="translate(192,469) scale(1.15) translate(-192,-469)"><path d="M384,448v-42.7c0-58.9-47.7-106.7-106.7-106.7H106.7C47.7,298.7,0,346.4,0,405.3V448c0,11.8,9.6,21.3,21.3,21.3c11.8,0,21.3-9.6,21.3-21.3v-42.7c0.1-35.3,28.7-63.9,64-64l170.7,0c35.3,0.1,63.9,28.7,64,64V448c0,11.8,9.6,21.3,21.3,21.3S384,459.8,384,448z"/><path d="M192,64v21.3c35.3,0.1,63.9,28.7,64,64c-0.1,35.3-28.7,63.9-64,64c-35.3-0.1-63.9-28.7-64-64c0.1-35.3,28.7-63.9,64-64V64V42.7c-58.9,0-106.7,47.7-106.7,106.7C85.3,208.3,133.1,256,192,256c58.9,0,106.7-47.7,106.7-106.7c0-58.9-47.7-106.7-106.7-106.7V64z"/></g><g transform="translate(10,0)"><path d="M512,448v-42.7c0-48.6-32.9-91.1-80-103.2c-11.4-2.9-23,3.9-26,15.3c-2.9,11.4,3.9,23,15.3,26c28.2,7.3,48,32.8,48,61.9V448c0,11.8,9.6,21.3,21.3,21.3S512,459.8,512,448z"/><path d="M336,87.4c28.9,7.4,48.1,33.5,48.1,61.9c0,5.2-0.6,10.6-2,15.9c-5.8,22.6-23.5,40.3-46.1,46.1c-11.4,2.9-18.3,14.5-15.4,26c2.9,11.4,14.5,18.3,26,15.4c37.7-9.7,67.2-39.1,76.9-76.9c2.3-8.8,3.4-17.7,3.4-26.5c0-47.6-32-90.9-80.2-103.3c-11.4-2.9-23,4-26,15.4C317.7,72.9,324.6,84.5,336,87.4L336,87.4z"/></g><g transform="translate(374,0) scale(-1,1)"><path d="M512,448v-42.7c0-48.6-32.9-91.1-80-103.2c-11.4-2.9-23,3.9-26,15.3c-2.9,11.4,3.9,23,15.3,26c28.2,7.3,48,32.8,48,61.9V448c0,11.8,9.6,21.3,21.3,21.3S512,459.8,512,448z"/><path d="M336,87.4c28.9,7.4,48.1,33.5,48.1,61.9c0,5.2-0.6,10.6-2,15.9c-5.8,22.6-23.5,40.3-46.1,46.1c-11.4,2.9-18.3,14.5-15.4,26c2.9,11.4,14.5,18.3,26,15.4c37.7-9.7,67.2-39.1,76.9-76.9c2.3-8.8,3.4-17.7,3.4-26.5c0-47.6-32-90.9-80.2-103.3c-11.4-2.9-23,4-26,15.4C317.7,72.9,324.6,84.5,336,87.4L336,87.4z"/></g></g></svg>
+      </div>
+      <div class="drawer-name">Grupos</div>
+    </div>
+    <a href="edit.html" class="drawer-item hidden">
+      <div class="drawer-icon">
+        <svg aria-label="Nova mensagem"  fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Nova mensagem</title><path d="M12.202 3.203H5.25a3 3 0 0 0-3 3V18.75a3 3 0 0 0 3 3h12.547a3 3 0 0 0 3-3v-6.952" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M10.002 17.226H6.774v-3.228L18.607 2.165a1.417 1.417 0 0 1 2.004 0l1.224 1.225a1.417 1.417 0 0 1 0 2.004Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="16.848" x2="20.076" y1="3.924" y2="7.153"></line></svg>
+      </div>
+      <div class="drawer-name">Editar perfil</div>
+    </a>
+    <div class="drawer-title">Outros</div>
+    <a href="terms.html" class="drawer-item">
+      <div class="drawer-icon">
+        <svg aria-label="" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title></title><path d="M3 13.5a9 9 0 0 0 18 0V4.488A17.848 17.848 0 0 1 12 1.5a17.848 17.848 0 0 1-9 2.988Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="m11.283 7.925-.934 2.094-2.403.277a.785.785 0 0 0-.425 1.372l1.808 1.572-.523 2.342a.785.785 0 0 0 1.177.839L12 15.18l2.017 1.241a.785.785 0 0 0 1.177-.84l-.523-2.341 1.808-1.572a.785.785 0 0 0-.425-1.372l-2.403-.277-.934-2.094a.785.785 0 0 0-1.434 0Z" fill-rule="evenodd"></path></svg>
+      </div>
+      <div class="drawer-name">Termos</div>
+    </a>
+    <a href="/updates.html" class="drawer-item">
+      <div class="drawer-icon">
+        <svg aria-label="" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title></title><path d="M3.642 16.11V6.033a1.192 1.192 0 0 1 1.192-1.192h13.433a1.192 1.192 0 0 1 1.192 1.192m-5.343 13.125H3.778A1.778 1.778 0 0 1 2 17.38v-1.27h11.917" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M22 17.832v.16a1.322 1.322 0 0 1-.121.7.826.826 0 0 1-.343.345 1.316 1.316 0 0 1-.7.121h-2.755a1.315 1.315 0 0 1-.7-.121.826.826 0 0 1-.343-.344 1.321 1.321 0 0 1-.12-.7V10.2a1.321 1.321 0 0 1 .12-.7.826.826 0 0 1 .344-.344 1.315 1.315 0 0 1 .699-.122h2.755a1.315 1.315 0 0 1 .7.122.826.826 0 0 1 .343.343A1.322 1.322 0 0 1 22 10.2v7.632Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path></svg>
+      </div>
+      <div class="drawer-name">Sobre</div>
+    </a>
+  </div>
+</div>
+
+<div class="feed-page app-view" id="feedPage">
+  <div class="navbar-top" id="navbar-top">
+    <div class="header-box left">
+      <button class="top-btn" id="openDrawerBtn">
+        <svg fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Configurações</title><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="3" x2="21" y1="4" y2="4"></line><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="3" x2="21" y1="12" y2="12"></line><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="3" x2="21" y1="20" y2="20"></line></svg>
+      </button>
+      <!-- <button class="top-btn" id="openPostLayerNav">
+        <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"viewBox="0 0 512 512"xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Layer_x0020_1"><path fill="#cacaca" fill-rule="nonzero" d="M154.914 0l202.172 0c42.619,0 81.357,17.421 109.425,45.489l1.202 1.306c27.36,28.002 44.287,66.208 44.287,108.119l0 202.172c0,42.619 -17.421,81.357 -45.489,109.425 -28.068,28.068 -66.806,45.489 -109.425,45.489l-202.172 0c-42.545,0 -81.268,-17.443 -109.381,-45.533 -28.112,-28.024 -45.533,-66.762 -45.533,-109.381l0 -202.172c0,-42.523 17.421,-81.231 45.489,-109.336l0.089 -0.089c28.156,-28.09 66.842,-45.489 109.336,-45.489zm79.607 126.587c0,-11.857 9.621,-21.479 21.479,-21.479 11.858,0 21.479,9.622 21.479,21.479l0 107.934 107.934 0c11.857,0 21.479,9.621 21.479,21.479 0,11.858 -9.622,21.479 -21.479,21.479l-107.934 0 0 107.934c0,11.857 -9.621,21.479 -21.479,21.479 -11.858,0 -21.479,-9.622 -21.479,-21.479l0 -107.934 -107.934 0c-11.857,0 -21.479,-9.621 -21.479,-21.479 0,-11.858 9.622,-21.479 21.479,-21.479l107.934 0 0 -107.934zm122.565 -83.629l-202.172 0c-30.828,0 -58.815,12.573 -79.055,32.813l-0.088 0.088c-20.24,20.24 -32.813,48.227 -32.813,79.055l0 202.172c0,30.762 12.603,58.756 32.901,79.055l0 0.088c20.24,20.24 48.227,32.813 79.055,32.813l202.172 0c30.762,0 58.756,-12.603 79.055,-32.901 20.298,-20.299 32.901,-48.293 32.901,-79.055l0 -202.172c0,-30.312 -12.16,-57.878 -31.802,-78.029l-1.099 -1.026c-20.299,-20.298 -48.293,-32.901 -79.055,-32.901z"/></g></svg>
+      </button> -->
+    </div>
+    <div class="header-box">
+      <div class="logo-mobile" id="logo">RealMe</div>
+    </div>
+    <div class="header-box right">
+      <a href="notifications.html" class="top-btn2">
+        <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 456.549"><path fill-rule="nonzero" d="M463.044 117.283c-10.125-26.729-28.412-47.537-50.269-60.578-13.478-8.048-28.343-13.125-43.461-14.808-14.879-1.655-30.018.007-44.284 5.407-37.461 14.189-50.601 41.912-66.522 74.028-3.422 6.887-1.964 6.964-5.893.078-17.576-30.87-33.786-63.684-70.127-75.725-12.879-4.26-26.554-5.408-40.088-3.845-13.83 1.606-27.546 6.028-40.207 12.83-25.068 13.485-45.883 36.215-55.382 64.916-31.525 95.237 83.379 188.376 170.42 258.918 12.97 10.506 25.363 20.547 36.834 30.251 15.449-13.288 32.356-26.695 49.995-40.687 87.815-69.634 195.291-154.872 158.984-250.785zm-29.173-95.842c29.483 17.589 54.094 45.531 67.663 81.351 46.924 123.973-73.479 219.471-171.871 297.485-22.829 18.11-44.418 35.228-61.078 50.41-7.626 7.478-19.85 7.894-27.969.711-13.9-12.323-31.033-26.201-49.312-41.01C94.743 332.128-32.73 228.808 7.688 106.7c12.956-39.151 41.144-70.042 75.028-88.266C99.939 9.175 118.705 3.147 137.724.943c19.337-2.232 38.983-.556 57.65 5.619 22.047 7.302 42.601 20.751 59.55 41.271 16.316-18.527 35.37-31.35 55.614-39.018 20.513-7.759 42.13-10.168 63.283-7.816 20.913 2.324 41.453 9.337 60.05 20.442z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="primary-badge nt">
+    <div class="badge-item">
+      <div class="badge-icon">
+        <svg aria-label="Perfil" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Perfil</title><circle cx="12" cy="6.5" r="5.5" fill="currentColor"></circle><path d="M12 13.5c3.955 0 7.465 1.88 9.552 4.77 1.015 1.406.219 3.252-1.361 3.69-1.705.473-4.518 1.04-8.192 1.04-3.67 0-6.488-.57-8.2-1.046-1.587-.44-2.356-2.295-1.351-3.686C4.534 15.38 8.045 13.5 12 13.5Z" fill="currentColor"></path></svg>
+      </div>
+      <div class="badge-label">2+</div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-icon">
+        <svg aria-label="Descurtir" class="x1lliihq x1n2onr6 xxk16z8" fill="currentColor" height="24" role="img" viewBox="0 0 48 48" width="24"><title>Descurtir</title><path d="M34.6 3.1c-4.5 0-7.9 1.8-10.6 5.6-2.7-3.7-6.1-5.5-10.6-5.5C6 3.1 0 9.6 0 17.6c0 7.3 5.4 12 10.6 16.5.6.5 1.3 1.1 1.9 1.7l2.3 2c4.4 3.9 6.6 5.9 7.6 6.5.5.3 1.1.5 1.6.5s1.1-.2 1.6-.5c1-.6 2.8-2.2 7.8-6.8l2-1.8c.7-.6 1.3-1.2 2-1.7C42.7 29.6 48 25 48 17.6c0-8-6-14.5-13.4-14.5z"></path></svg>
+      </div>
+      <div class="badge-label">17+</div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-icon">
+        <svg aria-label="Comentar" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Comentar</title><path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path></svg>
+      </div>
+      <div class="badge-label">9+</div>
+    </div>
+  </div>
+
+  <div class="primary-badge dm">
+    <div class="badge-item">
+      <div class="badge-label">24+</div>
+    </div>
+  </div>
+
+  <div class="primary-badge act">
+    <div class="badge-item">
+      <div class="badge-icon">
+        <svg aria-label="" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title></title><path d="m18.509 14.757-4.285-2.474a.857.857 0 0 0-1.286.743v4.948a.857.857 0 0 0 1.286.742l4.285-2.474a.857.857 0 0 0 0-1.485ZM5.225 3.977a1.25 1.25 0 1 0 1.25 1.25 1.25 1.25 0 0 0-1.25-1.25ZM19.5 7.5h-3v-3a4.004 4.004 0 0 0-4-4h-8a4.004 4.004 0 0 0-4 4v8a4.004 4.004 0 0 0 4 4h3v3a4.004 4.004 0 0 0 4 4h8a4.004 4.004 0 0 0 4-4v-8a4.004 4.004 0 0 0-4-4Zm-12 7h-3a1.997 1.997 0 0 1-1.882-1.349l2.607-2.607L7.5 12.819Zm.23-4.28L6.41 8.9a1.679 1.679 0 0 0-2.37 0L2.5 10.44V4.5a2.003 2.003 0 0 1 2-2h8a2.003 2.003 0 0 1 2 2v3h-3a3.992 3.992 0 0 0-3.77 2.72ZM21.5 19.5a2.003 2.003 0 0 1-2 2h-8a2.003 2.003 0 0 1-2-2v-8a2.003 2.003 0 0 1 2-2h8a2.003 2.003 0 0 1 2 2Z"></path></svg>
+      </div>
+      <div class="badge-label">31+</div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-icon">
+        <svg aria-label="Comentar" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Comentar</title><path d="M20.656 17.008a9.993 9.993 0 1 0-3.59 3.615L22 22Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path></svg>
+      </div>
+      <div class="badge-label">19+</div>
+    </div>
+    <div class="badge-item">
+      <div class="badge-icon">
+        <svg aria-label="Perfil" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Perfil</title><circle cx="12" cy="6.5" r="5.5" fill="currentColor"></circle><path d="M12 13.5c3.955 0 7.465 1.88 9.552 4.77 1.015 1.406.219 3.252-1.361 3.69-1.705.473-4.518 1.04-8.192 1.04-3.67 0-6.488-.57-8.2-1.046-1.587-.44-2.356-2.295-1.351-3.686C4.534 15.38 8.045 13.5 12 13.5Z" fill="currentColor"></path></svg>
+      </div>
+      <div class="badge-label">9+</div>
+    </div>
   </div>
 
   <main class="welcome-container" id="scroll_page">
@@ -436,7 +585,13 @@
     </div>
   </main>
 
+
   <div class="navbar-bottom">
+    <div class="create-btn-area">
+      <button class="create-btn" id="openPostLayerNav">
+        <svg aria-label="Novo post" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Novo post</title><path d="M21 11h-8V3a1 1 0 1 0-2 0v8H3a1 1 0 1 0 0 2h8v8a1 1 0 1 0 2 0v-8h8a1 1 0 1 0 0-2Z"></path></svg>
+      </button>
+    </div>
     <div class="progress-bar" id="progressBar">
       <div class="progress-bar-fill" id="progressFill"></div>
     </div>
@@ -510,6 +665,64 @@
         <svg aria-label="Mensagens" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Mensagens</title><path d="M22.513 3.576C21.826 2.552 20.617 2 19.384 2H4.621c-1.474 0-2.878.818-3.46 2.173-.6 1.398-.297 2.935.784 3.997l3.359 3.295a1 1 0 0 0 1.195.156l8.522-4.849a1 1 0 1 1 .988 1.738l-8.526 4.851a1 1 0 0 0-.477 1.104l1.218 5.038c.343 1.418 1.487 2.534 2.927 2.766.208.034.412.051.616.051 1.26 0 2.401-.644 3.066-1.763l7.796-13.118a3.572 3.572 0 0 0-.116-3.863Z"></path></svg>
       </button>
     </form>
+  </div>
+</div>
+
+<div class="sidebar">
+  <div class="logo-area">
+    <div class="logo">RealMe</div>
+  </div>
+  <div class="sidebar-area">
+    <a href="" class="sidebar-btn active">
+      <svg aria-label="Página inicial" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Página inicial</title><path d="m21.762 8.786-7-6.68a3.994 3.994 0 0 0-5.524 0l-7 6.681A4.017 4.017 0 0 0 1 11.68V19c0 2.206 1.794 4 4 4h3.005a1 1 0 0 0 1-1v-7.003a2.997 2.997 0 0 1 5.994 0V22a1 1 0 0 0 1 1H19c2.206 0 4-1.794 4-4v-7.32a4.02 4.02 0 0 0-1.238-2.894Z"></path></svg>
+      <p>Inicio</p>
+    </a>
+    <a href="/friends.html" class="sidebar-btn">
+      <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve"><g><path d="M384,448v-42.7c0-58.9-47.7-106.7-106.7-106.7H106.7C47.7,298.7,0,346.4,0,405.3V448c0,11.8,9.6,21.3,21.3,21.3c11.8,0,21.3-9.6,21.3-21.3v-42.7c0.1-35.3,28.7-63.9,64-64l170.7,0c35.3,0.1,63.9,28.7,64,64V448c0,11.8,9.6,21.3,21.3,21.3S384,459.8,384,448z"/><path d="M192,64v21.3c35.3,0.1,63.9,28.7,64,64c-0.1,35.3-28.7,63.9-64,64c-35.3-0.1-63.9-28.7-64-64c0.1-35.3,28.7-63.9,64-64V64V42.7c-58.9,0-106.7,47.7-106.7,106.7C85.3,208.3,133.1,256,192,256c58.9,0,106.7-47.7,106.7-106.7c0-58.9-47.7-106.7-106.7-106.7V64z"/><path d="M512,448v-42.7c0-48.6-32.9-91.1-80-103.2c-11.4-2.9-23,3.9-26,15.3c-2.9,11.4,3.9,23,15.3,26c28.2,7.3,48,32.8,48,61.9V448c0,11.8,9.6,21.3,21.3,21.3S512,459.8,512,448z"/><path d="M336,87.4c28.9,7.4,48.1,33.5,48.1,61.9c0,5.2-0.6,10.6-2,15.9c-5.8,22.6-23.5,40.3-46.1,46.1c-11.4,2.9-18.3,14.5-15.4,26c2.9,11.4,14.5,18.3,26,15.4c37.7-9.7,67.2-39.1,76.9-76.9c2.3-8.8,3.4-17.7,3.4-26.5c0-47.6-32-90.9-80.2-103.3c-11.4-2.9-23,4-26,15.4C317.7,72.9,324.6,84.5,336,87.4L336,87.4z"/></g></svg>
+      <p>Encontrar Amigos</p>
+    </a>
+    <a href="/direct.html" class="sidebar-btn">
+      <svg aria-label="Mensagens" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><path d="M13.973 20.046 21.77 6.928C22.8 5.195 21.55 3 19.535 3H4.466C2.138 3 .984 5.825 2.646 7.456l4.842 4.752 1.723 7.121c.548 2.266 3.571 2.721 4.762.717Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="7.488" x2="15.515" y1="12.208" y2="7.641"></line></svg>
+      <p>Mensagens</p>
+    </a>
+    <a href="/feed.html?create" class="sidebar-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"viewBox="0 0 512 512"xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Layer_x0020_1"><path fill="currentColor" fill-rule="nonzero" d="M154.914 0l202.172 0c42.619,0 81.357,17.421 109.425,45.489l1.202 1.306c27.36,28.002 44.287,66.208 44.287,108.119l0 202.172c0,42.619 -17.421,81.357 -45.489,109.425 -28.068,28.068 -66.806,45.489 -109.425,45.489l-202.172 0c-42.545,0 -81.268,-17.443 -109.381,-45.533 -28.112,-28.024 -45.533,-66.762 -45.533,-109.381l0 -202.172c0,-42.523 17.421,-81.231 45.489,-109.336l0.089 -0.089c28.156,-28.09 66.842,-45.489 109.336,-45.489zm79.607 126.587c0,-11.857 9.621,-21.479 21.479,-21.479 11.858,0 21.479,9.622 21.479,21.479l0 107.934 107.934 0c11.857,0 21.479,9.621 21.479,21.479 0,11.858 -9.622,21.479 -21.479,21.479l-107.934 0 0 107.934c0,11.857 -9.621,21.479 -21.479,21.479 -11.858,0 -21.479,-9.622 -21.479,-21.479l0 -107.934 -107.934 0c-11.857,0 -21.479,-9.621 -21.479,-21.479 0,-11.858 9.622,-21.479 21.479,-21.479l107.934 0 0 -107.934zm122.565 -83.629l-202.172 0c-30.828,0 -58.815,12.573 -79.055,32.813l-0.088 0.088c-20.24,20.24 -32.813,48.227 -32.813,79.055l0 202.172c0,30.762 12.603,58.756 32.901,79.055l0 0.088c20.24,20.24 48.227,32.813 79.055,32.813l202.172 0c30.762,0 58.756,-12.603 79.055,-32.901 20.298,-20.299 32.901,-48.293 32.901,-79.055l0 -202.172c0,-30.312 -12.16,-57.878 -31.802,-78.029l-1.099 -1.026c-20.299,-20.298 -48.293,-32.901 -79.055,-32.901z"/></g></svg>
+      <p>Criar</p>
+    </a>
+    <a href="notifications.html" class="sidebar-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 456.549"><path fill-rule="nonzero" d="M463.044 117.283c-10.125-26.729-28.412-47.537-50.269-60.578-13.478-8.048-28.343-13.125-43.461-14.808-14.879-1.655-30.018.007-44.284 5.407-37.461 14.189-50.601 41.912-66.522 74.028-3.422 6.887-1.964 6.964-5.893.078-17.576-30.87-33.786-63.684-70.127-75.725-12.879-4.26-26.554-5.408-40.088-3.845-13.83 1.606-27.546 6.028-40.207 12.83-25.068 13.485-45.883 36.215-55.382 64.916-31.525 95.237 83.379 188.376 170.42 258.918 12.97 10.506 25.363 20.547 36.834 30.251 15.449-13.288 32.356-26.695 49.995-40.687 87.815-69.634 195.291-154.872 158.984-250.785zm-29.173-95.842c29.483 17.589 54.094 45.531 67.663 81.351 46.924 123.973-73.479 219.471-171.871 297.485-22.829 18.11-44.418 35.228-61.078 50.41-7.626 7.478-19.85 7.894-27.969.711-13.9-12.323-31.033-26.201-49.312-41.01C94.743 332.128-32.73 228.808 7.688 106.7c12.956-39.151 41.144-70.042 75.028-88.266C99.939 9.175 118.705 3.147 137.724.943c19.337-2.232 38.983-.556 57.65 5.619 22.047 7.302 42.601 20.751 59.55 41.271 16.316-18.527 35.37-31.35 55.614-39.018 20.513-7.759 42.13-10.168 63.283-7.816 20.913 2.324 41.453 9.337 60.05 20.442z"/></svg>
+      <p>Notificações</p>
+    </a>
+    <a href="activities.html" class="sidebar-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M225.38 233.37c-12.5 12.5-12.5 32.76 0 45.25 12.49 12.5 32.76 12.5 45.25 0 12.5-12.5 12.5-32.76 0-45.25-12.5-12.49-32.76-12.49-45.25 0zM248 8C111.03 8 0 119.03 0 256s111.03 248 248 248 248-111.03 248-248S384.97 8 248 8zm126.14 148.05L308.17 300.4a31.938 31.938 0 0 1-15.77 15.77l-144.34 65.97c-16.65 7.61-33.81-9.55-26.2-26.2l65.98-144.35a31.938 31.938 0 0 1 15.77-15.77l144.34-65.97c16.65-7.6 33.8 9.55 26.19 26.2z"/></svg>
+      <p>Atividades</p>
+    </a>
+    <a href="profile.html" class="sidebar-btn">
+      <img src="../public/img/default.jpg" alt="Perfil" class="profile-mini" id="navPicPc" loading="lazy" decoding="async" data-i18n-attr="alt:common.perfil">
+      <p>Perfil</p>
+    </a>
+    <button class="sidebar-btn">
+      <svg fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>Configurações</title><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="3" x2="21" y1="4" y2="4"></line><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="3" x2="21" y1="12" y2="12"></line><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="3" x2="21" y1="20" y2="20"></line></svg>
+      <p>Mais</p>
+    </button>
+  </div>
+</div>
+
+<div class="side-ad-area">
+  <div class="side-ad">
+    
+    <div class="geezbook-ad">
+      <div class="geez-ad-top">
+        <div class="geezbook-title"><img src="data:image/png;base64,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" alt=""></div>
+        <div class="geezbook-sub">Join Geezbook Today! Facebook 2012 Revival.</div>
+      </div>
+      <div class="geez-ad-bottom">
+        <div class="view-ad-btn-area">
+          <button class="view-ad-btn">Join Geezbook!</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
