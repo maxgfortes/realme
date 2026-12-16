@@ -9,6 +9,7 @@
 
 .presence-dot {
   position: absolute;
+  display: none;
   right: 0;
   bottom: 0;
   width: 28%;
