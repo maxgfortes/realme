@@ -18,16 +18,19 @@ const openViewMoreBtn = $("openViewMoreBtn");
 const editAboutBtn = $("editAboutBtn");
 const saveAboutBtn = $("saveAboutBtn");
 const cancelAboutBtn = $("cancelAboutBtn");
+const profilePage = document.getElementById("profilePage");
 
 function openAboutMenu() {
   aboutMenuArea.classList.add("active");
   aboutMenuOverlay.classList.add("active");
   aboutMenu.classList.add("active");
+  profilePage.classList.add("about-open");
 }
 
 function closeAboutMenu() {
   aboutMenuOverlay.classList.remove("active");
   aboutMenu.classList.remove("active");
+  profilePage.classList.remove("about-open");
   setTimeout(() => aboutMenuArea.classList.remove("active"), 300);
 }
 
