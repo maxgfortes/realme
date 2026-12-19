@@ -857,5 +857,11 @@ export default {
   "wall.postingProgress": "Postando... {percent}%",
   "wall.writeMessage": "Escreva uma mensagem...",
   "welcome.conecte_se_com_seus_amigos": "Conecte-se com seus amigos e pessoas ao seu redor",
-  "welcome.foto_de_usuario": "Foto de usuario"
+  "welcome.foto_de_usuario": "Foto de usuario",
+  "profile.preview.relationship": "Está",
+  "profile.preview.location":     "Mora em",
+  "profile.preview.searching":    "Buscando por",
+  "profile.preview.birthday":     "Aniversário",
+  "profile.preview.joinedAt":     "Entrou em",
+  "profile.preview.gender":       "Gênero"
 };
