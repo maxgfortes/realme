@@ -6,6 +6,7 @@ import { renderLinks } from "./links.js";
 import { renderAboutMenu } from "./aboutRender.js";
 import { renderStats } from "./profileStats.js";
 import { renderMusic } from "./profileMusic.js";
+import { renderAboutPreview } from "./aboutPreview.js";
 
 export function renderProfile(data) {
   applyProfileTheme(data.media?.profileTheme);
@@ -20,5 +21,6 @@ export function renderProfile(data) {
   renderBio(data.moreInfos);
   renderLinks(data.links);
   renderAboutMenu();
+  renderAboutPreview();
   renderStats(data.stats);
 }
