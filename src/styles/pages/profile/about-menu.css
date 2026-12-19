@@ -228,3 +228,66 @@
     align-items: flex-start;
     align-self: stretch;
 }
+
+
+.user-about-area {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.user-about-container {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.about-preview-item {
+    border-radius: 99px;
+    padding: 4px 10px;
+    background: transparent;
+    border: 0.5px #272727 solid;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: min(100%, 220px);
+    min-width: 0;
+}
+
+.about-preview-item svg {
+    height: 14px;
+    width: 14px;
+    flex-shrink: 0;
+}
+
+.about-preview-item p {
+    color: #fff;
+    font-weight: bold;
+    font-size: 13px;
+    margin: 0;
+    min-width: 0;
+    display: flex;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.about-preview-item span {
+    font-weight: normal;
+    color: #ddd;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.about-preview-item.more {
+    background: #2b2f33;
+    color: #fff;
+    font-weight: bold;
+    font-size: 13px;
+    border: none;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.about-preview-item.more span {
+    display: none;
+}
