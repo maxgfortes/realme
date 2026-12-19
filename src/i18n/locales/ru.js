@@ -857,5 +857,11 @@ export default {
   "wall.postingProgress": "Публикация... {percent}%",
   "wall.writeMessage": "Напишите сообщение...",
   "welcome.conecte_se_com_seus_amigos": "Общайтесь с друзьями и людьми вокруг вас",
-  "welcome.foto_de_usuario": "Фото пользователя"
+  "welcome.foto_de_usuario": "Фото пользователя",
+  "profile.preview.relationship": "Находится",
+  "profile.preview.location": "Живёт в",
+  "profile.preview.searching": "Ищет",
+  "profile.preview.birthday": "День рождения",
+  "profile.preview.joinedAt": "Присоединился",
+  "profile.preview.gender": "Пол"
 };

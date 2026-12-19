@@ -554,7 +554,7 @@ export default {
   "profile.temas": "Temas",
   "profile.termos_e_uso": "Termos e uso",
   "profile.todos_os_direitos_reservados": "Todos os direitos reservados.",
-  "profile.ver_mais_sobre": "Ver mais sobre",
+  "profile.ver_mais_sobre": "Ver mais",
   "profile.visao_geral": "Visão geral:",
   "profile.visao_geral_aqui": "Visão geral aqui!",
   "profile.voltar_ao_inicio": "Voltar ao início",

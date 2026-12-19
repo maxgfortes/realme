@@ -486,7 +486,7 @@ export default {
   "post.wroteOnWall": " wrote on {name}'s wall",
   "profile.05_de_outubro": "October 05",
   "profile.2026_realme_desenvolvido_por_maxgfortes": "2026© RealMe developed by maxgfortes.",
-  "profile.adicionar": "Add",
+  "profile.adicionar": "Add friend",
   "profile.amigos": "Friends",
   "profile.amigos_2": "friends",
   "profile.amizades_relacionamentos": "Friendship, relationships...",
@@ -554,7 +554,7 @@ export default {
   "profile.temas": "Themes",
   "profile.termos_e_uso": "Terms of use",
   "profile.todos_os_direitos_reservados": "All rights reserved.",
-  "profile.ver_mais_sobre": "See more about",
+  "profile.ver_mais_sobre": "See more",
   "profile.visao_geral": "Overview:",
   "profile.visao_geral_aqui": "Overview here!",
   "profile.voltar_ao_inicio": "Back to home",
@@ -857,5 +857,11 @@ export default {
   "wall.postingProgress": "Posting... {percent}%",
   "wall.writeMessage": "Write a message...",
   "welcome.conecte_se_com_seus_amigos": "Connect with your friends and the people around you",
-  "welcome.foto_de_usuario": "User photo"
+  "welcome.foto_de_usuario": "User photo",
+  "profile.preview.relationship": "Is",
+  "profile.preview.location": "Lives in",
+  "profile.preview.searching": "Looking for",
+  "profile.preview.birthday": "Birthday",
+  "profile.preview.joinedAt": "Joined",
+  "profile.preview.gender": "Gender"
 };
