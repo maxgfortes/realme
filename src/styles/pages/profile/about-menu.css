@@ -291,3 +291,7 @@
 .about-preview-item.more span {
     display: none;
 }
+
+.profile-page.about-open {
+    transform: scale(.95);   
+}
