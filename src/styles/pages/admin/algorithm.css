@@ -1,0 +1,500 @@
+#panel-algorithm {
+  animation: none;
+  padding-bottom: 90px;
+}
+
+.algo-view[hidden],
+.algo-bar[hidden],
+.algo-review[hidden] {
+  display: none;
+}
+
+.algo-link {
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--mute);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.algo-card-head,
+.algo-control-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.algo-card-head .card-title {
+  margin: 0;
+}
+
+.algo-control {
+  position: relative;
+  padding: 12px 0;
+}
+
+.algo-control-head strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: .92rem;
+}
+
+.algo-control.changed .algo-control-head strong::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-color);
+}
+
+.algo-help {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--mute);
+  font-size: .68rem;
+  font-weight: 700;
+}
+
+.algo-help::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 5;
+  top: 40px;
+  left: 0;
+  width: max-content;
+  max-width: min(300px, 100%);
+  padding: 10px 12px;
+  border-radius: var(--radius-12);
+  background: #2c2c2e;
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .16s ease;
+  pointer-events: none;
+}
+
+.algo-help.open::after,
+.algo-help:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .algo-help:hover::after {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.algo-number {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .78rem;
+  color: var(--mute);
+}
+
+.algo-number input {
+  width: 76px;
+  padding: 7px 8px;
+  border: none;
+  border-radius: var(--radius-12);
+  background: var(--bg);
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+
+.algo-number input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.algo-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 6px 0 0;
+  padding: 0;
+  background: none;
+  touch-action: pan-y;
+}
+
+.algo-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--primary-color) var(--fill, 0%), var(--bg) var(--fill, 0%));
+}
+
+.algo-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--primary-color) var(--fill, 0%), var(--bg) var(--fill, 0%));
+}
+
+.algo-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+}
+
+.algo-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.algo-limits {
+  display: flex;
+  justify-content: space-between;
+  font-size: .7rem;
+  color: var(--mute);
+}
+
+.algo-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.algo-options button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius-14);
+  background: var(--bg);
+  color: var(--mute);
+  font-size: .8rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.algo-options button.active {
+  background: #fff;
+  color: #0f0f0f;
+}
+
+.algo-view details > summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.algo-view details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.algo-fold > summary {
+  justify-content: space-between;
+}
+
+.algo-fold > summary strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .95rem;
+}
+
+.algo-fold.off > summary strong,
+.algo-share.off {
+  opacity: .5;
+}
+
+.algo-fold[open] > summary {
+  margin-bottom: 6px;
+}
+
+.algo-share {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(70px, 1fr) 92px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: .82rem;
+}
+
+.algo-share b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.algo-share-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.algo-share-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--primary-color);
+  transition: width .2s ease;
+}
+
+.algo-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .8rem;
+  color: var(--mute);
+}
+
+.algo-status strong {
+  display: block;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.algo-status.good strong {
+  color: #3ecf8e;
+}
+
+.algo-status.bad strong {
+  color: #ff6b78;
+}
+
+.algo-table-wrap {
+  overflow-x: auto;
+}
+
+.algo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.algo-table th,
+.algo-table td {
+  padding: 8px 6px;
+  text-align: right;
+}
+
+.algo-table th {
+  color: var(--mute);
+  font-size: .72rem;
+}
+
+.algo-table td:first-child {
+  text-align: left;
+}
+
+.algo-preset-list {
+  display: grid;
+  grid-auto-columns: 200px;
+  grid-auto-flow: column;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.algo-preset-list button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: none;
+  border-radius: var(--radius-14);
+  background: var(--bg);
+  color: #fff;
+  font-size: .9rem;
+  text-align: left;
+}
+
+.algo-preset-list span {
+  color: var(--mute);
+  font-size: .76rem;
+  line-height: 1.35;
+}
+
+.algo-bar {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  width: min(728px, calc(100% - 24px));
+  padding: 12px 14px;
+  border-radius: var(--radius-16);
+  background: #2c2c2e;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .45);
+  transform: translateX(-50%);
+}
+
+.algo-bar > span {
+  flex: 1 1 160px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.btn.algo-secondary {
+  background: #48484a;
+}
+
+.algo-review {
+  max-height: 40vh;
+  margin: 10px 0;
+  overflow-y: auto;
+}
+
+.algo-change {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  font-size: .82rem;
+}
+
+.algo-change > span:last-child {
+  text-align: right;
+}
+
+.algo-change s {
+  color: var(--mute);
+}
+
+.algo-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: none;
+  border-radius: var(--radius-16);
+  background: var(--card);
+  color: #fff;
+  text-align: left;
+}
+
+.algo-person img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.algo-person small,
+.algo-result-text small {
+  display: block;
+  color: var(--mute);
+  font-size: .78rem;
+}
+
+.algo-result.blocked > summary > :not(.algo-result-text) {
+  opacity: .45;
+}
+
+.algo-result-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.algo-result-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.algo-score {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.algo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.algo-result[open] > summary {
+  margin-bottom: 10px;
+}
+
+.algo-facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: .82rem;
+  color: var(--mute);
+}
+
+.algo-facts strong {
+  color: #fff;
+  font-size: .95rem;
+}
+
+.algo-result .algo-facts {
+  margin-top: 10px;
+}
+
+.algo-log {
+  display: flex;
+  flex-direction: column;
+  padding: 7px 0;
+}
+
+.algo-search-form label {
+  display: grid;
+  grid-template-columns: 1fr 130px;
+  gap: 4px 8px;
+  margin-bottom: 12px;
+  font-size: .8rem;
+  color: var(--mute);
+}
+
+.algo-search-form label span {
+  grid-column: 1 / -1;
+}
+
+.algo-search-form input,
+.algo-search-form select {
+  min-width: 0;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-12);
+  background: var(--bg);
+  color: #fff;
+  font-size: .92rem;
+}
+
+.algo-version .btn {
+  margin-top: 10px;
+}

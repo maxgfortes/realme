@@ -1,3 +1,4 @@
+import { FEED_ENDPOINT, trackPost } from "/src/shared/algoEvents.js";
 import { t } from "/src/i18n/i18n.js";
 import { db, auth } from "../../../../config/config.js";
 
@@ -48,7 +49,6 @@ let eventsUpperBound = null;
 let creatorIdsPromise = null;
 
 const PAGE_SIZE = 20;
-const FEED_ENDPOINT = "https://us-central1-ifriendmatch.cloudfunctions.net/feed";
 const LAST_SEEN_KEY = "feedLastSeen";
 const DEFAULT_CREATOR_PHOTO = "/public/img/default.jpg";
 const LIVE_ACTIVITY_TYPES = new Set([
@@ -541,6 +541,7 @@ function reviveFeedItem(item) {
         id: item.id,
         data,
         tier: item.tier || "",
+        source: item.source || "",
         creatorid: (item.type === "event" ? data.creatorId : data.creatorid) || item.creator?.uid || "",
         time: item.createdAt || 0,
         creator: {
@@ -650,6 +651,7 @@ async function renderFeedItems(items, creators) {
         });
 
         if (element && item.tier) element.dataset.feedTier = item.tier;
+        trackPost(element, item.source);
     });
 }
 

@@ -18,6 +18,7 @@ import {
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 import { app, db, auth } from "/src/config/config.js";
+import { FEED_ENDPOINT } from "/src/shared/algoEvents.js";
 
 const VAPID_KEY = "BMo3jh0D8qPPpaLywdvKZNiJfhi0RGtpvNkzSVsWD5ivJDvdjuvD4eGeRlRkyb59VcUG-PVhT2qSdrRcRO4qivg";
 const DEFAULT_ICON = "/public/img/icon.png";
@@ -125,8 +126,16 @@ function listenForeground(messaging) {
         image: data.image || notification.image || undefined,
         tag: data.tag || undefined,
         renotify: Boolean(data.tag),
-        data: { url: data.url || DEFAULT_URL }
+        data: { url: data.url || DEFAULT_URL, rid: data.rid || "" }
       });
+
+      if (data.rid) {
+        fetch(FEED_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ rid: data.rid, stage: "delivered" })
+        }).catch(() => undefined);
+      }
     } catch (error) {
       console.error("[push] não foi possível exibir notificação", error);
     }

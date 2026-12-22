@@ -19,8 +19,16 @@ import {
 
 import {
   setCurrentUserId,
-  coletarFiltros
+  coletarFiltros,
+  filtrosInputs
 } from "/src/js/pages/friends/filters-state.js";
+
+import {
+  coletarOpcoes,
+  onPrioridade
+} from "/src/js/pages/friends/priority.js";
+
+import { trackSearch } from "/src/shared/algoEvents.js";
 
 import {
   closeSearch
@@ -30,7 +38,11 @@ const PAGE_SIZE = 24;
 const LOAD_AT = 0.7;
 const MAX_AUTO = 6;
 
-const CACHE_KEY = "friends_seen_v3";
+const LIVE_DELAY = 700;
+const LIVE_MIN = 3;
+const COMMON_MAX = 3;
+
+const CACHE_KEY = "friends_seen_v4";
 const CACHE_TTL = 6 * 60 * 60 * 1000;
 const CACHE_MAX_PEOPLE = 100;
 const CACHE_MAX_QUEUE = 150;
@@ -52,12 +64,14 @@ const estado = {
   historico: [],
   carregando: false,
   acabou: false,
+  estrita: false,
   versao: 0
 };
 
 let usuarioRolou = false;
 let autoSeguidas = 0;
 let chaveAtual = "";
+let chavePronta = "";
 
 function lerCache() {
   try {
@@ -86,6 +100,7 @@ function salvarCache(chave, pessoas, fila) {
         key: chave,
         people: pessoas.slice(0, CACHE_MAX_PEOPLE),
         queue: fila.slice(0, CACHE_MAX_QUEUE),
+        strict: estado.estrita,
         history: estado.historico.slice(-HISTORY_MAX)
       })
     );
@@ -118,6 +133,40 @@ function fotoSegura(url) {
 
 const IMG_BANNER_PADRAO = "../public/img/bg.jpg";
 const IMG_FOTO_PADRAO = "../public/img/default.jpg";
+
+function afinidadeHTML(pessoa) {
+  if (pessoa.score === null || pessoa.score === undefined) return "";
+
+  const termos = (pessoa.common || []).flatMap((item) => item.terms).slice(0, COMMON_MAX);
+  const diferente = pessoa.different?.[0];
+  const detalhe = termos.length
+    ? termos.join(", ")
+    : diferente
+      ? t("friends.differs", { field: t(`friends.field.${diferente}`) })
+      : "";
+
+  return `
+    <div class="card-match">${esc(t("friends.match", { score: Number(pessoa.score) || 0 }))}</div>
+    <div class="card-common">${esc(detalhe)}</div>
+  `;
+}
+
+function separadorHTML() {
+  return `<div class="friends-divider">${esc(t("friends.morePeople"))}</div>`;
+}
+
+function listaHTML(pessoas, anterior = null) {
+  let ultima = anterior;
+
+  return pessoas.map((pessoa) => {
+    const extra = pessoa.score === null || pessoa.score === undefined;
+    const separar = extra && ultima && ultima.score !== null && ultima.score !== undefined;
+
+    ultima = pessoa;
+
+    return `${separar ? separadorHTML() : ""}${cardHTML(pessoa)}`;
+  }).join("");
+}
 
 function cardHTML(pessoa) {
   const username = pessoa.username || "";
@@ -153,6 +202,7 @@ function cardHTML(pessoa) {
       <div class="user-name">
         <div class="card-info">
           <div class="profile-username"><p>${esc(nome)}</p></div>
+          ${afinidadeHTML(pessoa)}
         </div>
         <button class="follow-btn${pessoa.sent ? " sent" : ""}" type="button"${pessoa.sent ? " disabled" : ""}>
           ${pessoa.sent ? t("friends.sent") : t("common.add")}
@@ -171,15 +221,15 @@ function renderizar(pessoas) {
     return;
   }
 
-  listaAmigos.innerHTML = pessoas.map(cardHTML).join("");
+  listaAmigos.innerHTML = listaHTML(pessoas);
 }
 
-function anexar(pessoas) {
+function anexar(pessoas, anterior) {
   if (!listaAmigos || !pessoas.length) return;
 
   listaAmigos.querySelector(".empty-search")?.remove();
 
-  listaAmigos.insertAdjacentHTML("beforeend", pessoas.map(cardHTML).join(""));
+  listaAmigos.insertAdjacentHTML("beforeend", listaHTML(pessoas, anterior));
 }
 
 function mostrarLoadingLeve() {
@@ -233,16 +283,26 @@ async function adicionar(uid, botao) {
   }
 }
 
+function registrarAcao(acao, uid) {
+  const pessoa = estado.pessoas.find((p) => p.uid === uid);
+
+  if (pessoa?.score) trackSearch(acao, (pessoa.common || []).map((item) => item.field));
+}
+
 listaAmigos?.addEventListener("click", (e) => {
   const botao = e.target.closest(".follow-btn");
 
-  if (!botao) return;
+  if (!botao) {
+    registrarAcao("opened", e.target.closest(".user")?.dataset.uid);
+    return;
+  }
 
   e.preventDefault();
   e.stopPropagation();
 
   if (botao.disabled) return;
 
+  registrarAcao("added", botao.closest(".user")?.dataset.uid);
   adicionar(botao.closest(".user")?.dataset.uid, botao);
 });
 
@@ -263,16 +323,31 @@ function registrarVistos(pessoas) {
   estado.historico = [...recentes].slice(-HISTORY_MAX);
 }
 
-async function buscar({ tipo = "inicial" } = {}) {
+function pedidoEspecifico() {
+  const filters = coletarFiltros();
+
+  return { filters, options: coletarOpcoes(Object.keys(filters)) };
+}
+
+function mostrarTotal(total = null) {
+  if (!btnBuscar) return;
+
+  btnBuscar.textContent = total === null
+    ? t("friends.buscar")
+    : total === 1
+      ? t("friends.seeOne")
+      : t("friends.seeMany", { total });
+}
+
+async function buscar({ tipo = "inicial", aoVivo = false } = {}) {
   const versao = ++estado.versao;
 
-  const req = tipo === "especifica"
-    ? { filters: coletarFiltros() }
-    : { similar: true };
+  const req = tipo === "especifica" ? pedidoEspecifico() : { similar: true };
 
   const chave = JSON.stringify(req);
 
   chaveAtual = chave;
+  chavePronta = "";
   autoSeguidas = 0;
 
   if (tipo !== "inicial") {
@@ -290,6 +365,7 @@ async function buscar({ tipo = "inicial" } = {}) {
 
     if (cache && cache.key === chave && cache.people?.length) {
       estado.historico = cache.history || [];
+      estado.estrita = Boolean(cache.strict);
 
       aplicarEstado(cache.people, cache.queue);
 
@@ -304,9 +380,14 @@ async function buscar({ tipo = "inicial" } = {}) {
   estado.carregando = true;
 
   try {
-    const dados = await chamar({ mode: "search", ...req, seen: estado.historico.slice(-HISTORY_MAX) });
+    const dados = await chamar({ mode: "search", ...req, live: aoVivo, seen: estado.historico.slice(-HISTORY_MAX) });
 
     if (versao !== estado.versao) return;
+
+    estado.estrita = dados.strict === true;
+    chavePronta = chave;
+
+    if (aoVivo) mostrarTotal(Number(dados.total) || 0);
 
     const pessoas = dados.people || [];
     const fila = dados.queue || [];
@@ -335,7 +416,8 @@ async function buscar({ tipo = "inicial" } = {}) {
 }
 
 async function carregarMais() {
-  if (estado.carregando || estado.acabou || !estado.pessoas.length) return;
+  if (estado.carregando || estado.acabou) return;
+  if (!estado.pessoas.length && (estado.estrita || !chavePronta)) return;
 
   estado.carregando = true;
   autoSeguidas++;
@@ -367,6 +449,8 @@ async function carregarMais() {
       }
 
       novas.sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+    } else if (estado.estrita) {
+      estado.acabou = true;
     } else {
       const exclude = [
         ...new Set([...estado.vistos, ...estado.historico])
@@ -385,11 +469,13 @@ async function carregarMais() {
 
     novas.forEach((p) => estado.vistos.add(p.uid));
 
+    const anterior = estado.pessoas[estado.pessoas.length - 1];
+
     estado.pessoas.push(...novas);
 
     registrarVistos(novas);
 
-    anexar(novas);
+    anexar(novas, anterior);
 
     persistirEstado();
   } catch (error) {
@@ -459,13 +545,42 @@ document.addEventListener(
   { capture: true, passive: true }
 );
 
+let esperaAoVivo = null;
+
+function agendarAoVivo() {
+  clearTimeout(esperaAoVivo);
+  mostrarTotal();
+
+  const { filters } = pedidoEspecifico();
+  const pronto = Object.values(filters).some((valor) => valor.length >= LIVE_MIN);
+
+  if (!pronto || !auth.currentUser) return;
+
+  esperaAoVivo = setTimeout(() => {
+    if (chavePronta === JSON.stringify(pedidoEspecifico())) return;
+
+    buscar({ tipo: "especifica", aoVivo: true });
+  }, LIVE_DELAY);
+}
+
+filtrosInputs.forEach((input) => input.addEventListener("input", agendarAoVivo));
+onPrioridade(agendarAoVivo);
+
 btnIgualAMim?.addEventListener("click", () => {
+  clearTimeout(esperaAoVivo);
   closeSearch();
   buscar({ tipo: "similar" });
 });
 
 btnBuscar?.addEventListener("click", () => {
+  clearTimeout(esperaAoVivo);
   closeSearch();
+
+  if (chavePronta && chavePronta === JSON.stringify(pedidoEspecifico())) {
+    agendarVerificacao();
+    return;
+  }
+
   buscar({ tipo: "especifica" });
 });
 

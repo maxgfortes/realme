@@ -14,6 +14,7 @@ const messaging = firebase.messaging();
 
 const DEFAULT_ICON = "/public/img/icon.png";
 const DEFAULT_URL = "/feed.html";
+const EVENTS_URL = "https://us-central1-ifriendmatch.cloudfunctions.net/feed";
 
 const CACHE = "realme-version-1.0.17";
 const PRECACHE = [
@@ -30,7 +31,7 @@ messaging.onBackgroundMessage((payload) => {
 
   const d = payload.data || {};
 
-  return self.registration.showNotification(
+  const shown = self.registration.showNotification(
     d.title || "RealMe",
     {
       body: d.body || "Você tem uma nova notificação",
@@ -41,11 +42,25 @@ messaging.onBackgroundMessage((payload) => {
       renotify: Boolean(d.tag),
       vibrate: [100, 50, 100],
       data: {
-        url: safeTarget(d.url || DEFAULT_URL)
+        url: safeTarget(d.url || DEFAULT_URL),
+        rid: d.rid || ""
       }
     }
   );
+
+  return Promise.all([shown, reportStage(d.rid, "delivered")]);
 });
+
+function reportStage(rid, stage) {
+  if (!rid) return Promise.resolve();
+
+  return fetch(EVENTS_URL, {
+    method: "POST",
+    keepalive: true,
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ rid, stage })
+  }).catch(() => undefined);
+}
 
 function safeTarget(rawUrl) {
   const fallback = new URL(DEFAULT_URL, self.location.origin).href;
@@ -79,6 +94,8 @@ self.addEventListener("notificationclick", (event) => {
     event.notification.data?.url || DEFAULT_URL
   );
 
+  event.waitUntil(reportStage(event.notification.data?.rid, "clicked"));
+
   event.waitUntil(
     clients.matchAll({
       type: "window",
@@ -102,6 +119,10 @@ self.addEventListener("notificationclick", (event) => {
       return clients.openWindow(target);
     })
   );
+});
+
+self.addEventListener("notificationclose", (event) => {
+  event.waitUntil(reportStage(event.notification.data?.rid, "dismissed"));
 });
 
 self.addEventListener("install", (event) => {

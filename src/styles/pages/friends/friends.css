@@ -452,3 +452,64 @@ body {
 .error-area p {
     font-weight: var(--font-weight-bold);
 }
+
+.filterHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-10);
+    margin-bottom: var(--space-4);
+}
+
+.priority-btn {
+    padding: var(--space-4) var(--space-10);
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-gray-13);
+    color: var(--color-text-muted);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-12, 12px);
+    font-weight: var(--font-weight-bold);
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.priority-btn[data-level="high"] {
+    color: var(--color-text-pure);
+    background: var(--color-bg-surface-raised);
+}
+
+.priority-btn[data-level="required"] {
+    color: var(--color-on-accent);
+    background: var(--primary-btn);
+}
+
+.priority-btn[data-level="low"] {
+    opacity: .6;
+}
+
+.card-match {
+    margin-top: var(--space-5);
+    font-size: 13px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-pure);
+    font-variant-numeric: tabular-nums;
+}
+
+.card-common {
+    min-height: 17px;
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 17px;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.friends-divider {
+    grid-column: 1 / -1;
+    padding: var(--space-10) var(--space-5) 0;
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-soft);
+}

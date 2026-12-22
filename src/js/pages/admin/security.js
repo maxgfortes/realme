@@ -25,7 +25,11 @@ const ACTION_LABEL = {
   "report.dismissed": "ignorou uma denúncia",
   "admin.setRole": "alterou o cargo de",
   "config.update": "alterou os controles do app",
-  "errors.clear": "limpou os erros"
+  "errors.clear": "limpou os erros",
+  "algo.draft": "salvou um rascunho do algoritmo",
+  "algo.discard": "descartou o rascunho do algoritmo",
+  "algo.publish": "publicou uma versão do algoritmo",
+  "algo.restore": "restaurou uma versão do algoritmo"
 };
 
 let config = {};

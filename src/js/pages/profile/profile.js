@@ -8,6 +8,7 @@ import "/src/shared/push.js";
 import "/src/shared/presence.js";
 import "./saved.js";
 import "./birthdays.js";
+import "./recommendationPrefs.js";
 
 import "./sideBar.js";
 import "./openEvent.js";

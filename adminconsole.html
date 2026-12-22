@@ -31,6 +31,7 @@
 
   <link rel="stylesheet" href="/src/styles/pages/admin/admin-legacy.css">
   <link rel="stylesheet" href="/src/styles/pages/admin/admin.css">
+  <link rel="stylesheet" href="/src/styles/pages/admin/algorithm.css">
 </head>
 <body>
 
@@ -50,6 +51,7 @@
     <button class="tab" type="button" data-tab="content">Conteúdo</button>
     <button class="tab" type="button" data-tab="users">Usuários</button>
     <button class="tab" type="button" data-tab="graph">Rede</button>
+    <button class="tab" type="button" data-tab="algorithm" data-min-role="admin">Algoritmo</button>
     <button class="tab" type="button" data-tab="messages">Mensagens</button>
     <button class="tab" type="button" data-tab="security" data-min-role="admin">Segurança</button>
     <button class="tab" type="button" data-tab="errors" data-min-role="admin">Erros</button>
@@ -158,6 +160,27 @@
     </div>
   </section>
 
+  <section class="panel" id="panel-algorithm" hidden>
+    <div class="panel-head"><h2>Algoritmo</h2></div>
+    <div class="segmented algo-tabs" id="algoTabs"></div>
+    <div class="card" id="algoPresets" hidden></div>
+    <div class="algo-view" id="algoView-overview" hidden></div>
+    <div class="algo-view" id="algoView-weights" hidden></div>
+    <div class="algo-view" id="algoView-sources" hidden></div>
+    <div class="algo-view" id="algoView-notifications" hidden></div>
+    <div class="algo-view" id="algoView-inactivity" hidden></div>
+    <div class="algo-view" id="algoView-diversity" hidden></div>
+    <div class="algo-view" id="algoView-search" hidden></div>
+    <div class="algo-view" id="algoView-simulator" hidden></div>
+    <div class="algo-view" id="algoView-history" hidden></div>
+    <div class="algo-bar" id="algoBar" hidden>
+      <span id="algoBarText"></span>
+      <button class="algo-link" type="button" id="algoDiscard">Descartar</button>
+      <button class="btn small-btn algo-secondary" type="button" id="algoSave">Salvar rascunho</button>
+      <button class="btn small-btn" type="button" id="algoPublish">Revisar e publicar</button>
+    </div>
+  </section>
+
   <section class="panel" id="panel-messages" hidden>
     <div class="panel-head">
       <h2>Mensagens do servidor</h2>
@@ -257,6 +280,7 @@
   <div class="confirm">
     <h2 id="confirmTitle">Apagar mensagem?</h2>
     <p id="delName"></p>
+    <div class="algo-review" id="algoReview" hidden></div>
     <input id="confirmReason" maxlength="300" placeholder="Motivo (opcional)" hidden>
     <div class="hint" id="confirmHint">Essa ação não pode ser desfeita.</div>
     <div class="actions">

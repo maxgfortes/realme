@@ -115,6 +115,10 @@
                 <svg fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title></title><path d="m21.306 14.019-.484-.852A6.358 6.358 0 0 1 20 9.997a7.953 7.953 0 0 0-4.745-7.302 3.971 3.971 0 0 0-6.51.002 7.95 7.95 0 0 0-4.74 7.323 6.337 6.337 0 0 1-.83 3.175l-.468.823a4.001 4.001 0 0 0 3.476 5.983h1.96a3.98 3.98 0 0 0 7.716 0h1.964a4.004 4.004 0 0 0 3.482-5.982Zm-9.304 6.983a1.993 1.993 0 0 1-1.722-1.001h3.444a1.993 1.993 0 0 1-1.722 1.001Zm7.554-3.997a1.986 1.986 0 0 1-1.732.996H6.184a2.002 2.002 0 0 1-1.74-2.993l.47-.822a8.337 8.337 0 0 0 1.093-4.174 5.962 5.962 0 0 1 3.781-5.584.996.996 0 0 0 .494-.426 1.976 1.976 0 0 1 3.439 0 1 1 0 0 0 .494.425 5.989 5.989 0 0 1 3.786 5.634 8.303 8.303 0 0 0 1.082 4.094l.483.852a1.984 1.984 0 0 1-.01 1.998Z"></path></svg>
                 <span id="notif-menu-label" data-i18n="profile.ativar_notificacoes">Ativar Notificações</span>
             </a>
+            <a href="#" class="menu-item-link" data-rec-trigger>
+                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" height="24" role="img" viewBox="0 0 24 24" width="24" style="fill:none;stroke:var(--color-icon-slate-97)"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg>
+                <span data-i18n="recPrefs.title">Recomendações e descoberta</span>
+            </a>
         </div>
 
         <div class="section-title" data-i18n="profile.temas" hidden>Temas</div>
@@ -248,6 +252,21 @@
         <div class="mural-posts saved-grid" id="savedGrid"></div>
         <div class="saved-sentinel" id="savedSentinel"></div>
     </div>
+</div>
+
+<div class="side-menu sec" id="sideMenuRecommendations" data-rec-panel>
+    <div class="menu-header">
+        <div class="header-block">
+            <button class="close-menu" type="button" data-rec-close>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 511.93"><path d="M285.77 441c16.24 16.17 16.32 42.46.15 58.7-16.16 16.24-42.45 16.32-58.69.16l-215-214.47c-16.24-16.16-16.32-42.45-.15-58.69L227.23 12.08c16.24-16.17 42.53-16.09 58.69.15 16.17 16.24 16.09 42.54-.15 58.7l-185.5 185.04L285.77 441z"/></svg>
+            </button>
+        </div>
+        <div class="header-block">
+            <div class="header-title" data-i18n="recPrefs.title">Recomendações e descoberta</div>
+        </div>
+        <div class="header-block"></div>
+    </div>
+    <div class="menu-items birthdays-items" data-rec-body></div>
 </div>
 
 <div class="side-menu sec birthdays-panel" id="sideMenuBirthdays" data-birthdays-panel>
