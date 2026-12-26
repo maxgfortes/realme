@@ -1,0 +1,123 @@
+.music-card-area {
+  padding: 0 var(--space-10);
+  max-width: 500px;
+}
+
+.music-card {
+    background: var(--color-bg-surface);
+
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+}
+
+.music-card-top {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+.music-cover-area {
+    display: flex;
+    aspect-ratio: 1/1;
+    width: 50px;
+    height: 50px;
+    padding: var(--space-6);
+}
+
+.music-cover {
+    background: var(--color-bg-gray-27);
+    height: 100%;
+    width: 100%;
+    border-radius: var(--radius-8);
+    background-image: url("https://f4.bcbits.com/img/a2383768177_5.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.music-info {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    padding: var(--space-10) var(--space-10) var(--space-10) var(--space-6);
+    box-sizing: border-box;
+}
+
+.music-name {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-13);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.music-card-bottom {
+    padding: var(--space-2) var(--space-6) var(--space-8) var(--space-6);
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-10);
+}
+
+.music-controls-top {
+    display: flex;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    padding: var(--space-10);
+}
+
+.music-controls-bottom {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.music-track {
+    width: 100%;
+    height: 4px;
+    background: var(--color-bg-gray-27);
+    border-radius: var(--radius-pill);
+}
+
+.music-tracker {
+    width: 0;
+    height: 100%;
+    background: var(--color-bg-gray-33);
+    border-radius: var(--radius-pill);
+}
+
+.music-control {
+    height: 42px;
+    width: 42px;
+    aspect-ratio: 1/1;
+    border: none;
+    color: var(--color-text-pure);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-control:first-child {
+    display: none;
+}
+
+.music-control.hidden {
+    display: none;
+}
+
+.music-control svg {
+    height: 22px;
+    width: 22px;
+}

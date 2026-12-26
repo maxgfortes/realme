@@ -94,7 +94,7 @@
   --color-black-a50b: #00000080;
   --color-gray-0-a90: rgba(1, 1, 1, 0.9);
   --color-gray-5-a50: #0d0d0d80;
-  --color-gray-6:#0f0f0f;
+  --color-gray-6: #0f0f0f;
   --color-gray-6-a0: rgba(15, 15, 15, 0);
   --color-gray-6-a29: #0f0f0f4b;
   --color-gray-6-a40: rgba(15, 15, 15, 0.40);
@@ -378,7 +378,7 @@
   --transition-all-ease: all var(--duration-medium) var(--ease-standard);
   --transition-all-slow: all var(--duration-slow);
   --transition-transform: transform var(--duration-medium) var(--ease-standard);
-  --transition-transform-out: transform var(--duration-medium) var(--ease-out);
+  --transition-transform-out: transform var(--duration-medium);
   --transition-opacity: opacity var(--duration-medium) var(--ease-standard);
   --transition-opacity-linear: opacity var(--duration-medium);
   --transition-opacity-fast: opacity var(--duration-moderate) var(--ease-standard);

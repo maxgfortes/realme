@@ -8,6 +8,9 @@ import { state } from "./state.js";
 import { POSTS_PER_PAGE } from "./constants.js";
 import { createPostPreview } from "./postPreview.js";
 import { fetchProfileContent, revive } from "./profileApi.js";
+import { onPostVisibility } from "/src/shared/archivedPosts.js";
+
+const hiddenIds = new Set();
 
 let gridUserId = null;
 let gridSession = 0;
@@ -18,6 +21,7 @@ let observer = null;
 let loadedPosts = [];
 let liveUnsubscribe = null;
 let serverCursor = undefined;
+let latestLive = null;
 
 function buildQuery() {
   const constraints = [
@@ -46,22 +50,53 @@ function postTime(data) {
   return data.create?.toMillis ? data.create.toMillis() : Date.now();
 }
 
-function prependLivePost(postDoc) {
+function insertLivePost(postDoc) {
   const data = postDoc.data({ serverTimestamps: "estimate" });
 
   if (!isProfilePost(data) || loadedPosts.some(post => post.id === postDoc.id)) return;
 
-  const newest = loadedPosts[0];
+  const next = loadedPosts.findIndex(post => postTime(post.data) < postTime(data));
+  const index = next === -1 ? loadedPosts.length : next;
 
-  if (newest && postTime(data) < postTime(newest.data)) return;
+  if (next === -1 && loadedPosts.length && !finished) return;
 
   const post = { id: postDoc.id, userid: gridUserId, data };
   const grid = $("muralPosts");
 
   grid.querySelectorAll(":scope > :not([data-post-id])").forEach(element => element.remove());
 
-  loadedPosts.unshift(post);
-  grid.prepend(createGridItem(post));
+  const following = loadedPosts[index];
+  const before = following ? grid.querySelector(`[data-post-id="${CSS.escape(following.id)}"]`) : null;
+
+  loadedPosts.splice(index, 0, post);
+  grid.insertBefore(createGridItem(post), before);
+}
+
+function whenSeeded(run) {
+  const session = gridSession;
+
+  Promise.resolve(pagePromise)
+    .catch(() => undefined)
+    .then(() => {
+      if (session === gridSession) run();
+    });
+}
+
+function reconcile(snapshot) {
+  const visible = snapshot.docs.filter(postDoc => isProfilePost(postDoc.data()));
+  const live = new Set(visible.map(postDoc => postDoc.id));
+  const complete = snapshot.size < POSTS_PER_PAGE;
+  const oldest = complete ? 0 : postTime(snapshot.docs.at(-1).data());
+
+  snapshot.docs.forEach(postDoc => {
+    if (live.has(postDoc.id)) hiddenIds.delete(postDoc.id);
+    else hiddenIds.add(postDoc.id);
+  });
+  visible.forEach(insertLivePost);
+
+  loadedPosts
+    .filter(post => !live.has(post.id) && postTime(post.data) > oldest)
+    .forEach(post => removeLivePost(post.id));
 }
 
 async function removeLivePost(postId) {
@@ -69,8 +104,12 @@ async function removeLivePost(postId) {
 
   const snapshot = await getDoc(doc(db, "posts", postId)).catch(() => null);
 
-  if (snapshot?.exists()) return;
+  if (snapshot?.exists() && isProfilePost(snapshot.data())) return;
 
+  dropPost(postId);
+}
+
+function dropPost(postId) {
   loadedPosts = loadedPosts.filter(post => post.id !== postId);
   $("muralPosts").querySelector(`[data-post-id="${CSS.escape(postId)}"]`)?.remove();
 
@@ -79,23 +118,37 @@ async function removeLivePost(postId) {
 
 function startLiveGrid(uid) {
   liveUnsubscribe?.();
+  latestLive = null;
 
-  let firstSnapshot = true;
+  let synced = false;
   const session = gridSession;
 
   liveUnsubscribe = onSnapshot(
     query(collection(db, "posts"), where("creatorid", "==", uid), orderBy("create", "desc"), limit(POSTS_PER_PAGE)),
+    { includeMetadataChanges: true },
     snapshot => {
       if (session !== gridSession) return;
 
-      if (firstSnapshot) {
-        firstSnapshot = false;
+      if (!synced) {
+        if (snapshot.metadata.fromCache) return;
+        synced = true;
+        latestLive = snapshot;
+        whenSeeded(() => reconcile(snapshot));
         return;
       }
 
+      latestLive = snapshot;
+
       snapshot.docChanges().forEach(change => {
-        if (change.type === "added") prependLivePost(change.doc);
-        else if (change.type === "removed") removeLivePost(change.doc.id);
+        if (change.type === "removed") {
+          removeLivePost(change.doc.id);
+        } else if (isProfilePost(change.doc.data())) {
+          hiddenIds.delete(change.doc.id);
+          insertLivePost(change.doc);
+        } else {
+          hiddenIds.add(change.doc.id);
+          dropPost(change.doc.id);
+        }
       });
     },
     error => console.error("Erro ao observar posts do perfil:", error)
@@ -113,7 +166,7 @@ function watchSentinel() {
 }
 
 function appendPosts(posts) {
-  const fresh = posts.filter(post => isProfilePost(post.data) && !loadedPosts.some(loaded => loaded.id === post.id));
+  const fresh = posts.filter(post => isProfilePost(post.data) && !hiddenIds.has(post.id) && !loadedPosts.some(loaded => loaded.id === post.id));
   const grid = $("muralPosts");
 
   grid.querySelectorAll(":scope > :not([data-post-id])").forEach(element => element.remove());
@@ -188,6 +241,7 @@ export function refreshFirstPage(uid, page) {
   loadedPosts = [];
   $("muralPosts").replaceChildren();
   applyServerPage(page);
+  if (latestLive) reconcile(latestLive);
 }
 
 function fetchNextPage() {
@@ -260,3 +314,20 @@ export function loadPostsGrid(uid) {
   startObserver();
   startLiveGrid(uid);
 }
+
+onPostVisibility(({ postId, visible }) => {
+  if (visible) {
+    hiddenIds.delete(postId);
+    if (!gridUserId) return;
+
+    getDoc(doc(db, "posts", postId))
+      .then(postDoc => {
+        if (postDoc.exists() && postDoc.data().creatorid === gridUserId) insertLivePost(postDoc);
+      })
+      .catch(error => console.warn("[perfil] post reexibido", error));
+    return;
+  }
+
+  hiddenIds.add(postId);
+  dropPost(postId);
+});

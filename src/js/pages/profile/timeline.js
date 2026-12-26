@@ -7,6 +7,7 @@ import {
 
 import "/src/js/pages/feed/render/openComments.js";
 import "/src/js/pages/feed/render/openLikes.js";
+import { onPostVisibility } from "/src/shared/archivedPosts.js";
 
 let session = 0;
 
@@ -91,5 +92,11 @@ export function closeProfileTimeline() {
     document.getElementById("timeline")?.classList.remove("open");
     document.getElementById("timelineRow")?.replaceChildren();
 }
+
+onPostVisibility(({ postId }) => {
+    const cards = [...document.querySelectorAll("#timelineRow .post-card-new[data-post-id]:not(.hidden)")];
+
+    if (cards.length === 1 && cards[0].dataset.postId === postId) closeProfileTimeline();
+});
 
 document.getElementById("timelineBack")?.addEventListener("click", closeProfileTimeline);

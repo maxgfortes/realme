@@ -1,0 +1,332 @@
+@media (min-width: 801px) {
+    body {
+    overflow: hidden;
+    position: fixed;
+}
+
+.page-container {
+    width: 100%;
+    padding-top: var(--space-60);
+    height: 100dvh; 
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; 
+    max-width: 500px;
+}
+
+.label-container {
+    width: 100%;
+    display: flex;
+    font-size: var(--font-size-17);
+}
+
+.label-title {
+    width: 130px;
+    color: var(--color-text-gray-80);
+}
+
+.label-btns {
+    display: flex;
+    height: 100%;
+}
+
+.label-btn {
+    height: 100%;
+    width: 100%;
+    text-align: left;
+    padding: 0 var(--space-6) 0 0;
+    color: var(--color-text-pure);
+    background: transparent;
+    font-size: var(--font-size-1rem);
+    border: none;
+}
+
+.remove-area {
+    height: 100%;
+    aspect-ratio: 1/1;
+    display: flex;
+    padding: var(--space-12);
+    justify-content: center;
+    align-items: center;
+}
+
+.label-btn-remove {
+    background: var(--color-bg-surface-raised);
+    border: none;
+    color: var(--color-text-pure);
+    font-size: var(--font-size-0-8rem);
+    border-radius: var(--radius-pill);
+    padding: 0 var(--space-6);
+    height: 100%;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.label-btn-remove svg {
+    width: 8px;
+    height: 8px;
+    fill: var(--color-icon-white);
+}
+
+.label-input-area {
+    width: 100%;
+    height: 100%;
+    border-bottom: 0.1px solid var(--navbar-border);
+    display: flex;
+    align-items: center;
+}
+
+.label-input-area.last {
+    border: none;
+}
+
+.label-input.color {
+    background-color: transparent;
+    border-radius: var(--radius-12);
+    padding:  0 var(--space-8) var(--space-8) var(--space-8);
+}
+
+.label-input {
+    background-color: transparent;
+    width: 100%;
+    height: 100%;
+    padding-right: var(--space-20);
+    border: none;
+    font-size: var(--font-size-17);
+    outline: none;
+    color: var(--color-text-pure);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: none
+}
+
+.label-input::placeholder {
+    color: var(--color-text-gray-40);
+}
+
+.label-left {
+    padding: var(--space-12);
+    width: 150px;
+}
+
+.label-left.last {
+    border-bottom:  1px solid var(--color-border-gray-13b);
+}
+
+.label-left.link {
+    width: 56px;
+}
+
+.label-left i {
+    font-size: var(--font-size-24);
+}
+.label-rigth {
+    border-bottom:  1px solid var(--color-border-gray-13b);
+    width: 100%;
+}
+
+.label-rigth.last {
+    border-bottom: none;
+    width: 100%;
+}
+
+.major-container {
+    border-left: none;
+    border-right: none;
+}
+
+.major-container.link {
+    border: 0.1px solid var(--navbar-border);
+}
+
+.config-title {
+    padding: var(--space-12);
+    color: var(--color-text-gray-80);
+}
+
+.label-left.border {
+    border-bottom: 0.1px solid var(--navbar-border);
+}
+
+.pfp-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pfp-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.pfp {
+    border-radius: var(--radius-circle);
+    height: 90px;
+    width: 90px;
+    border: 0.1px solid var(--color-border-gray-12b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-size: cover;
+    object-fit: cover;
+}
+
+.banner-container {
+    padding: var(--space-10) 0;
+    height: 120px;
+    width: 100%;
+    max-width: 410px;
+}
+
+.banner-area {
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-bg-surface-raised);
+    border-radius: var(--radius-12);
+}
+
+.banner {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-12);
+    border: 0.1px solid var(--color-border-gray-12b);
+    background-position: center;
+    object-fit: cover;
+}
+
+.media-area {
+    display: flex;
+    padding: var(--space-16);
+    gap: var(--space-16);
+}
+
+.navbar-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--bg-primary);
+    backdrop-filter: blur(20px);
+    border-bottom: 0.01px solid var(--navbar-border);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--space-10);
+    z-index: var(--z-9999);
+    align-items: center;
+}
+
+.navbar-top svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.top-left, .top-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.top-right a {
+    padding: var(--space-12);
+    color: var(--text-primary);
+}
+
+.top-right button {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: var(--font-size-22);
+    cursor: pointer;
+    transition: var(--transition-color);
+}
+
+.top-right button:hover {
+    color: var(--primary-color);
+}
+
+.top-left {
+    display: flex;
+    gap: var(--space-12);
+}
+
+.top-left button, .top-left a {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: var(--font-size-20);
+    cursor: pointer;
+    transition: var(--transition-color);
+}
+
+.navbar-top h2 {
+    font-size: var(--font-size-1rem);
+    justify-self: center;
+}
+
+.top-right {
+    width: 40px;
+    height: 100%;
+    visibility: hidden;
+}
+
+.top-left {
+    width: 40px;
+    height: 100%;
+}
+
+.save-area {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: var(--space-12);
+    padding-bottom: 38px;
+    background: var(--bg-primary);
+    max-width: 500px;
+}
+
+.save-btn {
+    font-size: var(--font-size-16);
+    padding: var(--space-12) var(--space-22);
+    width: 100%;
+    border-radius: var(--radius-14);
+    color: var(--color-on-accent);
+    border: none;
+    font-weight: var(--font-weight-bold);
+    background-color: var(--primary-btn);
+}
+
+.links-list {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+}
+
+.links-list.open {
+  max-height: 2000px;
+  padding-bottom: 160px;
+  opacity: 1;
+}
+
+.config-title {
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggle-arrow {
+  display: inline-block;
+  transition: var(--transition-transform);
+}
+
+.toggle-arrow.rotated {
+  transform: rotate(180deg);
+}
+}

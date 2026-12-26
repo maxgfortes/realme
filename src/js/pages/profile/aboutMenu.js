@@ -6,6 +6,9 @@ import { state } from "./state.js";
 import { showToast } from "./toast.js";
 import { fillEditInputs, readEditInputs } from "./aboutRender.js";
 import { aboutDocFields, likesDocFields } from "./aboutFields.js";
+import { withLimit } from "/src/shared/withLimit.js";
+
+const SAVE_LIMIT_MS = 8000;
 
 const aboutMenuArea = $("aboutMenuArea");
 const aboutMenuOverlay = $("aboutMenuOverlay");
@@ -65,17 +68,33 @@ function infoDoc(name) {
 async function saveAbout() {
   const values = readEditInputs();
 
-  await Promise.all([
-    setDoc(infoDoc("about"), pickFields(values, aboutDocFields), { merge: true }),
-    setDoc(infoDoc("likes"), pickFields(values, likesDocFields), { merge: true }),
-  ]);
+  saveAboutBtn.disabled = true;
 
-  closeEditMode();
-  showToast(t("profile.savedInfo"));
+  try {
+    await withLimit(Promise.all([
+      setDoc(infoDoc("about"), pickFields(values, aboutDocFields), { merge: true }),
+      setDoc(infoDoc("likes"), pickFields(values, likesDocFields), { merge: true }),
+    ]), SAVE_LIMIT_MS);
+
+    closeEditMode();
+    showToast(t("profile.savedInfo"));
+  } catch (error) {
+    console.error("[perfil] não foi possível salvar", error);
+    showToast(t("edit.saveError"));
+  } finally {
+    saveAboutBtn.disabled = false;
+  }
 }
+
+let openedFromLink = false;
 
 export function setupAboutPermissions() {
   editAboutBtn.classList.toggle("active", state.isOwnProfile);
+
+  if (openedFromLink || !state.isOwnProfile || !new URLSearchParams(location.search).has("about")) return;
+
+  openedFromLink = true;
+  openAboutMenu();
 }
 
 editAboutBtn.addEventListener("click", openEditMode);

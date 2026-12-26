@@ -19,7 +19,7 @@
 }
 
 .feed-page {
-  transition: all 0.3s; 
+  transition: var(--transition-transform-out); 
 }
 
 .header-layer {
@@ -294,12 +294,14 @@
 .send-post-btn-area {
   height: 100%;
   padding: var(--space-14);
+  gap: 8px;
+  display: flex;
 }
 
 .send-post-btn {
   background-color: var(--primary-btn);
   color: var(--color-on-accent);
-  padding: var(--space-12) var(--space-26);
+  padding: var(--space-12) var(--space-22);
   font-weight: var(--font-weight-bold);
   font-size: var(--font-size-14);
   height: 42px;
@@ -309,8 +311,9 @@
   transition: var(--transition-all);
 }
 
+
 .send-post-btn.disable {
-  opacity: 0.5;
+  opacity: .5;
 }
 
 .create-type-area {
@@ -419,6 +422,16 @@
   padding: var(--space-4) 0;
   font-weight: var(--font-weight-bold);
   color: var(--color-text-pure);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.event-create-label svg {
+  height: 14px;
+  width: 14px;
+  color: #ddd;
+  margin-bottom: 2px;
 }
 
 .event-create-input {

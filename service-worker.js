@@ -16,12 +16,16 @@ const DEFAULT_ICON = "/public/img/icon.png";
 const DEFAULT_URL = "/feed.html";
 const EVENTS_URL = "https://us-central1-ifriendmatch.cloudfunctions.net/feed";
 
-const CACHE = "realme-version-1.0.17";
-const PRECACHE = [
-  "/",
-  "/feed.html",
-  DEFAULT_ICON
-];
+const CACHE_PREFIX = "realme-version-";
+const LEGACY_CACHE = /^realme-version-\d+(\.\d+)+$/;
+const META_CACHE = "realme-meta";
+const VERSION_KEY = "/__version";
+const VERSION_PROBE = "/manifest.json";
+const SLOW_PAGE_MS = 6000;
+const RETRY_MS = 400;
+const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(self.location.hostname);
+
+let version;
 
 const TRUSTED_HOSTS = ["socialrealme.com", "www.socialrealme.com"];
 
@@ -125,132 +129,178 @@ self.addEventListener("notificationclose", (event) => {
   event.waitUntil(reportStage(event.notification.data?.rid, "dismissed"));
 });
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE).then(async (cache) => {
-      await Promise.all(
-        PRECACHE.map(async (url) => {
-          try {
-            await cache.add(url);
-          } catch (error) {
-            console.warn("Não foi possível armazenar:", url, error);
-          }
-        })
-      );
-    })
-  );
-
+self.addEventListener("install", () => {
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key.startsWith("realme-version-") && key !== CACHE)
-            .map((key) => caches.delete(key))
-        )
-      )
+    clearCaches((key) => LEGACY_CACHE.test(key))
       .then(() => self.clients.claim())
   );
 });
 
-function isCacheableRequest(request, url) {
-  if (request.method !== "GET") return false;
-  if (url.origin !== self.location.origin) return false;
-
-  if (request.mode === "navigate") return false;
-  if (url.pathname.startsWith("/api/")) return false;
-
-  return [
-    "script",
-    "style",
-    "image",
-    "font"
-  ].includes(request.destination);
+function cacheName(value) {
+  return CACHE_PREFIX + value;
 }
 
-async function cachePut(request, response) {
-  if (!response || !response.ok || response.type === "opaque") {
-    return;
+function clearCaches(isOld) {
+  return caches.keys().then((keys) =>
+    Promise.all(keys.filter(isOld).map((key) => caches.delete(key)))
+  );
+}
+
+async function readVersion() {
+  if (version !== undefined) return version;
+
+  const saved = await (await caches.open(META_CACHE)).match(VERSION_KEY);
+  const value = saved ? await saved.text() : null;
+
+  if (version === undefined) version = value;
+  return version;
+}
+
+async function publishedVersion() {
+  const response = await fetch(VERSION_PROBE, { method: "HEAD", cache: "no-store" });
+  if (!response.ok) return null;
+  return response.headers.get("last-modified") || response.headers.get("etag");
+}
+
+async function useVersion(next) {
+  const previous = await readVersion();
+  if (!next || next === previous) return;
+
+  version = next;
+  await (await caches.open(META_CACHE)).put(VERSION_KEY, new Response(next));
+
+  const kept = [cacheName(next), previous && cacheName(previous)];
+  await clearCaches((key) => key.startsWith(CACHE_PREFIX) && !kept.includes(key));
+}
+
+async function findPage(key) {
+  const current = await readVersion();
+  const cached = current && await (await caches.open(cacheName(current))).match(key);
+  return cached || caches.match(key);
+}
+
+async function openPage(request, key, attempt) {
+  const [page, next] = await Promise.all([
+    fetch(request, { cache: "no-cache" }),
+    publishedVersion().catch(() => null)
+  ]);
+
+  if (attempt.abandoned || !page.ok) return page;
+
+  await useVersion(next);
+
+  if (version && !page.redirected) {
+    const copy = page.clone();
+    const cache = await caches.open(cacheName(version));
+    await cache.put(key, copy).catch(() => undefined);
   }
 
-  const cache = await caches.open(CACHE);
-  await cache.put(request, response);
+  return page;
 }
+
+function offlinePage() {
+  return new Response("Você está offline. Verifique sua conexão e tente novamente.", {
+    status: 503,
+    headers: { "Content-Type": "text/plain; charset=utf-8" }
+  });
+}
+
+async function handlePage(request, url) {
+  const attempt = { abandoned: false };
+  const network = openPage(request, url.pathname, attempt);
+
+  network.catch(() => undefined);
+
+  const cached = await findPage(url.pathname);
+  if (!cached) return network.catch(offlinePage);
+
+  const slow = new Promise((resolve) => {
+    setTimeout(() => {
+      attempt.abandoned = true;
+      resolve(cached);
+    }, SLOW_PAGE_MS);
+  });
+
+  return Promise.race([network, slow]).catch(() => cached);
+}
+
+async function download(request) {
+  try {
+    return await fetch(request, { cache: "no-cache" });
+  } catch {
+    await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
+    return fetch(request, { cache: "no-cache" });
+  }
+}
+
+function alwaysAsk(response) {
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", "no-cache");
+  headers.delete("Content-Encoding");
+  headers.delete("Content-Length");
+
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+async function handleAsset(request) {
+  const current = await readVersion();
+  if (!current) return fetch(request);
+
+  const cache = await caches.open(cacheName(current));
+  const cached = await cache.match(request);
+  if (cached) return cached;
+
+  try {
+    const response = await download(request);
+    if (response.status !== 200) return response;
+
+    const ready = ["script", "style"].includes(request.destination) ? alwaysAsk(response) : response;
+    cache.put(request, ready.clone()).catch(() => undefined);
+    return ready;
+  } catch {
+    return (await caches.match(request)) || Response.error();
+  }
+}
+
+async function keep(urls) {
+  if (!await readVersion()) await useVersion(await publishedVersion());
+  if (!version) return;
+
+  const cache = await caches.open(cacheName(version));
+
+  await Promise.all(urls.map(async (url) => {
+    if (await cache.match(url)) return;
+
+    const response = await fetch(url, { cache: "no-cache" });
+    if (response.status === 200) await cache.put(url, alwaysAsk(response));
+  }));
+}
+
+self.addEventListener("message", (event) => {
+  if (IS_LOCAL || event.data?.type !== "realme:keep" || !Array.isArray(event.data.urls)) return;
+
+  const urls = event.data.urls.filter((url) => typeof url === "string" && url.startsWith(`${self.location.origin}/`));
+  event.waitUntil(keep(urls).catch(() => undefined));
+});
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  const url = new URL(request.url);
 
-  if (request.method !== "GET" || url.origin !== self.location.origin) {
-    return;
-  }
+  if (IS_LOCAL || request.method !== "GET" || request.headers.has("range")) return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request).catch(async () => {
-        if (url.pathname === "/") {
-          const cached = await caches.match("/");
-          if (cached) return cached;
-        }
-
-        if (url.pathname === "/feed.html") {
-          const cached = await caches.match("/feed.html");
-          if (cached) return cached;
-        }
-
-        return new Response(
-          "Você está offline. Verifique sua conexão e tente novamente.",
-          {
-            status: 503,
-            headers: {
-              "Content-Type": "text/plain; charset=utf-8"
-            }
-          }
-        );
-      })
-    );
-
+    event.respondWith(handlePage(request, url));
     return;
   }
 
-  if (!isCacheableRequest(request, url)) {
-    return;
+  if (["script", "style", "image", "font"].includes(request.destination)) {
+    event.respondWith(handleAsset(request));
   }
-
-  event.respondWith(
-    caches.match(request).then(async (cached) => {
-      const networkPromise = fetch(request).then((response) => {
-        if (response.ok) {
-          event.waitUntil(cachePut(request, response.clone()));
-        }
-
-        return response;
-      });
-
-      if (cached) {
-        event.waitUntil(
-          networkPromise
-            .then(() => undefined)
-            .catch(() => undefined)
-        );
-
-        return cached;
-      }
-
-      try {
-        return await networkPromise;
-      } catch {
-        return new Response("Recurso indisponível offline.", {
-          status: 503,
-          headers: {
-            "Content-Type": "text/plain; charset=utf-8"
-          }
-        });
-      }
-    })
-  );
 });

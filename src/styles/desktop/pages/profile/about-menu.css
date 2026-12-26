@@ -1,0 +1,230 @@
+@media (min-width: 801px) {
+.about-menu-area {
+    position: fixed;
+    display: flex;
+    align-items: flex-end;
+    top: 0;
+    left: calc(260px + 500px);
+    height: 100%;
+    width: 400px;
+    z-index: var(--z-999);
+    pointer-events: none;
+}
+
+.about-menu-area.active {
+    pointer-events: all;
+}
+
+.about-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: var(--bg-modal);    
+    opacity: 0;
+    transition: var(--transition-all);
+    pointer-events: none;
+    transition: var(--transition-all);
+}
+
+.about-menu-overlay.active {
+    opacity: 0;
+    display: none;
+}
+
+.about-menu {
+    z-index: var(--z-1);
+    height: 100%;
+    width: 400px;
+    background: var(--color-bg-sheet);
+    border-radius: 0 0 0 0;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    transition: var(--transition-all);
+    position: fixed;
+}
+
+.about-menu.active {
+    transform: translate(0);
+}
+
+.about-menu-header {
+    display: flex;
+    position: relative;
+    border-bottom: 1px solid var(--color-border-default);
+    height: 60px;
+    width: 100%;
+    border-radius: var(--radius-22) var(--radius-22) 0 0;
+}
+
+.about-menu-header::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 20px;
+    bottom: -20px;
+    background: var(--color-bg-sheet);
+    background: linear-gradient(0deg, var(--color-bg-slate-14-a0) 0%, var(--color-bg-sheet) 100%);
+    z-index: var(--z-2);
+}
+
+.about-menu-header-boxes {
+    width: 100%;
+    height: 100%;
+    display: flex;
+}
+
+.about-menu-header-boxes.right {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.about-menu-title {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: var(--font-size-18);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-pure);
+}
+
+.about-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    aspect-ratio: 1/1;
+    background: transparent;
+    color: var(--color-text-pure);
+    border: none;
+    font-size: var(--font-size-16);
+    opacity: 1;
+    padding: var(--space-10);
+}
+
+.about-menu-btn svg {
+    height: 24px;
+    width: 24px;
+    fill: var(--color-icon-white);
+}
+
+.about-menu-btn {
+    width: 0;
+    min-width: 0;
+    padding: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: var(--transition-all);
+}
+
+.about-menu-btn.active {
+    width: auto;
+    opacity: 1;
+}
+
+.about-menu-content {
+    padding-bottom: 150px;
+    padding-top: var(--space-10);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    gap: var(--space-50);
+    opacity: 0;
+    pointer-events: none;
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    transition: var(--transition-all);
+}
+
+.about-menu-content.active {
+    opacity: 1;
+    height: 100%;
+    padding-top: var(--space-10);
+    padding-bottom: 150px;
+    pointer-events: all;
+}
+
+.about-menu-item {
+    display: flex;
+    align-items: center;
+    align-items: stretch;
+    width: 100%;
+    padding: var(--space-8) var(--space-16);
+    font-size: var(--font-size-17);
+    min-height: 60px;
+    height: auto;
+    max-height: 200px;
+}
+
+.about-menu-item-area {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    height: 100%;
+}
+
+.about-menu-item-area.muted {
+    opacity: 0.4;
+}
+
+.about-menu-icon {
+    height: 32px;
+    width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1/1;
+    border-radius: var(--radius-circle);
+}
+
+.about-menu-icon svg {
+    height: 22px;
+    width: 22px;
+    fill: var(--color-icon-white);
+}
+
+.about-item-label {
+    color: var(--color-text-pure);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+}
+
+.about-item-content {
+    color: var(--color-text-tertiary);
+    font-weight: var(--font-weight-regular);
+    padding-left: var(--space-4);
+}
+
+.about-item-label {
+    color: var(--color-text-pure);
+    font-weight: var(--font-weight-bold);
+}
+
+.about-item-content {
+    color: var(--color-text-tertiary);
+    font: inherit;
+    font-weight: var(--font-weight-regular);
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    padding: 0;
+    width: 100%;
+    height: 20px;
+    overflow-y: auto;
+}
+
+.about-icon-area {
+    display: flex;
+    align-items: flex-start;
+    align-self: stretch;
+}
+}

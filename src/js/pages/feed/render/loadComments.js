@@ -285,11 +285,12 @@ export async function loadComments(postId) {
     commentsRow.innerHTML = "";
 
     const token = ++renderToken;
-    const postSnapshot = await getDoc(doc(db, ...postSegments(postId)));
+    const postSnapshot = await getDoc(doc(db, ...postSegments(postId))).catch(() => null);
+    const hidden = postSnapshot?.data()?.visible === false && postSnapshot.data().creatorid !== auth.currentUser?.uid;
 
     if (token !== renderToken) return;
 
-    if (!postSnapshot.exists()) {
+    if (!postSnapshot?.exists() || hidden) {
         commentsRow.innerHTML = `<div class="no-comments">${t("comments.postNotFound")}</div>`;
         return;
     }

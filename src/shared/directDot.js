@@ -1,4 +1,5 @@
 import { auth, db } from "/src/config/config.js";
+import { createSignal } from "/src/shared/createSignal.js";
 
 import {
     collection,
@@ -12,61 +13,114 @@ import {
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const CACHE_KEY = "hasUnreadDm";
+const RECENT_MESSAGES = 30;
 
-const unreadChats = new Set();
-const listeners = new Map();
+const root = document.documentElement;
+const signal = createSignal();
+const chats = new Map();
 
-function render() {
-    const has = unreadChats.size > 0;
+let currentUid = null;
+let stopChats = null;
 
-    document.documentElement.classList.toggle("has-unread-dm", has);
-    localStorage.setItem(CACHE_KEY, has ? "1" : "0");
+export const onUnreadMessages = signal.subscribe;
+
+function setActive(active) {
+    root.classList.toggle("has-unread-dm", active);
+
+    try {
+        localStorage.setItem(CACHE_KEY, active ? "1" : "0");
+    } catch {}
 }
 
-document.documentElement.classList.toggle(
-    "has-unread-dm",
-    localStorage.getItem(CACHE_KEY) === "1"
-);
+function readCached() {
+    try {
+        return localStorage.getItem(CACHE_KEY) === "1";
+    } catch {
+        return false;
+    }
+}
+
+function isUnread(message, chat) {
+    if (!message.sender || message.sender === currentUid || message.type === "system") return false;
+    if (chat.isGroup) return (message.timestamp?.toMillis?.() || 0) > chat.readAt;
+    return message.read === false;
+}
+
+function render() {
+    const all = [...chats.values()];
+    const ids = new Set();
+
+    chats.forEach((chat, chatId) => {
+        chat.messages?.forEach(message => {
+            if (isUnread(message.data, chat)) ids.add(`${chatId}/${message.id}`);
+        });
+    });
+
+    if (ids.size || all.every(chat => chat.messages)) setActive(ids.size > 0);
+    if (all.every(chat => chat.messages)) signal.emit({ ids, counts: { messages: ids.size } });
+}
+
+function listenMessages(id, chat) {
+    const latest = query(
+        collection(db, "chats", id, "messages"),
+        orderBy("timestamp", "desc"),
+        limit(RECENT_MESSAGES)
+    );
+
+    return onSnapshot(latest, snapshot => {
+        chat.messages = snapshot.docs.map(item => ({ id: item.id, data: item.data() }));
+        render();
+    }, () => {
+        chat.messages = chat.messages || [];
+        render();
+    });
+}
+
+function stop() {
+    stopChats?.();
+    stopChats = null;
+    chats.forEach(chat => chat.unsubscribe?.());
+    chats.clear();
+}
+
+root.classList.toggle("has-unread-dm", readCached());
 
 onAuthStateChanged(auth, user => {
+    stop();
+    currentUid = user?.uid || null;
+
     if (!user) {
-        localStorage.removeItem(CACHE_KEY);
-        document.documentElement.classList.remove("has-unread-dm");
+        setActive(false);
+        signal.emit({ ids: new Set(), counts: {} });
         return;
     }
 
-    onSnapshot(
+    stopChats = onSnapshot(
         query(collection(db, "chats"), where("participants", "array-contains", user.uid)),
-        chats => {
-            const ids = new Set(chats.docs.map(d => d.id));
+        snapshot => {
+            const ids = new Set(snapshot.docs.map(item => item.id));
 
-            for (const [id, unsubscribe] of listeners) {
-                if (ids.has(id)) continue;
-
-                unsubscribe();
-                listeners.delete(id);
-                unreadChats.delete(id);
-            }
-
-            ids.forEach(id => {
-                if (listeners.has(id)) return;
-
-                const latest = query(
-                    collection(db, "chats", id, "messages"),
-                    orderBy("timestamp", "desc"),
-                    limit(1)
-                );
-
-                listeners.set(id, onSnapshot(latest, snap => {
-                    const msg = snap.docs[0]?.data();
-                    const unread = msg && msg.sender !== user.uid && msg.read === false;
-
-                    unread ? unreadChats.add(id) : unreadChats.delete(id);
-                    render();
-                }));
+            chats.forEach((chat, id) => {
+                if (ids.has(id)) return;
+                chat.unsubscribe?.();
+                chats.delete(id);
             });
 
+            snapshot.docs.forEach(item => {
+                const data = item.data();
+                const chat = chats.get(item.id) || { messages: null, unsubscribe: null };
+
+                chat.isGroup = data.isGroup === true;
+                chat.readAt = Number(data.readBy?.[user.uid]) || 0;
+
+                if (chats.has(item.id)) return;
+                chats.set(item.id, chat);
+                chat.unsubscribe = listenMessages(item.id, chat);
+            });
+
+            if (snapshot.metadata.fromCache && !snapshot.size) return;
             render();
-        }
+        },
+        error => console.error("Erro ao ouvir conversas:", error)
     );
 });

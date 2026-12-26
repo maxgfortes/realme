@@ -3,6 +3,7 @@ import { db, auth } from "../../../config/config.js";
 import "/src/config/authGuard.js";
 import "/src/shared/desktopAlert.js";
 import "/src/shared/push.js";
+import "/src/shared/nav-pic.js";
 
 import {
     collection,
@@ -66,6 +67,12 @@ function compactPost(data) {
     return url ? { imgs: [{ url }] } : {};
 }
 
+function escapeHTML(value) {
+    const area = document.createElement("div");
+    area.textContent = value ?? "";
+    return area.innerHTML.replace(/"/g, "&quot;");
+}
+
 const pageSize = 50;
 
 const maxAgeDays = 30;
@@ -121,10 +128,10 @@ async function getPost(postId) {
     const postResult =
         await getDoc(
             postReference
-        );
+        ).catch(() => null);
 
 
-    posts[postId] = postResult.exists() ? compactPost(postResult.data()) : null;
+    posts[postId] = postResult?.exists() && postResult.data().visible !== false ? compactPost(postResult.data()) : null;
     savePostsCache();
 
     return posts[postId];
@@ -172,7 +179,7 @@ function createNotification(
             </span>
 
             <span class="notification-comment">
-                "${notification.message}"
+                "${escapeHTML(notification.message)}"
             </span>
         `;
     }
@@ -234,7 +241,7 @@ function createNotification(
 
                 <img
                     src="${user.userphoto}"
-                    alt="${user.username}"
+                    alt="${escapeHTML(user.username)}"
                     onerror="this.onerror=null; this.src='${defaultAvatar}'"
                 >
 
@@ -246,7 +253,7 @@ function createNotification(
                 <div class="notification-content">
 
                     <span class="notification-name" data-uid="${notification.fromUid}" style="cursor: pointer;">
-                        ${user.username}
+                        ${escapeHTML(user.username)}
                     </span>
 
                     ${message}

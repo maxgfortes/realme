@@ -2,6 +2,7 @@ import "/src/config/authGuard.js";
 import "/src/shared/nav-pic.js";
 import "/src/shared/desktopAlert.js";
 import "/src/shared/drawer.js";
+import "/src/shared/onboarding/tips.js";
 import "/src/shared/push.js";
 
 import "/src/js/pages/direct/getUser.js";

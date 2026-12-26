@@ -7,6 +7,7 @@ import "/src/shared/drawer.js";
 import "/src/shared/push.js";
 import "/src/shared/presence.js";
 import "./saved.js";
+import "./archived.js";
 import "./birthdays.js";
 import "./recommendationPrefs.js";
 

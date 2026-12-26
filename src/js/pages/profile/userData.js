@@ -19,7 +19,7 @@ export async function getCurrentUsername(uid) {
 export async function getUserPhoto(uid) {
   const snapshot = await getDoc(doc(db, "users", uid, "user-infos", "user-media"));
   const media = snapshot.exists() ? snapshot.data() : {};
-  return media.pfp || media.userphoto || DEFAULT_PHOTO;
+  return media.userphoto || media.pfp || DEFAULT_PHOTO;
 }
 
 export async function getUserSummary(uid) {

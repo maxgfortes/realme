@@ -1,0 +1,69 @@
+.action-sheet-area {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-9999991);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--bg-modal);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+.action-sheet-area.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.action-sheet {
+  width: 100%;
+  max-width: 420px;
+  padding: 0 8px 50px;
+  transform: translateY(100%);
+  transition: transform .32s cubic-bezier(.32, .72, 0, 1);
+}
+
+.action-sheet-area.active .action-sheet {
+  transform: none;
+}
+
+.action-sheet-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: var(--color-bg-surface-raised);
+  overflow: hidden;
+}
+
+.action-sheet-btn {
+  width: 100%;
+  min-height: 56px;
+  border: none;
+  outline: none;
+  background: var(--color-bg-surface);
+  color: var(--color-text-pure);
+  font-family: var(--font-family-primary);
+  font-size: 18px;
+}
+
+.action-sheet-btn:focus-visible {
+  background: var(--color-bg-surface-raised);
+}
+
+.action-sheet-btn.critical {
+  color: var(--color-text-danger);
+}
+
+.action-sheet-btn.cancel {
+  border-radius: 14px;
+  font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-sheet {
+    transition: none;
+  }
+}

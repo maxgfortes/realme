@@ -2,6 +2,7 @@ import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebase
 import {
   getFirestore,
   initializeFirestore,
+  memoryLocalCache,
   persistentLocalCache,
   persistentMultipleTabManager
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -22,10 +23,20 @@ const IS_LOCAL = location.hostname === "localhost" || location.hostname === "127
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
+function usesMemoryCache() {
+  try {
+    return sessionStorage.getItem("realme.memoryDb") === "1";
+  } catch {
+    return true;
+  }
+}
+
 function createFirestore() {
   try {
     return initializeFirestore(app, {
-      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+      localCache: usesMemoryCache()
+        ? memoryLocalCache()
+        : persistentLocalCache({ tabManager: persistentMultipleTabManager() })
     });
   } catch {
     return getFirestore(app);

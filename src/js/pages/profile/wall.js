@@ -13,6 +13,7 @@ import { openProfileTimeline } from "./timeline.js";
 import { revive } from "./profileApi.js";
 
 const MAX_MENTIONS = 30;
+const WALL_SEED_SIZE = 30;
 
 let wallUid = null;
 let wallItems = [];
@@ -43,12 +44,12 @@ function bindComposer() {
 
 async function renderComposer(uid) {
   const composer = select(".send-wall");
-  const canWrite = await canWriteOnWall(uid);
+  const canWrite = await canWriteOnWall(uid).catch(() => false);
 
   if (uid !== wallUid) return;
 
   composer.classList.toggle("hidden", !canWrite);
-  if (canWrite) setImage($("pfp-user"), await getUserPhoto(state.currentUserId), "", t("common.profilePhoto"));
+  if (canWrite) setImage($("pfp-user"), await getUserPhoto(state.currentUserId).catch(() => "/public/img/default.jpg"), "", t("common.profilePhoto"));
 }
 
 async function wallDocToItem(wallDoc) {
@@ -68,9 +69,9 @@ async function wallDocToItem(wallDoc) {
 
   if (!wall.postId) return fallback;
 
-  const post = await getDoc(doc(db, "posts", wall.postId));
+  const post = await getDoc(doc(db, "posts", wall.postId)).catch(() => null);
 
-  if (!post.exists()) return null;
+  if (!post?.exists()) return null;
 
   return { id: post.id, time, data: post.data() };
 }
@@ -152,14 +153,28 @@ function renderWallItems(list) {
   items.forEach(item => feed.appendChild(createWallItem(item)));
 }
 
+function wallChanged(snapshot) {
+  const shown = new Set(wallItems.map(item => item.id));
+  const live = snapshot.docs.map(wallDoc => wallDoc.data().postId || wallDoc.ref.path);
+  const liveIds = new Set(live);
+
+  return live.slice(0, WALL_SEED_SIZE).some(id => !shown.has(id)) ||
+    wallItems.some(item => item.id.includes("/") && !liveIds.has(item.id));
+}
+
 export function loadWall(uid, seedPromise = null) {
   wallUid = uid;
   wallItems = [];
   bindComposer();
   renderComposer(uid);
 
-  let skipFirst = Boolean(seedPromise);
+  let waitingSeed = Boolean(seedPromise);
   let latestSnapshot = null;
+
+  const showLatest = () => {
+    waitingSeed = false;
+    if (latestSnapshot && uid === wallUid) renderWallFeed(uid, latestSnapshot);
+  };
 
   if (seedPromise) {
     const session = ++renderSession;
@@ -169,24 +184,19 @@ export function loadWall(uid, seedPromise = null) {
         if (!Array.isArray(items)) throw new Error("NO_SEED");
         if (session !== renderSession || uid !== wallUid) return;
         renderWallItems(items.map(item => ({ id: item.id, time: item.time, data: revive(item.data) })));
+        waitingSeed = false;
+        if (latestSnapshot && wallChanged(latestSnapshot)) showLatest();
       })
-      .catch(() => {
-        skipFirst = false;
-        if (latestSnapshot && uid === wallUid) renderWallFeed(uid, latestSnapshot);
-      });
+      .catch(showLatest);
   }
 
   const wallQuery = query(collection(db, "users", uid, "wall"), orderBy("createdAt", "desc"));
   const stop = onSnapshot(wallQuery, snapshot => {
+    if (snapshot.empty && snapshot.metadata.fromCache) return;
+
     latestSnapshot = snapshot;
-
-    if (skipFirst) {
-      skipFirst = false;
-      return;
-    }
-
-    renderWallFeed(uid, snapshot);
-  });
+    if (!waitingSeed && wallChanged(snapshot)) renderWallFeed(uid, snapshot);
+  }, error => console.error("[perfil] mural", error));
 
   unsubscribers.push(stop);
 }

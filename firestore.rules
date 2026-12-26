@@ -230,7 +230,12 @@ service cloud.firestore {
     }
 
     match /posts/{postId} {
-      allow read: if true;
+      allow get: if resource == null ||
+        resource.data.get('archived', false) != true ||
+        (isSignedIn() && resource.data.creatorid == request.auth.uid) ||
+        isAdmin();
+
+      allow list: if true;
 
       allow create: if isSignedIn() &&
         request.resource.data.creatorid == request.auth.uid &&
@@ -253,7 +258,16 @@ service cloud.firestore {
          (request.resource.data.likes - resource.data.get('likes', 0)) in [-1, 1]) ||
         (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visible']) &&
          request.resource.data.visible is bool &&
-         (resource.data.creatorid == request.auth.uid || isAdmin()))
+         isAdmin()) ||
+        (resource.data.creatorid == request.auth.uid &&
+         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visible', 'archived', 'archivedAt']) &&
+         request.resource.data.archivedAt == request.time &&
+         ((resource.data.get('visible', true) != false &&
+           request.resource.data.visible == false &&
+           request.resource.data.archived == true) ||
+          (resource.data.get('archived', false) == true &&
+           request.resource.data.visible == true &&
+           request.resource.data.archived == false)))
       );
 
       allow delete: if isSignedIn() &&

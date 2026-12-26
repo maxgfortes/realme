@@ -1,0 +1,207 @@
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+}
+
+.main {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    background: var(--color-bg-primary);
+}
+
+.bottom-container {
+    position: relative;
+}
+
+.bottom-container::after {
+    position: absolute;
+    content: '';
+    height: 30px;
+    width: 100%;
+    top: -30px;
+    background: var(--color-bg-primary);
+    background: linear-gradient(0deg, var(--color-bg-primary) 0%, var(--color-bg-gray-6-a0) 100%);
+}
+
+.bottom-area {
+    padding: var(--space-28);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: var(--z-9999);
+    background: var(--bg-primary);
+    bottom: 0;
+    left: 0;
+    gap: var(--space-28);
+    width: 100%;
+}
+
+.btn-area {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+}
+
+.welcome-area {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.logo-area {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.greeting-area {
+    width: 100%;
+}
+
+.greeting-text {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size:  var(--font-size-1-4rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-muted);
+}
+
+.logo {
+    font-size: var(--font-size-1-9rem);
+    font-weight: var(--font-weight-bold);
+    padding: var(--space-6);
+    font-family: var(--font-family-primary);
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 10px var(--color-black-a50b);
+    color: var(--color-text-pure);
+}
+
+.btn {
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-gray-24);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+    font-size: var(--font-size-1rem);
+    text-align: center;
+    width: 100%;
+    padding: var(--space-16);
+    border-radius: var(--radius-pill);
+}
+
+.btn.register {
+    background: var(--primary-btn);
+    color: var(--color-on-accent);
+}
+
+.btn.login {
+    background: transparent;
+    color: var(--color-text-pure);
+    border: 1px solid var(--color-border-default);
+}
+
+.floating-area {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floating-bg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-height: 420px;
+    max-width: 420px;
+}
+
+.floating-bg .foto {
+    position: absolute;
+    border-radius: var(--radius-16);
+    object-fit: cover;
+}
+
+.floating-bg .foto1 {
+    width: 150px;
+    height: 150px;
+    left: 3%;
+    top: 29%;
+    animation: flutuar1 7s ease-in-out infinite;
+}
+
+.floating-bg .foto2 {
+    width: 150px;
+    height: 150px;
+    right: 2%;
+    top: 19%;
+    animation: flutuar2 8.5s ease-in-out infinite;
+}
+
+.floating-bg .foto3 {
+    width: 150px;
+    height: 150px;
+    left: 46%;
+    top: 57%;
+    animation: flutuar3 6s ease-in-out infinite;
+}
+
+.floating-bg .foto4 {
+    width: 110px;
+    height: 110px;
+    left: 19%;
+    top: 61%;
+    animation: flutuar4 6s ease-in-out infinite;
+}
+
+.floating-bg .foto5 {
+    width: 110px;
+    height: 110px;
+    left: 28%;
+    top: 2%;
+    animation: flutuar2 6s ease-in-out infinite;
+}
+
+.floating-bg .foto6 {
+    width: 90px;
+    height: 90px;
+    left: 40%;
+    top: 32%;
+    animation: flutuar4 6s ease-in-out infinite;
+}
+
+@keyframes flutuar1 {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes flutuar2 {
+    0%, 100% { transform: translateY(0) rotate(1deg); }
+    50%      { transform: translateY(10px) rotate(-1deg); }
+}
+@keyframes flutuar3 {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-9px) rotate(2deg); }
+}
+@keyframes flutuar4 {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(4px) rotate(2deg); }
+}
+
+
+@media (min-width: 901px) {
+
+}

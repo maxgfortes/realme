@@ -2,6 +2,8 @@ import { t } from "/src/i18n/i18n.js";
 import { db, auth } from "../../../../config/config.js";
 import { postSegments } from "./postPath.js";
 import { submitReport } from "/src/shared/report.js";
+import { openActionSheet } from "/src/shared/actionSheet.js";
+import { announceVisibility, canArchive, isArchived, setArchived } from "/src/shared/archivedPosts.js";
 
 import {
     doc,
@@ -43,21 +45,24 @@ function createAlert() {
     setupAlert();
 }
 
+const ALERTS = {
+    delete: { title: "post.deleteTitle", text: "post.deleteText", confirm: "common.delete", critical: true },
+    archive: { title: "post.archiveTitle", text: "post.archiveText", confirm: "post.archive" },
+    restore: { title: "post.restoreTitle", text: "post.restoreText", confirm: "post.restore" },
+    report: { title: "post.reportTitle", text: "post.reportText", confirm: "post.report", critical: true }
+};
+
 function showAlert(type, postId) {
     createAlert();
 
+    const alert = ALERTS[type];
+
     selectedPostId = postId;
     actionType = type;
-
-    if (type === "delete") {
-        title.textContent = t("post.deleteTitle");
-        text.textContent = t("post.deleteText");
-        confirmBtn.textContent = t("common.delete");
-    } else {
-        title.textContent = t("post.reportTitle");
-        text.textContent = t("post.reportText");
-        confirmBtn.textContent = t("post.report");
-    }
+    title.textContent = t(alert.title);
+    text.textContent = t(alert.text);
+    confirmBtn.textContent = t(alert.confirm);
+    confirmBtn.classList.toggle("critic-btn", Boolean(alert.critical));
 
     overlay.classList.add("active");
 }
@@ -66,6 +71,38 @@ function closeAlert() {
     overlay.classList.remove("active");
     selectedPostId = null;
     actionType = null;
+}
+
+function removeCards(postId) {
+    document.querySelectorAll(`.post-card-new[data-post-id="${CSS.escape(postId)}"]`).forEach(card => {
+        card.classList.add("hidden");
+        setTimeout(() => card.remove(), 1000);
+    });
+}
+
+async function runAction(type, postId) {
+    if (type === "delete") {
+        await deleteDoc(doc(db, ...postSegments(postId)));
+        announceVisibility(postId, false);
+    } else {
+        await setArchived(postId, type === "archive");
+    }
+
+    removeCards(postId);
+}
+
+async function openOwnerMenu(postId) {
+    const archived = isArchived(postId);
+    const actions = [{ id: "delete", label: t("post.deleteTitle"), critical: true }];
+
+    if (canArchive(postId)) {
+        actions.unshift(archived
+            ? { id: "restore", label: t("post.restore") }
+            : { id: "archive", label: t("post.archive") });
+    }
+
+    const action = await openActionSheet(actions);
+    if (action) showAlert(action, postId);
 }
 
 function setupAlert() {
@@ -94,29 +131,18 @@ function setupAlert() {
             return;
         }
 
+        const type = actionType;
+
+        confirmBtn.disabled = true;
+
         try {
-            confirmBtn.disabled = true;
-
-            await deleteDoc(doc(db, ...postSegments(selectedPostId)));
-
-            const postCard = document.querySelector(
-                `.post-card-new[data-post-id="${CSS.escape(selectedPostId)}"]`
-            );
-
-            if (postCard) {
-                postCard.classList.add("hidden");
-
-                setTimeout(() => {
-                    postCard.remove();
-                }, 1000);
-            }
-
+            await runAction(type, selectedPostId);
             closeAlert();
         } catch (error) {
-
+            console.error("Erro ao alterar post:", error);
+            text.textContent = t("post.actionError");
         } finally {
             confirmBtn.disabled = false;
-            confirmBtn.textContent = t("common.delete");
         }
     });
 }
@@ -132,8 +158,6 @@ document.addEventListener("click", event => {
 
     if (!user) return;
 
-    showAlert(
-        user.uid === creatorId ? "delete" : "report",
-        postId
-    );
+    if (user.uid === creatorId) openOwnerMenu(postId);
+    else showAlert("report", postId);
 });

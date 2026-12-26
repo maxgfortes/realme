@@ -7,7 +7,14 @@ import {
 import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getFunctions, httpsCallable
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
+import { withLimit, TIMED_OUT } from "/src/shared/withLimit.js";
 import "/src/shared/desktopAlert.js";
+
+const UPLOAD_LIMIT_MS = 60 * 1000;
+const SAVE_LIMIT_MS = 10 * 1000;
 
 const IMGBB_API_KEY = "fc8497dcdf559dc9cbff97378c82344c";
 
@@ -37,9 +44,11 @@ const linksList = document.querySelector(".links-list");
 
 let currentUser = null;
 let oldData = {};
-let pendingUploads = {
-  userphoto: null,
-  headerphoto: null
+let loaded = false;
+const edited = new Set();
+const pendingUploads = {
+  pfp: null,
+  banner: null
 };
 
 const CACHE_PREFIX = "profileEditCache:";
@@ -156,15 +165,17 @@ async function uploadImage(file) {
   const formData = new FormData();
   formData.append("image", file);
 
-  const response = await fetch(
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), UPLOAD_LIMIT_MS);
+
+  const data = await fetch(
     `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
     {
       method: "POST",
-      body: formData
+      body: formData,
+      signal: controller.signal
     }
-  );
-
-  const data = await response.json();
+  ).then(response => response.json()).finally(() => clearTimeout(timer));
 
   if (!data.success) {
     throw new Error(t("edit.uploadError"));
@@ -276,12 +287,10 @@ function chooseImage(type) {
     }
 
     const preview = URL.createObjectURL(file);
+    const image = type === "pfp" ? pfpImg : bannerImg;
 
-    if (type === "pfp") {
-      pfpImg.src = preview;
-    } else {
-      bannerImg.src = preview;
-    }
+    edited.add(image);
+    image.src = preview;
 
     try {
       const compressedFile = await compressImage(file, type);
@@ -355,7 +364,15 @@ const RULES = {
 };
 
 function validate(values) {
+  const saved = {
+    name: oldData.name,
+    surname: oldData.surname,
+    username: oldData.username
+  };
+
   for (const key of Object.keys(RULES)) {
+    if (values[key] && values[key] === saved[key]) continue;
+
     const error = RULES[key](values[key]);
 
     if (error) return error;
@@ -364,41 +381,49 @@ function validate(values) {
   return null;
 }
 
+function fill(input, value) {
+  if (!edited.has(input)) input.value = value;
+}
+
+function fillSelect(input, value) {
+  if (!edited.has(input)) setSelectValue(input, value);
+}
+
 function applyUserData(data) {
   const media = data.media || {};
   const more = data.more || {};
   const about = data.about || {};
   const links = data.links || {};
 
-  fields.name.value = data.name || "";
-  fields.surname.value = data.surname || "";
-  fields.username.value = data.username || "";
-  fields.bio.value = more.bio || "";
-  fields.localizacao.value = about.location || "";
-  fields.musica.value = media.musicTheme || "";
-  fields.profileTheme.value = isSelectableTheme(media.profileTheme) ? media.profileTheme : "";
+  fill(fields.name, data.name || "");
+  fill(fields.surname, data.surname || "");
+  fill(fields.username, data.username || "");
+  fill(fields.bio, more.bio || "");
+  fill(fields.localizacao, about.location || "");
+  fill(fields.musica, media.musicTheme || "");
+  fill(fields.profileTheme, isSelectableTheme(media.profileTheme) ? media.profileTheme : "");
 
-  fields.pronomes.value = about.pronom1
+  fill(fields.pronomes, about.pronom1
     ? about.pronom1 + (about.pronom2 ? "/" + about.pronom2 : "")
-    : "";
+    : "");
 
-  setSelectValue(fields.genero, about.gender);
-  setSelectValue(fields.relacionamento, about.maritalStatus);
+  fillSelect(fields.genero, about.gender);
+  fillSelect(fields.relacionamento, about.maritalStatus);
 
-  const pfpUrl = media.pfp || media.userphoto;
+  const pfpUrl = media.userphoto || media.pfp;
 
-  if (pfpUrl) {
+  if (pfpUrl && !edited.has(pfpImg)) {
     pfpImg.src = pfpUrl;
   }
 
-  const bannerUrl = media.banner || media.headerphoto;
+  const bannerUrl = media.headerphoto || media.banner;
 
-  if (bannerUrl) {
+  if (bannerUrl && !edited.has(bannerImg)) {
     bannerImg.src = bannerUrl;
   }
 
   linkInputs.forEach(input => {
-    input.value = links[input.dataset.link] || "";
+    fill(input, links[input.dataset.link] || "");
   });
 }
 
@@ -407,6 +432,7 @@ async function loadUser() {
   const cached = getCache(uid);
 
   if (cached) {
+    loaded = true;
     oldData = cached;
     applyUserData(cached);
   }
@@ -439,6 +465,7 @@ async function loadUser() {
     links
   };
 
+  loaded = true;
   oldData = fresh;
   applyUserData(fresh);
   setCache(uid, fresh);
@@ -460,9 +487,36 @@ async function usernameAvailable(username) {
   return snap.data().uid === currentUser.uid;
 }
 
+async function changeUsername(username) {
+  if (username === oldData.username) return true;
+
+  try {
+    await httpsCallable(getFunctions(app, "us-central1"), "changeUsername")({ username });
+    oldData = { ...oldData, username };
+    setCache(currentUser.uid, oldData);
+    return true;
+  } catch (error) {
+    const reasons = {
+      "functions/already-exists": "edit.usernameTaken",
+      "functions/resource-exhausted": "edit.usernameLimit"
+    };
+
+    console.error("[editar] nome de usuário", error);
+    hideToast();
+    showToast(t(reasons[error.code] || "edit.usernameError"));
+    return false;
+  }
+}
+
 saveBtn.onclick = async () => {
   if (!currentUser) {
     showToast(t("edit.signInRequired"));
+    return;
+  }
+
+  if (!loaded) {
+    showToast(t("edit.loadDataError"));
+    loadUser().catch(() => {});
     return;
   }
 
@@ -493,7 +547,7 @@ saveBtn.onclick = async () => {
   );
 
   try {
-    const available = await usernameAvailable(values.username);
+    const available = await withLimit(usernameAvailable(values.username), SAVE_LIMIT_MS, true);
 
     if (!available) {
       showToast(t("edit.usernameTaken"));
@@ -501,37 +555,35 @@ saveBtn.onclick = async () => {
     }
 
     let pfpUrl =
-      oldData.media?.pfp ||
       oldData.media?.userphoto ||
+      oldData.media?.pfp ||
       "";
 
     let bannerUrl =
-      oldData.media?.banner ||
       oldData.media?.headerphoto ||
+      oldData.media?.banner ||
       "";
 
     if (isUploadingImages) {
       showToast(t("edit.uploadingImages"), { persist: true });
     }
 
-    if (pendingUploads.pfp) {
-      pfpUrl = await uploadImage(pendingUploads.pfp);
-    }
+    [pfpUrl, bannerUrl] = await Promise.all([
+      pendingUploads.pfp ? uploadImage(pendingUploads.pfp) : pfpUrl,
+      pendingUploads.banner ? uploadImage(pendingUploads.banner) : bannerUrl
+    ]);
 
-    if (pendingUploads.banner) {
-      bannerUrl = await uploadImage(pendingUploads.banner);
-    }
+    if (!await changeUsername(values.username)) return;
 
     const uid = currentUser.uid;
     const [pronom1, pronom2] = values.pronomes.split("/");
 
-    await Promise.all([
+    const saved = await withLimit(Promise.all([
       setDoc(
         doc(db, "users", uid),
         {
           name: values.name,
-          surname: values.surname,
-          username: values.username
+          surname: values.surname
         },
         { merge: true }
       ),
@@ -572,17 +624,7 @@ saveBtn.onclick = async () => {
         collectLinks(),
         { merge: true }
       )
-    ]);
-
-    if (values.username !== oldData.username) {
-      await setDoc(
-        doc(db, "usernames", values.username),
-        {
-          uid,
-          username: values.username
-        }
-      );
-    }
+    ]), SAVE_LIMIT_MS);
 
     setCache(uid, {
       ...oldData,
@@ -612,14 +654,14 @@ saveBtn.onclick = async () => {
     });
 
     hideToast();
-    showToast(t("edit.saved"));
+    showToast(t(saved === TIMED_OUT ? "edit.savedOffline" : "edit.saved"));
 
     setTimeout(() => {
-      window.location.href =
-        `profile.html?username=${values.username}`;
+      window.location.href = "profile.html";
     }, 1200);
 
   } catch (err) {
+    console.error("[editar] não foi possível salvar", err);
     hideToast();
     showToast(t("edit.saveError"));
   } finally {
@@ -636,6 +678,10 @@ function collectLinks() {
 
   return links;
 }
+
+[...Object.values(fields), ...linkInputs].forEach(input => {
+  ["input", "change"].forEach(type => input?.addEventListener(type, () => edited.add(input)));
+});
 
 fields.username.addEventListener("input", () => {
   fields.username.value = fields.username.value

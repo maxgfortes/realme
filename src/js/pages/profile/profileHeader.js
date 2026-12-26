@@ -25,7 +25,7 @@ export function renderPronouns(about) {
 }
 
 export function renderPfp(media) {
-  const photo = media.pfp || media.userphoto || DEFAULT_PHOTO;
+  const photo = media.userphoto || media.pfp || DEFAULT_PHOTO;
   const border = select(".pfp-border");
   setImage(border, photo, "profile-pic", t("common.profilePhoto"));
   border.style.backgroundImage = `url(${photo})`;
@@ -37,7 +37,7 @@ export function renderPfpShape(user) {
 }
 
 export function renderBanner(media) {
-  const banner = media.banner || media.headerphoto;
+  const banner = media.headerphoto || media.banner;
   select(".pf-banner-area").classList.toggle("hidden", !banner);
   if (banner) setImage(select(".profile-banner"), banner, "", "Banner");
 }

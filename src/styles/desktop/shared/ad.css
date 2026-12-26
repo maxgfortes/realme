@@ -1,0 +1,87 @@
+.side-ad-area {
+    display: none;
+}
+
+@media (min-width: 801px) {
+    .side-ad-area {
+    left: calc(260px + 500px + 400px);
+    position: fixed;
+    height: 100%;
+    width: 206px;
+    top: 0;
+    display: flex;
+    z-index: 9999;
+    background: #272727;
+    }
+
+    .geez-ad-top {
+    width: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    top: 0;
+    left: 0;
+    }
+
+    .geezbook-title {
+    width: 100%;
+    height: 32px;
+    }
+
+    .geezbook-sub {
+    color: #ddd;
+    font-weight: bold;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    }
+
+    .geezbook-title img {
+    height: 32px;
+    }
+
+    .geez-ad-bottom {
+    width: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    }
+
+    .geezbook-ad {
+    height: 100%;
+    width: 100%;
+    background-image: url("/public/img/geezbookLogoIconApp.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    }
+
+    .view-ad-btn-area {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    }
+
+    .view-ad-btn {
+    width: 100%;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    border: 1px solid #000;
+    height: 50px;
+    text-align: center;
+    text-decoration: none;
+            background: #29447e;
+            box-shadow: inset 0 1px 0 #4e6bac;
+            font: bold 18px "Lucida Grande", Tahoma, Verdana, Arial, sans-serif;
+            text-shadow: 0 -1px #17294e !important;
+    }
+}
+

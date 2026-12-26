@@ -43,7 +43,7 @@ export function watchFriendship(uid) {
   const stop = onSnapshot(requestRef(uid), snapshot => {
     currentStatus = readStatus(snapshot);
     renderFriendButton();
-  });
+  }, error => console.error("[perfil] pedido de amizade", error));
 
   unsubscribers.push(stop);
 }

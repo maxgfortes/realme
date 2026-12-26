@@ -1,4 +1,5 @@
 import { auth, db } from "/src/config/config.js";
+import { createSignal, countByGroup } from "/src/shared/createSignal.js";
 
 import {
     collection,
@@ -11,17 +12,42 @@ import {
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const CACHE_KEY = "hasUnreadNotif";
+const LIMIT = 100;
+const GROUPS = {
+    like: "likes",
+    like_comment: "likes",
+    like_milestone: "likes",
+    note_like: "likes",
+    comment: "comments",
+    reply: "comments",
+    post_mention: "comments",
+    mention_post: "comments",
+    mention_comment: "comments",
+    wall_post: "comments"
+};
+
 const root = document.documentElement;
+const signal = createSignal();
+
+export const onUnreadNotifications = signal.subscribe;
 
 function setActive(active) {
     root.classList.toggle("has-unread-notif", active);
-    localStorage.setItem(CACHE_KEY, active ? "1" : "0");
+
+    try {
+        localStorage.setItem(CACHE_KEY, active ? "1" : "0");
+    } catch {}
 }
 
-root.classList.toggle(
-    "has-unread-notif",
-    localStorage.getItem(CACHE_KEY) === "1"
-);
+function readCached() {
+    try {
+        return localStorage.getItem(CACHE_KEY) === "1";
+    } catch {
+        return false;
+    }
+}
+
+root.classList.toggle("has-unread-notif", readCached());
 
 let unsubscribe = null;
 
@@ -30,8 +56,8 @@ onAuthStateChanged(auth, user => {
     unsubscribe = null;
 
     if (!user) {
-        localStorage.removeItem(CACHE_KEY);
-        root.classList.remove("has-unread-notif");
+        setActive(false);
+        signal.emit({ ids: new Set(), counts: {} });
         return;
     }
 
@@ -40,9 +66,19 @@ onAuthStateChanged(auth, user => {
             collection(db, "notifications"),
             where("toUid", "==", user.uid),
             where("read", "==", false),
-            limit(100)
+            limit(LIMIT)
         ),
-        snapshot => setActive(snapshot.docs.some(d => d.data().visible !== false)),
+        snapshot => {
+            const unread = snapshot.docs.filter(item => item.data().visible !== false);
+
+            setActive(unread.length > 0);
+            if (snapshot.metadata.fromCache && !unread.length) return;
+
+            signal.emit({
+                ids: new Set(unread.map(item => item.id)),
+                counts: countByGroup(unread, item => GROUPS[item.data().type] || "people")
+            });
+        },
         error => console.error("Erro ao ouvir notificações:", error)
     );
 });

@@ -1,0 +1,62 @@
+.event-card-icon-area svg {
+  height: 30px;
+  width: 30px;
+}
+
+.event-card-icon-area {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-card-icon-area img {
+  height: 42px;
+}
+
+.event-card-area {
+  padding: 0 var(--space-10);
+  padding-bottom: var(--space-20);
+  max-width: 500px;
+}
+
+.event-card {
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-md);
+}
+
+.event-card-top {
+  padding: var(--space-6) var(--space-8);
+  display: flex;
+  gap: var(--space-8);
+}
+
+.event-card-info {
+  width: 100%;
+}
+
+.event-card-label {
+  font-size: var(--font-size-16);
+  color: var(--color-text-pure);
+  font-weight: var(--font-weight-bold);
+}
+
+.event-card-title {
+  font-size: var(--font-size-14);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-bold);
+}
+
+.event-card-bottom {
+  background: var(--color-bg-surface-raised);
+  border-radius: 0 0 var(--radius-10) var(--radius-10);
+  font-size: var(--font-size-13-5);
+  padding: var(--space-6) var(--space-8);
+  color: var(--color-text-gray-80);
+  height: 27px;
+}
+
+.event-card-bottom span {
+  font-weight: var(--font-weight-bold);
+}

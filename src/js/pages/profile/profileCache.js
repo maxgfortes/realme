@@ -36,6 +36,14 @@ export function loadProfileCache(uid) {
   return readCache(PROFILE_PREFIX + uid, PROFILE_TTL);
 }
 
+export function clearProfileCache(uid) {
+  try {
+    localStorage.removeItem(PROFILE_PREFIX + uid);
+  } catch {
+    return;
+  }
+}
+
 export function scheduleProfileCacheSave() {
   const uid = state.profileUserId;
   const data = state.profileData;
