@@ -33,3 +33,4 @@ import "/src/js/pages/direct/statusNotes.js";
 import "/src/js/pages/feed/navbarAnimation.js";
 
 import "/src/js/pages/feed/render/postsRender.js";
+import "/src/js/pages/feed/feedTags.js";

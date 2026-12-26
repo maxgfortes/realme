@@ -6,15 +6,38 @@
     background: #0f0f0f;
     display: flex;
     flex-direction: column;
-    display: none;
+    transition: all 0.3s;
+    transform: translateY(100%) scale(0.9);
+    align-items: center;
+    visibility: hidden;
+}
+
+.quick-share-page.active {
+    transform: translateY(0) scale(1);
+    visibility: visible;
+}
+
+.quick-share-open {
+    transform: scale(0.9);
+    opacity: 0.7;
+}
+
+.quick-share-preview-area {
+    position: relative;
+    width: min(100%, calc((100dvh - 132px) * 9 / 16));
+    border-radius: 32px;
+    aspect-ratio: 9/16 !important;
+    overflow: hidden;
 }
 
 .quick-share-preview {
-    width: 100%;
-    background: #272727;
-    border-radius: 32px;
-    aspect-ratio: 9/16 !important;
+    display: block;
+    width: 100% !important;
+    aspect-ratio: 9 / 16 !important;
+    object-fit: cover !important;
+    border-radius: 12px;
 }
+
 
 .quick-share-actions {
     width: 100%;
@@ -36,6 +59,14 @@
     font-weight: bold;
     border: none;
     font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quick-share-act-btn svg {
+    height: 38px;
+    width: 38px;
 }
 
 .quick-share-act-btn.take {
@@ -50,4 +81,199 @@
     width: 56px;
     height: 56px;
     color: #999;
+}
+
+.quick-share-act-btn.exit svg {
+    height: 30px;
+    width: 30px;
+    aspect-ratio: 1/1;
+}
+
+.send-quick-share-page {
+    position: fixed;
+    inset: 0;
+    z-index: 1000000;
+    background: var(--bg-primary);
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: all 0.3s;
+}
+
+.send-quick-share-page.active {
+    visibility: visible;
+    transform: none;
+}
+
+.quick-share-users-list {
+    width: 100%;
+    padding-top: 60px;
+    padding-bottom: 130px;
+    height: 100%;
+    overflow-y: auto;
+    font-size: 16px;
+}
+
+.share-user-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 64px;
+    padding: 0 14px;
+    gap: 14px;
+    border: none;
+    background: none;
+    color: var(--color-text-pure);
+    font-family: var(--font-family-primary);
+    text-align: left;
+}
+
+.share-item-pfp img {
+    display: block;
+    object-fit: cover;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+}
+
+.share-user-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 16px;
+}
+
+.share-send-confirm-area {
+    position: fixed;
+    display: flex;
+    gap: 8px;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px 14px 50px 14px;
+    justify-content: space-between;
+    background: var(--bg-primary);
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: all 0.25s;
+}
+
+.share-send-confirm-area.active {
+    visibility: visible;
+    transform: none;
+}
+
+.share-send-btn {
+    height: 52px;
+    width: 52px;
+    min-width: 52px;
+    padding: 0;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #0f0f0f;
+}
+
+.sending-text {
+    width: 100%;
+    max-width: 300px ;
+    height: 52px;
+    color: #999;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.share-send-btn.sending {
+    opacity: 0.5;
+}
+
+.share-user-check {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--color-bg-surface-raised);
+    color: transparent;
+    transition: background 0.18s, color 0.18s;
+}
+
+.share-user-check svg {
+    width: 16px;
+    height: 16px;
+}
+
+.share-user-item[aria-pressed="true"] .share-user-check {
+    background: #fff;
+    color: #0f0f0f;
+}
+
+.quick-share-preview.mirrored {
+    transform: scaleX(-1);
+}
+
+.quick-share-act-btn:disabled {
+    opacity: 0.35;
+}
+
+.quick-share-act-btn.active {
+    color: #ffd60a;
+}
+
+.quick-share-notice,
+.quick-share-blocked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 32px;
+    color: #999;
+    font-size: 15px;
+    text-align: center;
+}
+
+.quick-share-blocked {
+    position: absolute;
+    inset: 0;
+}
+
+.quick-share-blocked[hidden] {
+    display: none;
+}
+
+.quick-share-blocked button {
+    height: 46px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 999px;
+    background: #fff;
+    color: #0f0f0f;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.send-quick-share-page .close-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.send-quick-share-page .close-menu svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--color-icon-gray-80);
 }

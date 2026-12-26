@@ -1,5 +1,6 @@
 import { t } from "/src/i18n/i18n.js";
 import { setupBottomMenu, escapeHTML } from "./bottomMenu.js";
+import { addRecentSong, getRecentSongs, importRecentSongs, needsImport } from "./recentSongs.js";
 
 const YOUTUBE_API_KEY = "AIzaSyANnbp95mLLqwl4FThjC__R5gQWqJ7_V7g";
 
@@ -18,6 +19,7 @@ const changeListeners = [];
 let confirmed = null;
 let draft = null;
 let results = [];
+let showingRecent = false;
 let searchTimer = null;
 let searchController = null;
 
@@ -218,7 +220,9 @@ function renderResults() {
 
     if (!songs.length) return;
 
-    list.innerHTML = songs.map(song => `
+    const heading = showingRecent && results.length ? `<div class="songs-heading">${t("musicPicker.recent")}</div>` : "";
+
+    list.innerHTML = heading + songs.map(song => `
         <div class="song-item${draft?.id === song.id ? " selected" : ""}" data-id="${escapeHTML(song.id)}">
             <div class="song-cover">
                 <img src="${escapeHTML(song.thumb)}" alt="" loading="lazy">
@@ -234,20 +238,40 @@ function renderResults() {
     markPlaying();
 }
 
+function showRecent() {
+    showingRecent = true;
+    results = getRecentSongs();
+
+    if (results.length || draft) renderResults();
+    else renderMessage(needsImport() ? '<img src="/public/img/loading.gif">' : t("musicPicker.hint"));
+
+    if (!needsImport()) return;
+
+    importRecentSongs()
+        .catch(error => {
+            console.error("Erro ao carregar músicas recentes:", error);
+            return getRecentSongs();
+        })
+        .then(songs => {
+            if (!showingRecent) return;
+
+            results = songs;
+            if (results.length || draft) renderResults();
+            else renderMessage(t("musicPicker.hint"));
+        });
+}
+
 async function runSearch() {
     const term = searchInput.value.trim();
 
     searchController?.abort();
 
     if (term.length < MIN_QUERY_LENGTH) {
-        results = [];
-
-        if (draft) renderResults();
-        else renderMessage(t("musicPicker.hint"));
-
+        showRecent();
         return;
     }
 
+    showingRecent = false;
     searchController = new AbortController();
 
     renderMessage('<img src="/public/img/loading.gif">');
@@ -293,14 +317,12 @@ if (button && searchInput && list) {
         content: list,
         onOpen() {
             draft = confirmed;
-            results = [];
             searchInput.value = "";
-
-            if (draft) renderResults();
-            else renderMessage(t("musicPicker.hint"));
+            showRecent();
         },
         onConfirm() {
             confirmed = draft;
+            if (confirmed) addRecentSong(confirmed);
             updateButton();
             notifyChange();
         },

@@ -1,4 +1,5 @@
 import { t } from "/src/i18n/i18n.js";
+import { messageLabel } from "/src/shared/messageTypes.js";
 let currentReply = null;
 const listeners = new Set();
 
@@ -13,13 +14,9 @@ function getFirstName(fullName) {
 }
 
 export function setReplyingTo(message, senderName) {
-    const isImage =
-        message.type === "image" ||
-        message.content?.startsWith("https://i.ibb.co/");
-
     currentReply = {
         id: message.id,
-        content: isImage ? t("common.image") : message.content,
+        content: messageLabel(message),
         sender: message.sender,
         senderName: getFirstName(senderName) || t("common.user"),
         timestamp: message.timestamp,

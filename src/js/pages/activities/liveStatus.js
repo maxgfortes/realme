@@ -1,5 +1,6 @@
 import { t } from "/src/i18n/i18n.js";
 import { timeAgo } from "/src/i18n/time.js";
+import { getYoutubeSong, youtubeId } from "/src/shared/youtubeSong.js";
 import { auth, db } from "/src/config/config.js";
 import { collection, doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -12,6 +13,7 @@ const DEFAULT_PFP = "/public/img/default.jpg";
 const PROFILE_CACHE_KEY = "realme.liveStatusProfiles";
 const STATUS_CACHE_KEY = "realme.liveStatusCache.v2";
 const KINDS = ["music"];
+const THEME_LIMIT = 40;
 const RECENT_MS = 7 * 24 * 60 * 60 * 1000;
 const COLLECTION_FOR_KIND = { music: "nowPlaying", psn: "psnStatus" };
 
@@ -56,6 +58,8 @@ function isRecent(at) {
 function statusView(kind, data) {
     if (!data) return null;
 
+    if (kind === "theme") return { live: false, at: 1, track: data.track, data };
+
     if (kind === "psn") {
         if (isPsnActive(data)) return { live: true, at: data.fetchedAt || Date.now(), game: data.game, data };
         if (data.lastGame && isRecent(data.lastGameAt)) return { live: false, at: data.lastGameAt, game: data.lastGame, data };
@@ -76,6 +80,7 @@ function isActive(kind, data) {
 }
 
 function dateLabel(view) {
+    if (view.at === 1) return t("spotify.onProfile");
     return view.live ? justNowLabel() : timeAgo(new Date(view.at), { capital: true });
 }
 
@@ -114,7 +119,8 @@ function getProfile(uid) {
 
             const profile = {
                 name: [data.name, data.surname].filter(Boolean).join(" ") || data.username || t("common.user"),
-                photo: media.userphoto || media.pfp || DEFAULT_PFP
+                photo: media.userphoto || media.pfp || DEFAULT_PFP,
+                song: typeof media.musicTheme === "string" ? media.musicTheme : ""
             };
 
             const previous = loadedProfiles.get(uid);
@@ -122,12 +128,24 @@ function getProfile(uid) {
             saveProfile(uid, profile);
 
             if (!previous || previous.name !== profile.name || previous.photo !== profile.photo) render();
+            loadSong(uid, profile.song);
 
             return profile;
         }));
     }
 
     return profiles.get(uid);
+}
+
+async function loadSong(uid, song) {
+    const key = statusKey("theme", uid);
+    const videoId = youtubeId(song);
+    const track = videoId ? await getYoutubeSong(videoId).catch(() => null) : null;
+
+    if (!docListeners.has(statusKey("music", uid))) return;
+    if (track) statuses.set(key, { track });
+    else statuses.delete(key);
+    render();
 }
 
 function setImage(image, src) {
@@ -217,7 +235,7 @@ function fillItem(item, key, data) {
 
     const track = view.track;
     const musicLabel = item.querySelector(".status-item-label");
-    const musicText = view.live ? t("spotify.listening") : t("spotify.listened");
+    const musicText = kind === "theme" ? t("spotify.profileSong") : view.live ? t("spotify.listening") : t("spotify.listened");
 
     if (musicLabel.textContent !== musicText) musicLabel.textContent = musicText;
 
@@ -233,6 +251,7 @@ function render() {
             const { kind, uid } = parseKey(key);
 
             if (!isActive(kind, data)) return false;
+            if (kind === "theme" && isActive("music", statuses.get(statusKey("music", uid)))) return false;
 
             if (!loadedProfiles.has(uid)) {
                 getProfile(uid);
@@ -315,7 +334,7 @@ function saveStatusCache(active) {
     try {
         localStorage.setItem(STATUS_CACHE_KEY, JSON.stringify({
             uid: myUid,
-            items: active.map(([key, data]) => [key, cacheEntry(parseKey(key).kind, data)])
+            items: active.filter(([key]) => KINDS.includes(parseKey(key).kind)).map(([key, data]) => [key, cacheEntry(parseKey(key).kind, data)])
         }));
     } catch {}
 }
@@ -365,6 +384,7 @@ function unwatchStatus(uid) {
         docListeners.delete(key);
         statuses.delete(key);
     });
+    statuses.delete(statusKey("theme", uid));
 }
 
 function watchedUids() {
@@ -393,6 +413,11 @@ if (section && row) {
             const friendIds = new Set(snap.docs.map(friendDoc => friendDoc.id));
 
             friendIds.forEach(watchStatus);
+            [...friendIds].slice(0, THEME_LIMIT).forEach(uid => {
+                getProfile(uid).then(profile => {
+                    if (!statuses.has(statusKey("theme", uid))) loadSong(uid, profile.song);
+                });
+            });
 
             watchedUids().forEach(uid => {
                 if (uid !== user.uid && !friendIds.has(uid)) unwatchStatus(uid);

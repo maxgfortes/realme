@@ -1,0 +1,227 @@
+.relance-bubble {
+  position: relative;
+  width: fit-content;
+}
+
+.box.mine .relance-bubble {
+  align-self: flex-end;
+}
+
+.relance-card {
+  position: relative;
+  display: block;
+  width: 132px;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border: none;
+  border-radius: 20px;
+  background: var(--color-bg-surface-raised);
+  color: #fff;
+  font-family: var(--font-family-primary);
+  cursor: pointer;
+}
+
+.box.mine .relance-card {
+  cursor: default;
+}
+
+.relance-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(12px) brightness(.72);
+  transform: scale(1.25);
+}
+
+.relance-card span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.relance-card svg {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 5px;
+}
+
+.relance-card strong {
+  font-size: 15px;
+}
+
+.relance-card small {
+  color: rgba(255, 255, 255, .78);
+  font-size: 12px;
+}
+
+.relance-viewer {
+  position: fixed;
+  z-index: var(--z-9999999);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #000;
+  color: #fff;
+  opacity: 0;
+  transform: scale(.94);
+  transition: opacity .22s ease, transform .28s cubic-bezier(.32, .72, 0, 1);
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.relance-viewer.active {
+  opacity: 1;
+  transform: none;
+}
+
+.relance-frame {
+  position: relative;
+  width: min(100%, calc((100dvh - 86px) * 9 / 16));
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border-radius: 0 0 24px 24px;
+  background: #0f0f0f;
+}
+
+.relance-blur,
+.relance-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.relance-blur {
+  filter: blur(26px) brightness(.8);
+  transform: scale(1.2);
+}
+
+.relance-photo {
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.relance-viewer.ready .relance-photo {
+  opacity: 1;
+}
+
+.relance-viewer.ready .relance-status {
+  display: none;
+}
+
+.relance-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.relance-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: calc(12px + env(safe-area-inset-top)) 6px 28px 14px;
+  background: linear-gradient(rgba(0, 0, 0, .5), transparent);
+}
+
+.relance-pfp {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.relance-name {
+  flex: 1;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: bold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.relance-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #fff;
+}
+
+.relance-close svg,
+.relance-save svg {
+  width: 24px;
+  height: 24px;
+}
+
+.relance-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+  padding: 14px;
+}
+
+.relance-reply {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  outline: none;
+  background: #262626;
+  color: #fff;
+  font-family: var(--font-family-primary);
+  font-size: 16px;
+}
+
+.relance-reply::placeholder {
+  color: #999;
+}
+
+.relance-save {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #262626;
+  color: #fff;
+  transition: background .2s ease, color .2s ease;
+}
+
+.relance-save:disabled {
+  color: #777;
+}
+
+.relance-save.saved {
+  background: #fff;
+  color: #0f0f0f;
+}

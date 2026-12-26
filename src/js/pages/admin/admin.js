@@ -6,6 +6,7 @@ import { loadOverview } from "./overview.js";
 import { loadFunctions } from "./functions.js";
 import { loadReports, watchOpenCount } from "./reports.js";
 import { loadContent } from "./content.js";
+import { loadMedia } from "./media.js";
 import { loadUsers } from "./users.js";
 import { loadGraph } from "./graph.js";
 import { loadAlgorithm } from "./algorithm/index.js";
@@ -20,6 +21,7 @@ const loaders = {
   functions: loadFunctions,
   reports: loadReports,
   content: loadContent,
+  media: loadMedia,
   users: loadUsers,
   graph: loadGraph,
   algorithm: loadAlgorithm,
@@ -28,7 +30,7 @@ const loaders = {
   errors: loadErrors
 };
 
-const refreshable = new Set(["overview", "functions", "content", "messages", "errors", "security", "graph", "algorithm"]);
+const refreshable = new Set(["overview", "functions", "content", "messages", "errors", "security", "graph", "algorithm", "media"]);
 
 let activeTab = null;
 

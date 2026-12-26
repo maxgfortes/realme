@@ -15,9 +15,22 @@ const chatHeaderName = document.getElementById("dmChatUserName");
 
 const chatFromUrl = new URLSearchParams(location.search).get("chatid");
 
+function rememberChat(chatId) {
+    if (history.state?.chat === chatId) return;
+
+    if (history.state?.chat) {
+        history.replaceState({ chat: chatId }, "", `?chatid=${encodeURIComponent(chatId)}`);
+        return;
+    }
+
+    history.replaceState(null, "", location.pathname);
+    history.pushState({ chat: chatId }, "", `?chatid=${encodeURIComponent(chatId)}`);
+}
+
 export function openChat(user) {
-    stopTyping();
-    stopLoadingTyping();
+    safely(stopTyping);
+    safely(stopLoadingTyping);
+    rememberChat(user.dataset.chatId);
 
     if (user.dataset.group === "1") {
         openGroupChat(user);
@@ -129,20 +142,35 @@ function openChatFromUrl() {
 
 openChatFromUrl();
 
-function closeChat() {
-    stopTyping();
-    stopLoadingTyping();
-    stopMessages();
-    destroyMessages();
-    delete chatArea.dataset.chatId;
-    delete chatArea.dataset.group;
+function safely(run) {
+    try {
+        run();
+    } catch (error) {
+        console.error("[direct]", error);
+    }
+}
 
+function closeChat() {
     chatArea.classList.remove("active");
     listPage.classList.remove("active");
+    document.activeElement?.blur?.();
+
+    [stopTyping, stopLoadingTyping, stopMessages, destroyMessages].forEach(safely);
+
+    delete chatArea.dataset.chatId;
+    delete chatArea.dataset.group;
 }
 
 export function closeActiveChat() {
     closeChat();
+    if (history.state?.chat) history.back();
 }
 
-btnCloseChat.addEventListener("click", closeChat);
+window.addEventListener("popstate", event => {
+    const chatId = event.state?.chat;
+
+    if (!chatId) closeChat();
+    else if (chatArea.dataset.chatId !== chatId) openChatById(chatId);
+});
+
+btnCloseChat.addEventListener("click", closeActiveChat);

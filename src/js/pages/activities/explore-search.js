@@ -2,7 +2,14 @@ import { t } from "/src/i18n/i18n.js";
 import { collection, query, orderBy, startAt, endAt, getDocs, doc, getDoc
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+import { limit, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { db } from "../../../config/config.js";
+import { createPostThumb } from "/src/shared/postThumb.js";
+
+const SEARCH_LIMIT = 15;
+const PREVIEW_POSTS = 3;
+const PREVIEW_FETCH = 6;
+const recentPosts = new Map();
 
 const searchInput = document.getElementById("searchInput");
 const searchResults = document.getElementById("searchResults");
@@ -15,6 +22,7 @@ const MAX_RECENT_SEARCHES = 20;
 const DEFAULT_PHOTO = "../public/img/default.jpg";
 
 let searchTimer = null;
+let searchToken = 0;
 
 searchInput.addEventListener("focus", () => {
   searchResults.classList.add("visible");
@@ -35,6 +43,7 @@ cancelSearchBtn.addEventListener("click", () => {
 
 searchInput.addEventListener("input", () => {
   clearTimeout(searchTimer);
+  searchToken++;
 
   const term = searchInput.value.trim().toLowerCase();
 
@@ -47,6 +56,8 @@ searchInput.addEventListener("input", () => {
 });
 
 async function searchUsers(term) {
+  const token = ++searchToken;
+
   searchResults.innerHTML = `
     <div class="search-loading">
       <img src="/public/img/loading.gif" alt="Buscando...">
@@ -63,6 +74,8 @@ async function searchUsers(term) {
 
     const snapshots = await Promise.all(queries.map(q => getDocs(q)));
     const users = new Map();
+
+    if (token !== searchToken) return;
 
     snapshots.forEach(snapshot => {
       snapshot.forEach(docSnap => {
@@ -108,7 +121,8 @@ function searchField(field, term) {
     usersRef,
     orderBy(field),
     startAt(term),
-    endAt(term + "\uf8ff")
+    endAt(term + "\uf8ff"),
+    limit(SEARCH_LIMIT)
   );
 }
 
@@ -141,6 +155,8 @@ async function renderResults(users) {
     `;
 
     searchResults.appendChild(li);
+    previewObserver.observe(li);
+    li.dataset.uid = user.id;
 
     const img = li.querySelector(".search-user-photo");
     const photo = await getUserPhoto(user.id);
@@ -160,6 +176,41 @@ async function renderResults(users) {
     });
   });
 }
+
+function fetchRecentPosts(uid) {
+  if (!recentPosts.has(uid)) {
+    recentPosts.set(uid, getDocs(query(
+      collection(db, "posts"),
+      where("creatorid", "==", uid),
+      orderBy("create", "desc"),
+      limit(PREVIEW_FETCH)
+    )).then(snapshot => snapshot.docs
+      .map(item => item.data())
+      .filter(post => post.visible !== false && (!post.wallTo || post.wallTo === uid))
+      .slice(0, PREVIEW_POSTS)
+    ).catch(error => {
+      console.warn("[explore-search] prévia", error);
+      recentPosts.delete(uid);
+      return [];
+    }));
+  }
+
+  return recentPosts.get(uid);
+}
+
+const previewObserver = new IntersectionObserver(entries => {
+  entries.filter(entry => entry.isIntersecting).forEach(async ({ target }) => {
+    previewObserver.unobserve(target);
+
+    const posts = await fetchRecentPosts(target.dataset.uid);
+    if (!posts.length || !target.isConnected || target.querySelector(".search-posts")) return;
+
+    const area = document.createElement("div");
+    area.className = "search-posts";
+    area.append(...posts.map(createPostThumb));
+    target.append(area);
+  });
+}, { root: searchResults });
 
 function getRecentSearches() {
   try {
@@ -225,6 +276,8 @@ async function renderRecentSearches() {
     `;
 
     searchResults.appendChild(li);
+    previewObserver.observe(li);
+    li.dataset.uid = user.id;
 
     li.addEventListener("click", () => {
       saveRecentSearch(user);

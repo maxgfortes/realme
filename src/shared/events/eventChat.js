@@ -14,6 +14,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
 import { getUserSummary, peekUserSummary } from "/src/shared/userSummary.js";
+import { createPostMessage } from "/src/shared/sharePost/postMessage.js";
+import { createSticker } from "/src/shared/stickers/catalog.js";
 import { getActiveEvent } from "./loadEvent.js";
 
 const functions = getFunctions(app, "us-central1");
@@ -72,7 +74,16 @@ function dayKey(date) {
     return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 }
 
+function mediaElement(message) {
+    if (message?.type === "post") return createPostMessage(message.postId);
+    return createSticker(message?.sticker, "dm-sticker");
+}
+
 function bubble(message, mine) {
+    if (["post", "sticker"].includes(message.type)) {
+        return `<div class="dm-${message.type}-bubble" data-media="${escapeHTML(message.id)}"></div>`;
+    }
+
     if (isImage(message)) {
         return `<div class="${mine ? "msg-beta-image-mine" : "msg-beta-image"}"><img class="dm-image loaded" src="${escapeHTML(message.content)}" alt="" loading="lazy"></div>`;
     }
@@ -150,6 +161,11 @@ function render(messages) {
 
     flush();
     list.innerHTML = html;
+
+    list.querySelectorAll("[data-media]").forEach(holder => {
+        const element = mediaElement(messages.find(message => message.id === holder.dataset.media));
+        holder.append(element || t("dm.sticker"));
+    });
 
     if (nearBottom || list.dataset.loaded !== chatId) {
         list.scrollTop = list.scrollHeight;

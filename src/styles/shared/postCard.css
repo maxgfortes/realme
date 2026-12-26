@@ -661,25 +661,6 @@
   display: block;
 }
 
-.save-btn.pop svg {
-  animation: save-pop 280ms cubic-bezier(0.22, 0.75, 0.3, 1);
-}
-
-@keyframes save-pop {
-  40% {
-    transform: scale(1.22);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .save-btn.pop svg {
-    animation: none;
-  }
-}
-
 .save-btn {
   color: var(--color-text-gray-93);
 }

@@ -22,6 +22,8 @@ const SHOW_TIME = 5000;
 const EXIT_TIME = 600;
 const BACKLOG_WAIT = 700;
 const SWIPE_UP_MIN = 30;
+const RETRY_MS = 3000;
+const retriedChats = new Set();
 
 let queue = [];
 let current = null;
@@ -281,7 +283,15 @@ function listenChat(chatId, myUid) {
 
         },
         function(error) {
-            console.error("Erro no chat " + chatId + ":", error);
+            if (retriedChats.has(chatId)) {
+                console.error("Erro no chat " + chatId + ":", error);
+                return;
+            }
+
+            retriedChats.add(chatId);
+            setTimeout(function() {
+                if (chatUnsubs[chatId] && auth.currentUser?.uid === myUid) chatUnsubs[chatId] = listenChat(chatId, myUid);
+            }, RETRY_MS);
         }
     );
 }

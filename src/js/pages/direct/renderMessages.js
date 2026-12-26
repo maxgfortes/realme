@@ -4,6 +4,10 @@ import { attachMessageGestures } from "./messageGestures.js";
 import { getDaySeparatorLabel, formatTimeAgo } from "./formatRelativeTime.js";
 import { initReplyPreview } from "./replyPreview.js";
 import { getUserSummary, peekUserSummary } from "/src/shared/userSummary.js";
+import { messageLabel } from "/src/shared/messageTypes.js";
+import { createPostMessage } from "/src/shared/sharePost/postMessage.js";
+import { createQuickShareBubble } from "./quickShare/bubble.js";
+import { createSticker } from "/src/shared/stickers/catalog.js";
 
 initReplyPreview();
 
@@ -102,7 +106,7 @@ function buildReplyDiv(replyTo, currentUserId, isMine, otherUserName) {
         otherUserName
     );
 
-    const content = replyTo.type === "image" ? t("common.image") : replyTo.content || "";
+    const content = messageLabel(replyTo);
 
     const senderSpan = document.createElement("span");
     senderSpan.className = "reply-sender";
@@ -228,10 +232,19 @@ export function showPendingImage(previewUrl, width, height) {
     };
 }
 
-function buildBubble(message, isMine) {
+function buildBubble(message, isMine, chatId) {
     const bubble = document.createElement("div");
 
-    if (isImageMessage(message)) {
+    if (message.type === "quickshare") {
+        bubble.classList.add("relance-bubble");
+        bubble.append(createQuickShareBubble(message, isMine, chatId));
+    } else if (message.type === "post") {
+        bubble.classList.add("dm-post-bubble");
+        bubble.append(createPostMessage(message.postId));
+    } else if (message.type === "sticker") {
+        bubble.classList.add("dm-sticker-bubble");
+        bubble.append(createSticker(message.sticker, "dm-sticker") || t("dm.sticker"));
+    } else if (isImageMessage(message)) {
         bubble.classList.add(isMine ? "msg-beta-image-mine" : "msg-beta-image");
 
         const image = document.createElement("img");
@@ -290,6 +303,8 @@ function syncReactionBadge(entry, message) {
 }
 
 function syncBubbleContent(entry, message) {
+    if (["post", "sticker", "quickshare"].includes(message.type)) return;
+
     if (isImageMessage(message)) {
         const image = entry.bubble.querySelector("img.dm-image");
 
@@ -417,7 +432,7 @@ function appendMessage(messagesList, message, context) {
         box.appendChild(replyDiv);
     }
 
-    const bubble = buildBubble(message, isMine);
+    const bubble = buildBubble(message, isMine, chatId);
     box.appendChild(bubble);
 
     const messageRef = { ...message };
@@ -530,6 +545,7 @@ function needsRebuild(messages, chatId) {
 
     for (let i = 0; i < state.order.length; i++) {
         if (state.order[i] !== messages[i]?.id) return true;
+        if (state.nodes.get(state.order[i])?.message.type !== messages[i].type) return true;
     }
 
     return false;

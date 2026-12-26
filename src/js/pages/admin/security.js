@@ -26,6 +26,8 @@ const ACTION_LABEL = {
   "admin.setRole": "alterou o cargo de",
   "config.update": "alterou os controles do app",
   "errors.clear": "limpou os erros",
+  "user.removeBanner": "removeu o banner de um usuário",
+  "comment.delete": "apagou um comentário",
   "algo.draft": "salvou um rascunho do algoritmo",
   "algo.discard": "descartou o rascunho do algoritmo",
   "algo.publish": "publicou uma versão do algoritmo",

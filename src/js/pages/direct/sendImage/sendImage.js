@@ -3,6 +3,7 @@ import { collection, addDoc, serverTimestamp, updateDoc, doc
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { auth, db } from "../../../../config/config.js";
+import { storeImage } from "/src/shared/imageStorage.js";
 import { showPendingImage } from "../renderMessages.js";
 
 const PRELOAD_TIMEOUT_MS = 4000;
@@ -37,7 +38,7 @@ imageInput.addEventListener("change", async function() {
             compressed.height
         );
 
-        const imageUrl = await uploadToImgBB(compressed.blob);
+        const imageUrl = await storeImage(compressed.blob, "chats");
 
         await preloadImage(imageUrl);
 
@@ -124,29 +125,6 @@ async function compressImage(file) {
         );
 
     });
-}
-
-async function uploadToImgBB(image) {
-    const apiKey = "fc8497dcdf559dc9cbff97378c82344c";
-    const formData = new FormData();
-
-    formData.append("image", image);
-
-    const response = await fetch(
-        `https://api.imgbb.com/1/upload?key=${apiKey}`,
-        {
-            method: "POST",
-            body: formData
-        }
-    );
-
-    const data = await response.json();
-
-    if (!data.success) {
-        throw new Error("ImgBB recusou a imagem");
-    }
-
-    return data.data.url;
 }
 
 async function saveMessage(chatId, imageUrl, width, height) {

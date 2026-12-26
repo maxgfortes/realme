@@ -7,8 +7,7 @@ import {
   createMediaPreview,
   revokeMediaPreview
 } from './videoUpload.js';
-
-const IMGBB_API_KEY = 'fc8497dcdf559dc9cbff97378c82344c';
+import { storeImage } from '/src/shared/imageStorage.js';
 
 const MAX_WIDTH = 1080;
 const MAX_HEIGHT = 1440;
@@ -181,19 +180,19 @@ function compressImage(file) {
           drawHeight
         );
 
-        const base64 = canvas
-          .toDataURL(
-            'image/jpeg',
-            JPEG_QUALITY
-          )
-          .split(',')[1];
+        canvas.toBlob(blob => {
+          if (!blob) {
+            reject(new Error(t('upload.imageError')));
+            return;
+          }
 
-        resolve({
-          base64,
-          width: canvasWidth,
-          height: canvasHeight,
-          aspectRatio: canvasWidth / canvasHeight
-        });
+          resolve({
+            blob,
+            width: canvasWidth,
+            height: canvasHeight,
+            aspectRatio: canvasWidth / canvasHeight
+          });
+        }, 'image/jpeg', JPEG_QUALITY);
       };
 
       img.onerror = reject;
@@ -212,29 +211,8 @@ export async function uploadOne(file) {
 
     const dimensions = await getImageDimensions(file);
 
-    const formData = new FormData();
-
-    formData.append('image', file);
-
-    const response = await fetch(
-      `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
-      {
-        method: 'POST',
-        body: formData
-      }
-    );
-
-    const data = await response.json();
-
-    if (!data.success) {
-      throw new Error(
-        data.error?.message ||
-        t('upload.gifError')
-      );
-    }
-
     return {
-      url: data.data.url,
+      url: await storeImage(file, 'posts'),
 
       width: dimensions.width,
       height: dimensions.height,
@@ -249,32 +227,8 @@ export async function uploadOne(file) {
 
   const image = await compressImage(file);
 
-  const formData = new FormData();
-
-  formData.append(
-    'image',
-    image.base64
-  );
-
-  const response = await fetch(
-    `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
-    {
-      method: 'POST',
-      body: formData
-    }
-  );
-
-  const data = await response.json();
-
-  if (!data.success) {
-    throw new Error(
-      data.error?.message ||
-      t('upload.imageError')
-    );
-  }
-
   return {
-    url: data.data.url,
+    url: await storeImage(image.blob, 'posts'),
     width: image.width,
     height: image.height,
     aspectRatio: image.aspectRatio,
@@ -352,15 +306,6 @@ function canvasToBlob(canvas, quality) {
   });
 }
 
-function blobToBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result.split(',')[1]);
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-}
-
 async function compressBanner(file) {
   const img = await loadImage(file);
 
@@ -398,22 +343,8 @@ async function compressBanner(file) {
 export async function uploadBanner(file) {
   const { blob, width, height } = await compressBanner(file);
 
-  const formData = new FormData();
-  formData.append('image', await blobToBase64(blob));
-
-  const response = await fetch(
-    `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
-    { method: 'POST', body: formData }
-  );
-
-  const data = await response.json();
-
-  if (!data.success) {
-    throw new Error(data.error?.message || t('upload.bannerError'));
-  }
-
   return {
-    url: data.data.url,
+    url: await storeImage(blob, 'events'),
     width,
     height,
     fileSize: blob.size

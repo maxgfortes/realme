@@ -23,6 +23,8 @@ const VERSION_KEY = "/__version";
 const VERSION_PROBE = "/manifest.json";
 const SLOW_PAGE_MS = 6000;
 const RETRY_MS = 400;
+const PROBE_LIMIT_MS = 4000;
+const ASSET_LIMIT_MS = 10000;
 const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(self.location.hostname);
 
 let version;
@@ -160,8 +162,19 @@ async function readVersion() {
   return version;
 }
 
+async function fetchWithin(input, options, ms) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+
+  try {
+    return await fetch(input, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function publishedVersion() {
-  const response = await fetch(VERSION_PROBE, { method: "HEAD", cache: "no-store" });
+  const response = await fetchWithin(VERSION_PROBE, { method: "HEAD", cache: "no-store" }, PROBE_LIMIT_MS);
   if (!response.ok) return null;
   return response.headers.get("last-modified") || response.headers.get("etag");
 }
@@ -230,10 +243,10 @@ async function handlePage(request, url) {
 
 async function download(request) {
   try {
-    return await fetch(request, { cache: "no-cache" });
+    return await fetchWithin(request, { cache: "no-cache" }, ASSET_LIMIT_MS);
   } catch {
     await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
-    return fetch(request, { cache: "no-cache" });
+    return fetchWithin(request, { cache: "no-cache" }, ASSET_LIMIT_MS);
   }
 }
 

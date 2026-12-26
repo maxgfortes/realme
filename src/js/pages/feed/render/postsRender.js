@@ -34,6 +34,8 @@ import {
 
 import { openComments } from "./openComments.js";
 import { renderActivity, bindActivityClicks } from "./activityCard.js";
+import { getFeedTag } from "../feedTag.js";
+import { fetchWithLimit } from "/src/shared/fetchWithLimit.js";
 
 let lastPost = null;
 let newestFeedTime = 0;
@@ -49,6 +51,7 @@ let eventsUpperBound = null;
 let creatorIdsPromise = null;
 
 const PAGE_SIZE = 20;
+const RENDER_CHUNK = 4;
 const LAST_SEEN_KEY = "feedLastSeen";
 const DEFAULT_CREATOR_PHOTO = "/public/img/default.jpg";
 const LIVE_ACTIVITY_TYPES = new Set([
@@ -271,7 +274,7 @@ async function handleLiveActivity(activityDoc) {
 
     const data = activityDoc.data({ serverTimestamps: "estimate" });
 
-    if (data.visible === false || !data.actorUid) return;
+    if (data.visible === false || !data.actorUid || getFeedTag()) return;
 
     const allowed = await getFeedCreatorIds();
 
@@ -330,6 +333,27 @@ window.addEventListener("realme:event-created", event => {
         .catch(error => console.error("Erro ao inserir evento novo:", error));
 });
 
+async function openSharedPost() {
+    const postId = new URLSearchParams(location.search).get("post");
+
+    if (!postId || openedPostFromUrl || !/^[\w-]{1,128}$/.test(postId)) return;
+
+    openedPostFromUrl = true;
+
+    const snapshot = await getDoc(doc(db, "posts", postId)).catch(() => null);
+    const data = snapshot?.data();
+
+    if (!data || (data.visible === false && data.creatorid !== auth.currentUser?.uid)) return;
+
+    const [creator, mentions] = await Promise.all([getCachedCreator(data.creatorid || ""), getPostMentions(data)]);
+
+    feed.querySelector(postSelector(postId))?.remove();
+
+    const element = appendPost(feed, { postId, data, creator, mentions, before: feed.querySelector(".post-card-new") });
+
+    feedRow?.scrollTo({ top: element.offsetTop - 70 });
+}
+
 async function handleLiveAdded(postDoc) {
     if (!feedStarted || feed.querySelector(postSelector(postDoc.id))) return;
 
@@ -339,7 +363,7 @@ async function handleLiveAdded(postDoc) {
 
     const time = data.create?.toMillis ? data.create.toMillis() : Date.now();
 
-    if (time < newestFeedTime) return;
+    if (time < newestFeedTime || getFeedTag()) return;
 
     const [creator, mentions] = await Promise.all([
         getCachedCreator(data.creatorid || ""),
@@ -558,6 +582,7 @@ async function fetchFeedPage() {
 
     const token = await user.getIdToken();
     const params = new URLSearchParams({ limit: String(PAGE_SIZE), user_id: user.uid });
+    if (getFeedTag()) params.set("tag", getFeedTag());
 
     if (feedCursor) {
         params.set("cursor", feedCursor);
@@ -566,7 +591,7 @@ async function fetchFeedPage() {
         if (lastSeen) params.set("since", String(lastSeen));
     }
 
-    const response = await fetch(`${FEED_ENDPOINT}?${params}`, {
+    const response = await fetchWithLimit(`${FEED_ENDPOINT}?${params}`, {
         headers: { Authorization: `Bearer ${token}` }
     });
 
@@ -586,6 +611,18 @@ async function loadEndpointPage() {
     return { items, creators: items.map(item => item.creator) };
 }
 
+const nextFrame = () => new Promise(resolve => {
+    if (document.hidden) setTimeout(resolve, 0);
+    else requestAnimationFrame(() => setTimeout(resolve, 0));
+});
+
+function showNotice(text) {
+    const notice = document.createElement("div");
+    notice.className = "feed-notice";
+    notice.textContent = text;
+    feed.replaceChildren(notice);
+}
+
 async function renderFeedItems(items, creators) {
     newestFeedTime = Math.max(
         newestFeedTime,
@@ -600,7 +637,10 @@ async function renderFeedItems(items, creators) {
         feedStarted = true;
     }
 
-    if (!items.length) return;
+    if (!items.length) {
+        if (getFeedTag() && !feed.childElementCount) showNotice(t("feedMenu.empty"));
+        return;
+    }
 
     const postMentions = await Promise.all(
         items.map(item =>
@@ -610,8 +650,9 @@ async function renderFeedItems(items, creators) {
         )
     );
 
-    items.forEach((item, index) => {
-        if (feed.querySelector(`[data-${item.type}-id="${CSS.escape(item.id)}"]`)) return;
+    for (const [index, item] of items.entries()) {
+        if (index && index % RENDER_CHUNK === 0) await nextFrame();
+        if (feed.querySelector(`[data-${item.type}-id="${CSS.escape(item.id)}"]`)) continue;
 
         const dateText = item.time ? formatPostDate(new Date(item.time)) : "";
 
@@ -625,7 +666,7 @@ async function renderFeedItems(items, creators) {
                 time: item.time
             });
 
-            return;
+            continue;
         }
 
         if (item.type === "event") {
@@ -640,7 +681,7 @@ async function renderFeedItems(items, creators) {
 
             loadEventGoing(item.id);
 
-            return;
+            continue;
         }
 
         const element = appendPost(feed, {
@@ -652,7 +693,7 @@ async function renderFeedItems(items, creators) {
 
         if (element && item.tier) element.dataset.feedTier = item.tier;
         trackPost(element, item.source);
-    });
+    }
 }
 
 async function loadFeed() {
@@ -670,12 +711,18 @@ async function loadFeed() {
             } catch (error) {
                 console.warn("Feed ranqueado indisponível:", error);
 
+                if (endpointPagesLoaded === 0 && getFeedTag()) {
+                    showNotice(t("feedMenu.error"));
+                    return;
+                }
+
                 if (endpointPagesLoaded === 0) useLegacyFeed = true;
                 else return;
             }
         }
 
         if (useLegacyFeed) page = await loadLegacyPage();
+        if (!page) return;
 
         await renderFeedItems(page.items, page.creators);
     } catch (error) {
@@ -687,6 +734,7 @@ async function loadFeed() {
             startLivePosts();
             startLiveActivities();
             openPostFromUrl();
+            openSharedPost().catch(error => console.error("Erro ao abrir post:", error));
         }
     }
 }

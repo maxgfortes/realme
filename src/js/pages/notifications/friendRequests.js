@@ -19,6 +19,14 @@ const requestsSub = document.querySelector(".see-requests-sub");
 const requestsDot = document.querySelector(".new-request-dot");
 
 let unsubscribeFriendRequests = null;
+let pendingFrom = null;
+const pendingListeners = new Set();
+
+export const isRequestPending = uid => pendingFrom === null || pendingFrom.has(uid);
+
+export function onPendingRequests(listener) {
+    pendingListeners.add(listener);
+}
 
 async function findRequests(fromUid, toUid) {
 
@@ -162,6 +170,10 @@ export function subscribeFriendRequests(meUid) {
     unsubscribeFriendRequests = onSnapshot(
         requestsQuery,
         function(result) {
+            if (!result.metadata.fromCache || result.size) {
+                pendingFrom = new Set(result.docs.map(request => request.data().from));
+                pendingListeners.forEach(listener => listener());
+            }
             renderFriendRequests(result, meUid);
         }
     );

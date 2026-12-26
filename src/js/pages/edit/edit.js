@@ -10,13 +10,11 @@ import {
 import {
   getFunctions, httpsCallable
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
+import { storeImage } from "/src/shared/imageStorage.js";
 import { withLimit, TIMED_OUT } from "/src/shared/withLimit.js";
 import "/src/shared/desktopAlert.js";
 
-const UPLOAD_LIMIT_MS = 60 * 1000;
 const SAVE_LIMIT_MS = 10 * 1000;
-
-const IMGBB_API_KEY = "fc8497dcdf559dc9cbff97378c82344c";
 
 const fields = {
   name: document.getElementById("name"),
@@ -159,29 +157,6 @@ function setSelectValue(select, rawValue) {
   extraOption.textContent = value;
   select.appendChild(extraOption);
   select.value = value;
-}
-
-async function uploadImage(file) {
-  const formData = new FormData();
-  formData.append("image", file);
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), UPLOAD_LIMIT_MS);
-
-  const data = await fetch(
-    `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
-    {
-      method: "POST",
-      body: formData,
-      signal: controller.signal
-    }
-  ).then(response => response.json()).finally(() => clearTimeout(timer));
-
-  if (!data.success) {
-    throw new Error(t("edit.uploadError"));
-  }
-
-  return data.data.url;
 }
 
 function compressImage(file, type) {
@@ -569,8 +544,8 @@ saveBtn.onclick = async () => {
     }
 
     [pfpUrl, bannerUrl] = await Promise.all([
-      pendingUploads.pfp ? uploadImage(pendingUploads.pfp) : pfpUrl,
-      pendingUploads.banner ? uploadImage(pendingUploads.banner) : bannerUrl
+      pendingUploads.pfp ? storeImage(pendingUploads.pfp, "profile") : pfpUrl,
+      pendingUploads.banner ? storeImage(pendingUploads.banner, "banners") : bannerUrl
     ]);
 
     if (!await changeUsername(values.username)) return;

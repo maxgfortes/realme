@@ -15,6 +15,8 @@ import {
     increment
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+import { hashtagFragment } from "/src/shared/hashtags.js";
+import { createSticker } from "/src/shared/stickers/catalog.js";
 import { enableCommentSwipe } from "./swipeComments.js";
 import { setReplyTarget } from "./sendComment.js";
 import { openUsersList } from "./openLikes.js";
@@ -212,11 +214,15 @@ function renderComment(comment, user, depth) {
         const mention = document.createElement("span");
         mention.className = "comment-mention comment-profile-link";
         mention.dataset.profileUid = comment.replyToUid || "";
-        mention.textContent = `@${comment.replyToName} `;
+        mention.textContent = `${comment.replyToName} `;
         text.appendChild(mention);
     }
 
-    text.appendChild(document.createTextNode(String(comment.content ?? "")));
+    text.appendChild(hashtagFragment(comment.content));
+
+    const sticker = createSticker(comment.sticker, "comment-sticker");
+    if (sticker) text.after(sticker);
+
     if (!comment.content && !(comment.replyToName && depth > 0)) text.hidden = true;
 
     const pending = pendingLikes.get(likeKey(comment.id));

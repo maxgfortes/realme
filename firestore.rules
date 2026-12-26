@@ -20,6 +20,7 @@ service cloud.firestore {
       return (!('depth' in data) || (data.depth is int && data.depth >= 0 && data.depth <= 3)) &&
         (!('content' in data) || (data.content is string && data.content.size() <= 2000)) &&
         (!('likes' in data) || data.likes == 0) &&
+        (!('sticker' in data) || (data.sticker is string && data.sticker.matches('^[a-z0-9-]{1,20}/[a-z0-9-]{1,20}$'))) &&
         (!('image' in data) || (data.image is map && data.image.url is string && data.image.url.size() <= 500)) &&
         (!('replyToName' in data) || (data.replyToName is string && data.replyToName.size() <= 120));
     }
@@ -563,7 +564,8 @@ service cloud.firestore {
               (request.resource.data.content is string &&
                request.resource.data.content.size() >= 1 &&
                request.resource.data.content.size() <= 2000) ||
-              request.resource.data.image is map
+              request.resource.data.image is map ||
+              request.resource.data.sticker is string
             );
 
           allow delete: if isSignedIn() && (

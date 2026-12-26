@@ -14,6 +14,7 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/f
 
 const CACHE_KEY = "hasUnreadDm";
 const RECENT_MESSAGES = 30;
+const RETRY_MS = 3000;
 
 const root = document.documentElement;
 const signal = createSignal();
@@ -73,6 +74,12 @@ function listenMessages(id, chat) {
     }, () => {
         chat.messages = chat.messages || [];
         render();
+
+        if (chat.retried) return;
+        chat.retried = true;
+        setTimeout(() => {
+            if (chats.get(id) === chat) chat.unsubscribe = listenMessages(id, chat);
+        }, RETRY_MS);
     });
 }
 

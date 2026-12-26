@@ -1,6 +1,7 @@
 import { t } from "/src/i18n/i18n.js";
 import { db } from "../../../../config/config.js";
 
+import { hashtagFragment } from "/src/shared/hashtags.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const DEFAULT_PHOTO = "/public/img/default.jpg";
@@ -69,7 +70,7 @@ function buildItem(comment, author) {
     name.className = "comment-preview-name";
     name.textContent = author.name;
 
-    text.append(name, document.createTextNode(` ${comment.content || comment.text || ""}`));
+    text.append(name, " ", hashtagFragment(comment.content || comment.text || (comment.sticker ? t("dm.sticker") : "")));
     item.append(image, text);
 
     return item;

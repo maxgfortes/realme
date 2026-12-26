@@ -739,6 +739,14 @@
   height: 24px;
 }
 
+.songs-heading {
+  width: 100%;
+  padding: var(--space-4) 0;
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-pure);
+}
+
 .song-item {
   display: flex;
   align-items: center;

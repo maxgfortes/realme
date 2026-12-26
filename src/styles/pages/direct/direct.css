@@ -1293,6 +1293,10 @@ body {
   justify-content: flex-end;
 }
 
+.dm-compose-btn {
+  pointer-events: none;
+}
+
 .dm-compose-btn,
 .dm-group-info-btn {
   width: 40px;
@@ -1729,6 +1733,7 @@ body {
   background: var(--bg-primary);
   transform: translateX(100%);
   transition: all 0.3s;
+  display: none;
 }
 
 .compose-tab.visible {

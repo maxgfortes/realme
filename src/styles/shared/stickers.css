@@ -1,0 +1,115 @@
+.sticker {
+  display: block;
+  background: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.sticker-panel {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  width: 100%;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .32s cubic-bezier(.32, .72, 0, 1), opacity .22s ease;
+}
+
+.sticker-panel.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sticker-content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sticker-tabs {
+  padding: 10px 10px 0;
+}
+
+.sticker-grid {
+  padding: 0 10px 6px;
+  transform: scale(.92);
+  transform-origin: 50% 100%;
+  transition: transform .32s cubic-bezier(.32, .72, 0, 1);
+}
+
+.sticker-panel.open .sticker-grid {
+  transform: none;
+}
+
+.sticker-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.sticker-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 6px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-family-primary);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.sticker-tabs button[aria-pressed="true"] {
+  background: var(--color-bg-surface-raised);
+  color: var(--color-text-pure);
+}
+
+.sticker-tabs img {
+  width: 28px;
+  height: 28px;
+}
+
+.sticker-grid {
+  display: grid;
+  max-height: 232px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.sticker-grid button {
+  padding: 4px;
+  border: none;
+  background: none;
+}
+
+.sticker-grid img {
+  width: 100%;
+  max-height: 84px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.dm-sticker-bubble {
+  position: relative;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.box.mine .dm-sticker-bubble {
+  align-self: flex-end;
+}
+
+.dm-sticker {
+  width: 148px;
+  height: 156px;
+}
+
+.comment-sticker {
+  width: 104px;
+  height: 110px;
+  margin: 6px 0;
+}

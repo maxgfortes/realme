@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/src/styles/pages/admin/admin-legacy.css">
   <link rel="stylesheet" href="/src/styles/pages/admin/admin.css">
   <link rel="stylesheet" href="/src/styles/pages/admin/algorithm.css">
+  <link rel="stylesheet" href="/src/styles/pages/admin/media.css">
 </head>
 <body>
 
@@ -50,6 +51,7 @@
     <button class="tab" type="button" data-tab="functions" data-min-role="admin">Funções</button>
     <button class="tab" type="button" data-tab="reports">Denúncias <span class="tab-count" id="reportsCount" hidden></span></button>
     <button class="tab" type="button" data-tab="content">Conteúdo</button>
+    <button class="tab" type="button" data-tab="media">Banco de imagens</button>
     <button class="tab" type="button" data-tab="users">Usuários</button>
     <button class="tab" type="button" data-tab="graph">Rede</button>
     <button class="tab" type="button" data-tab="algorithm" data-min-role="admin">Algoritmo</button>
@@ -182,6 +184,16 @@
     </div>
   </section>
 
+  <section class="panel" id="panel-media" hidden>
+    <div class="panel-head"><h2>Banco de imagens e conteúdo</h2></div>
+    <div class="segmented" id="mediaTypes"></div>
+    <input class="search" id="mediaSearch" type="search" placeholder="Filtrar por pessoa" autocomplete="off">
+    <div id="mediaPeople"></div>
+    <div class="media-filter" id="mediaPerson" hidden></div>
+    <div id="mediaList"></div>
+    <button class="btn ghost load-more" id="mediaMore" type="button" hidden>Carregar mais</button>
+  </section>
+
   <section class="panel" id="panel-messages" hidden>
     <div class="panel-head">
       <h2>Mensagens do servidor</h2>
@@ -296,6 +308,14 @@
   <div class="sheet">
     <div class="sheet-grab"></div>
     <div id="userSheetBody"></div>
+  </div>
+</div>
+
+<div class="sheet-area" id="mediaSheet">
+  <div class="sheet-overlay"></div>
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <div id="mediaSheetBody"></div>
   </div>
 </div>
 

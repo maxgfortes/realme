@@ -502,3 +502,11 @@ body {
 .friend-request-btn.sec {
   background: var(--color-bg-surface);
 }
+
+.notification-friend-actions[hidden] {
+  display: none;
+}
+
+.finish-list.waiting {
+  visibility: hidden;
+}

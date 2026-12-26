@@ -8,8 +8,7 @@ import {
     query,
     where,
     orderBy,
-    limit,
-    onSnapshot
+    limit
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import {
@@ -19,6 +18,7 @@ import {
 import { renderUsers, renderGroup, groupAvatarHTML } from "./renderUsers.js";
 import { getUserSummary, peekUserSummary } from "/src/shared/userSummary.js";
 import { t as translate } from "/src/i18n/i18n.js";
+import { watchQuery } from "/src/shared/liveQuery.js";
 import { openChat } from "./openChat.js";
 
 const usersList = document.getElementById("dmUsersList");
@@ -27,7 +27,15 @@ const messageListeners = new Map();
 const userDataCache = new Map();
 const DEFAULT_PFP = "./public/img/default.jpg";
 const LIST_CACHE_PREFIX = "dmUsersListCache_";
-let firstLoad = true;
+const USER_WAIT_MS = 5000;
+const USER_RETRY_MS = 4000;
+const MAX_USER_RETRIES = 5;
+
+let listUnsubscribe = null;
+let pendingSnapshot = null;
+let loadingUsers = false;
+let retryTimer = null;
+let retries = 0;
 
 function listCacheKey() {
     return `${LIST_CACHE_PREFIX}${auth.currentUser?.uid || "anon"}`;
@@ -114,8 +122,6 @@ function renderFromCache() {
         refreshUserInBackground(user.uid);
     }
 
-    firstLoad = false;
-
     return true;
 }
 
@@ -195,11 +201,16 @@ async function getUserData(uid) {
 
     refreshedUsers.add(uid);
     const fresh = await fetchUserData(uid);
-    userDataCache.set(uid, fresh);
+    if (fresh) userDataCache.set(uid, fresh);
+    else refreshedUsers.delete(uid);
     return fresh;
 }
 
+const failedUsers = new Set();
+
 async function fetchUserData(uid) {
+    failedUsers.delete(uid);
+
     try {
         const userRef = doc(db, "users", uid);
 
@@ -241,6 +252,7 @@ async function fetchUserData(uid) {
         };
     } catch (error) {
         console.error(error);
+        failedUsers.add(uid);
         return null;
     }
 }
@@ -355,7 +367,7 @@ function listenLatestMessage(chatId) {
         limit(1)
     );
 
-    const unsubscribe = onSnapshot(
+    const unsubscribe = watchQuery(
         messagesQuery,
         (snapshot) => {
             if (snapshot.empty) {
@@ -371,11 +383,6 @@ function listenLatestMessage(chatId) {
                     id: messageDoc.id,
                     ...messageDoc.data()
                 }
-            );
-        },
-        (error) => {
-            console.error(
-                error
             );
         }
     );
@@ -492,7 +499,7 @@ async function createUserItem(user) {
     }
 
     try {
-        const userData = await getUserData(user.uid);
+        const userData = userDataCache.get(user.uid);
 
         if (!userData) {
             return;
@@ -524,7 +531,46 @@ async function createUserItem(user) {
     }
 }
 
+function limitWait(promise) {
+    return Promise.race([promise, new Promise(resolve => setTimeout(resolve, USER_WAIT_MS))]);
+}
+
+function retryMissingUsers(snapshot, users) {
+    const missing = users.some(user => user.uid && !userDataCache.get(user.uid) && (failedUsers.has(user.uid) || refreshedUsers.has(user.uid)));
+
+    clearTimeout(retryTimer);
+
+    if (!missing) {
+        retries = 0;
+        return;
+    }
+
+    if (retries >= MAX_USER_RETRIES) return;
+    retries++;
+    retryTimer = setTimeout(() => queueUsers(pendingSnapshot || snapshot), USER_RETRY_MS);
+}
+
+async function queueUsers(snapshot) {
+    pendingSnapshot = snapshot;
+    if (loadingUsers) return;
+    loadingUsers = true;
+
+    try {
+        while (pendingSnapshot) {
+            const next = pendingSnapshot;
+            pendingSnapshot = null;
+            await loadUsers(next);
+        }
+    } catch (error) {
+        console.error(error);
+    } finally {
+        loadingUsers = false;
+    }
+}
+
 async function loadUsers(snapshot) {
+    if (!auth.currentUser || (snapshot.empty && snapshot.metadata.fromCache)) return;
+
     const loggedUser = auth.currentUser.uid;
 
     const users = [];
@@ -584,45 +630,10 @@ async function loadUsers(snapshot) {
         item.remove();
     });
 
-    if (firstLoad) {
-        firstLoad = false;
-        usersList.innerHTML = "";
+    const ready = Promise.allSettled(users.filter(user => user.uid).map(user => getUserData(user.uid)));
+    await limitWait(ready);
 
-        await Promise.allSettled(
-            users.map(user => createUserItem(user))
-        );
-
-        const order = new Map(
-            users.map(user => [
-                user.chatId,
-                user.lastMessageTime
-                    ? user.lastMessageTime.toMillis()
-                    : 0
-            ])
-        );
-
-        const items = Array.from(
-            usersList.children
-        );
-
-        items.sort((a, b) => {
-            const timeA =
-                order.get(a.dataset.chatId) || 0;
-
-            const timeB =
-                order.get(b.dataset.chatId) || 0;
-
-            return timeB - timeA;
-        });
-
-        items.forEach(item => {
-            usersList.appendChild(item);
-        });
-
-        saveListCache(users);
-
-        return;
-    }
+    usersList.querySelectorAll(".skeleton-user").forEach(item => item.remove());
 
     const firstPositions = animateFlip();
 
@@ -695,6 +706,7 @@ async function loadUsers(snapshot) {
     finishFlip(firstPositions);
 
     saveListCache(users);
+    retryMissingUsers(snapshot, users);
 }
 
 export function formatMessageTime(timestamp) {
@@ -786,7 +798,7 @@ onAuthStateChanged(
             return;
         }
 
-        firstLoad = true;
+        listUnsubscribe?.();
 
         const hasCache = renderFromCache();
 
@@ -803,17 +815,7 @@ onAuthStateChanged(
             )
         );
 
-        onSnapshot(
-            chatsQuery,
-            (snapshot) => {
-                loadUsers(snapshot);
-            },
-            (error) => {
-                console.error(
-                    error
-                );
-            }
-        );
+        listUnsubscribe = watchQuery(chatsQuery, queueUsers);
     }
 );
 

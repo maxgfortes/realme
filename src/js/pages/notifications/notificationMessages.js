@@ -41,6 +41,10 @@ export function getNotificationMessage(type) {
         return t("notif.friendAccepted");
     }
 
+    if (type === "friends_now") {
+        return t("notif.friendsNow");
+    }
+
     if (type === "wall_post") {
         return t("notif.wallPost");
     }

@@ -23,3 +23,5 @@ import "/src/js/pages/direct/sendMessage.js";
 
 import "/src/js/pages/direct/sendImage/sendImage.js";
 import "/src/js/pages/direct/composer.js";
+
+import "/src/js/pages/direct/quickShare/openQuickShare.js";

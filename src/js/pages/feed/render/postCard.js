@@ -9,6 +9,8 @@ import "./openComments.js";
 import { openLikes } from "./openLikes.js";
 import { listenPostCount } from "./postCounters.js";
 import { isSaved, toggleSaved } from "/src/shared/savedPosts.js";
+import { hashtagHTML } from "/src/shared/hashtags.js";
+import "/src/shared/sharePost/sharePost.js";
 import { likePost, unlikePost, hasLikedPost, updateLikeIcon } from "./likePost.js";
 
 const creatorCache = new Map();
@@ -1168,7 +1170,7 @@ export function renderPost({ container, postId, content, imgs, creator, dateText
     const contentHTML = content
         ? `
             <div class="post-content-text">
-                ${escapeHTML(content)}
+                ${hashtagHTML(content)}
             </div>
         `
         : "";
@@ -1301,6 +1303,9 @@ export function renderPost({ container, postId, content, imgs, creator, dateText
 
                             <span class="comment-count">0</span>
                         </button>
+                        ${String(postId).includes("/") ? "" : `<button class="post-action-btn share-btn" type="button" aria-label="${t("share.title")}">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13.973 20.046 21.77 6.928C22.8 5.195 21.55 3 19.535 3H4.466C2.138 3 .984 5.825 2.646 7.456l4.842 4.752 1.723 7.121c.548 2.266 3.571 2.721 4.762.717Z"/><path d="M7.488 12.208 15.515 7.641" stroke-linecap="round"/></svg>
+                        </button>`}
                     </div>
 
                     <div class="post-actions-right">
@@ -1452,9 +1457,6 @@ export function bindPostInteractions(container) {
             if (!savedPostId || saveButton.disabled) return;
 
             saveButton.disabled = true;
-            saveButton.classList.remove("pop");
-            void saveButton.offsetWidth;
-            saveButton.classList.add("pop");
 
             await toggleSaved(savedPostId).catch(() => null);
             saveButton.disabled = false;

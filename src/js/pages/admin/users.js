@@ -211,7 +211,7 @@ $("userSheetBody").addEventListener("click", async event => {
       if (!file) return;
 
       toast("Enviando foto...");
-      const { url } = await uploadImage(file, { maxWidth: 800, maxHeight: 800, quality: 0.85 });
+      const { url } = await uploadImage(file, { kind: "profile", maxWidth: 800, maxHeight: 800, quality: 0.85 });
       await api.setPhoto({ uid, photoUrl: url });
       toast("Foto de perfil atualizada.");
     }

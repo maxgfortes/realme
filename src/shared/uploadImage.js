@@ -1,4 +1,4 @@
-const IMGBB_KEY = "fc8497dcdf559dc9cbff97378c82344c";
+import { storeImage } from "./imageStorage.js";
 
 export async function compressImage(file, { maxWidth = 1600, maxHeight = 1600, quality = 0.82 } = {}) {
     const url = URL.createObjectURL(file);
@@ -32,21 +32,10 @@ export async function compressImage(file, { maxWidth = 1600, maxHeight = 1600, q
     return { blob, width, height };
 }
 
-export async function uploadImage(file, options) {
+export async function uploadImage(file, { kind, ...options }) {
     const { blob, width, height } = await compressImage(file, options);
-    const formData = new FormData();
-    formData.append("image", blob);
 
-    const response = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`, {
-        method: "POST",
-        body: formData
-    });
-
-    const data = await response.json();
-
-    if (!data.success) throw new Error("upload failed");
-
-    return { url: data.data.url, width, height };
+    return { url: await storeImage(blob, kind), width, height };
 }
 
 export function pickImage() {

@@ -31,7 +31,9 @@ import {
     acceptFriendRequest,
     declineFriendRequest,
     subscribeFriendRequests,
-    unsubscribeFriendRequestsListener
+    unsubscribeFriendRequestsListener,
+    isRequestPending,
+    onPendingRequests
 } from "./friendRequests.js";
 import { enableSwipe } from "./swipe.js";
 
@@ -74,6 +76,11 @@ function escapeHTML(value) {
 }
 
 const pageSize = 50;
+
+
+const finishList = document.querySelector("#notificationsContainer .finish-list");
+
+let renderedSignature = "";
 
 const maxAgeDays = 30;
 
@@ -315,6 +322,11 @@ function createNotification(
         const declineButton =
             item.querySelector(".friend-request-btn.sec");
 
+        const actionsArea = item.querySelector(".notification-friend-actions");
+
+        item.dataset.requestFrom = notification.fromUid;
+        actionsArea.hidden = !isRequestPending(notification.fromUid);
+
         async function respond(action) {
             acceptButton.disabled = true;
             declineButton.disabled = true;
@@ -327,6 +339,7 @@ function createNotification(
                 console.error(error);
                 acceptButton.disabled = false;
                 declineButton.disabled = false;
+                actionsArea.hidden = !isRequestPending(notification.fromUid);
             }
         }
 
@@ -441,6 +454,17 @@ async function resolveNotification(notification) {
 
 function renderResolvedNotifications(resolvedList, uid) {
 
+    const signature = JSON.stringify([hasMore, resolvedList.map(function(item) {
+        return [item.notification.id, item.user.username, item.user.userphoto, Boolean(item.post)];
+    })]);
+
+    finishList?.classList.remove("waiting");
+
+    if (signature === renderedSignature && notificationsList.childElementCount) {
+        return;
+    }
+
+    renderedSignature = signature;
     sentinelObserver?.disconnect();
     sentinelObserver = null;
 
@@ -550,6 +574,18 @@ function watchSentinel(uid) {
 }
 
 
+function renderLoading() {
+    notificationsList.innerHTML = `<div class="loading-gif-area"><img class="loading-gif" src="/public/img/loading.gif" alt=""></div>`;
+    finishList?.classList.add("waiting");
+}
+
+onPendingRequests(() => {
+    notificationsList.querySelectorAll("[data-request-from]").forEach(item => {
+        item.querySelector(".notification-friend-actions").hidden = !isRequestPending(item.dataset.requestFrom);
+    });
+});
+
+
 function loadNotifications(uid) {
 
     currentLimit = pageSize;
@@ -560,6 +596,8 @@ function loadNotifications(uid) {
 
     if (cached) {
         renderResolvedNotifications(cached, uid);
+    } else {
+        renderLoading();
     }
 
     subscribeNotifications(uid);
@@ -674,6 +712,10 @@ function subscribeNotifications(uid) {
                     notifications.push(notification);
                 }
 
+                if (result.empty && result.metadata.fromCache) {
+                    return;
+                }
+
                 const resolvedList =
                     await Promise.all(
                         notifications.map(resolveNotification)
@@ -692,6 +734,11 @@ function subscribeNotifications(uid) {
                 renderResolvedNotifications(resolvedList, uid);
 
                 saveNotificationsCache(uid, resolvedList.slice(0, pageSize));
+            },
+            function(error) {
+                console.error("notifications.js", error);
+                finishList?.classList.remove("waiting");
+                if (notificationsList.querySelector(".loading-gif-area")) renderEmpty();
             }
         );
 }

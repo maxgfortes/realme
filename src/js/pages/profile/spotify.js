@@ -38,6 +38,7 @@ let tickTimer = null;
 let refreshTimer = null;
 let lastEndRefresh = 0;
 let ownConnected = false;
+let ownBlocked = false;
 let busy = false;
 
 function formatTime(ms) {
@@ -175,7 +176,9 @@ function renderConnection() {
   connectButton.classList.toggle("logoff", ownConnected);
 
   if (connectStatus) {
-    connectStatus.textContent = ownConnected ? t("spotify.connected") : t("spotify.notConnected");
+    connectStatus.textContent = ownBlocked
+      ? t("spotify.blocked")
+      : ownConnected ? t("spotify.connected") : t("spotify.notConnected");
   }
 }
 
@@ -187,6 +190,7 @@ function watchOwnConnection(uid) {
 
   unsubscribeOwn = onSnapshot(doc(db, "nowPlaying", uid), snap => {
     ownConnected = snap.exists();
+    ownBlocked = snap.data()?.blocked === true;
     renderConnection();
   }, () => {});
 }

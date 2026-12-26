@@ -5,7 +5,7 @@ import {
     bindPostInteractions
 } from "/src/js/pages/feed/render/postCard.js";
 
-import "/src/js/pages/feed/render/openComments.js";
+import { liftAbove } from "/src/js/pages/feed/render/openComments.js";
 import "/src/js/pages/feed/render/openLikes.js";
 import { onPostVisibility } from "/src/shared/archivedPosts.js";
 
@@ -52,6 +52,7 @@ export async function openProfileTimeline(posts, startIndex = 0, username = "", 
     if (!row) return;
 
     if (timeline && timeline.parentElement !== document.body) document.body.appendChild(timeline);
+    liftAbove();
 
     const id = ++session;
 

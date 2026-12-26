@@ -31,6 +31,7 @@
 }
 
 .humor-note-border {
+  position: relative;
   background: linear-gradient(160deg, var(--color-bg-slate-24) 0%, var(--color-bg-slate-13) 57%);
   font-size: var(--font-size-13);
   border-radius: var(--radius-14);
@@ -442,16 +443,14 @@
 
 .note-like-badge {
   position: absolute;
-  left: 50%;
-  bottom: -6px;
-  transform: translateX(-50%);
+  top: -9px;
+  right: -6px;
   display: flex;
   align-items: center;
   gap: 3px;
   padding: 2px 7px;
   border-radius: var(--radius-pill);
-  background: var(--color-bg-slate-18);
-  box-shadow: 0 0 0 2px var(--color-bg-primary);
+  background: var(--color-bg-slate-13);
   color: var(--color-red-59b, #ff3040);
   font-size: var(--font-size-11);
   font-weight: var(--font-weight-bold);

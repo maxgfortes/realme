@@ -19,6 +19,13 @@ const commentsContainer =
         "commentsContainer"
     );
 
+export function liftAbove() {
+    ["commentsArea", "likesMenuArea"].forEach(id => {
+        const area = document.getElementById(id);
+        if (area && area.parentElement !== document.body) document.body.append(area);
+    });
+}
+
 export function openComments(postId) {
     if (!commentsArea) {
         console.warn("openComments: #commentsArea não existe nesta página.");

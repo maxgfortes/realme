@@ -1,0 +1,32 @@
+.feed-tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 6px;
+  color: var(--color-text-pure);
+  font-family: var(--font-family-primary);
+}
+
+.feed-tag strong {
+  overflow: hidden;
+  font-size: 20px;
+  text-overflow: ellipsis;
+}
+
+.feed-tag button {
+  flex: none;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.feed-notice {
+  padding: 60px 24px;
+  color: var(--color-text-muted);
+  font-family: var(--font-family-primary);
+  text-align: center;
+}

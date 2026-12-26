@@ -488,3 +488,7 @@
 .rec-row[aria-checked="true"] .rec-switch::after {
   transform: translateX(20px);
 }
+
+.menu-item-link[hidden] {
+  display: none;
+}

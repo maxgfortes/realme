@@ -5,7 +5,6 @@ import {
     query,
     orderBy,
     limit,
-    onSnapshot,
     getDocs,
     startAfter,
     updateDoc,
@@ -13,6 +12,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { renderMessages } from "./renderMessages.js";
+import { watchQuery } from "/src/shared/liveQuery.js";
+import { clearAbandoned } from "./quickShare/viewer.js";
 import { markGroupRead } from "./markAsRead.js";
 
 const PAGE_SIZE = 100;
@@ -33,7 +34,9 @@ function isActive(chatId) {
 }
 
 function allMessages() {
-    return [...olderMessages, ...latestMessages];
+    return [...olderMessages, ...latestMessages].filter(function(message) {
+        return message.type !== "quickshare" || message.opened !== true;
+    });
 }
 
 function chatIsVisible(chatId) {
@@ -112,7 +115,7 @@ export function loadMessages(chatId, otherUserName) {
         limit(PAGE_SIZE)
     );
 
-    unsubscribeMessages = onSnapshot(
+    unsubscribeMessages = watchQuery(
         messagesQuery,
         function(snapshot) {
 
@@ -153,10 +156,8 @@ export function loadMessages(chatId, otherUserName) {
             setupScroll(chatId, otherUserName);
 
             markIncomingAsRead(chatId);
+            clearAbandoned(nextLatest, auth.currentUser?.uid);
 
-        },
-        function(error) {
-            console.error("Erro ao carregar mensagens:", error);
         }
     );
 }

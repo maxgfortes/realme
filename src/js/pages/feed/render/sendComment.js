@@ -2,6 +2,8 @@ import { t } from "/src/i18n/i18n.js";
 import { db, auth } from "../../../../config/config.js";
 import { postSegments } from "./postPath.js";
 import { pickImage, uploadImage } from "/src/shared/uploadImage.js";
+import { createAttachMenu } from "/src/shared/attachMenu.js";
+import { createStickerPicker } from "/src/shared/stickers/picker.js";
 
 import {
     collection,
@@ -127,14 +129,14 @@ function threadFields(target) {
     };
 }
 
-async function sendComment(postId, content) {
+async function sendComment(postId, content, sticker = "") {
     const user = auth.currentUser;
 
     if (!user) return;
 
     const text = String(content ?? "").trim();
 
-    if (!text && !pendingImage) return;
+    if (!text && !pendingImage && !sticker) return;
 
     const data = {
         content: text,
@@ -143,14 +145,16 @@ async function sendComment(postId, content) {
         likes: 0
     };
 
+    if (sticker) data.sticker = sticker;
+
     if (replyTarget) {
         Object.assign(data, threadFields(replyTarget));
         data.replyToUid = replyTarget.uid;
         data.replyToName = replyTarget.name;
     }
 
-    if (pendingImage) {
-        data.image = await uploadImage(pendingImage.file, { maxWidth: 1280, maxHeight: 1280 });
+    if (pendingImage && !sticker) {
+        data.image = await uploadImage(pendingImage.file, { kind: "comments", maxWidth: 1280, maxHeight: 1280 });
     }
 
     await addDoc(collection(db, ...postSegments(postId), "coments"), data);
@@ -195,3 +199,24 @@ sendCommentBtn?.addEventListener("click", async () => {
         sendCommentBtn.classList.remove("sending");
     }
 });
+
+const stickers = createStickerPicker({
+    before: inputArea,
+    input: commentInput,
+    onPick: async sticker => {
+        if (!currentCommentPostId || sending) return;
+
+        sending = true;
+
+        try {
+            await sendComment(currentCommentPostId, "", sticker);
+            clearReplyTarget();
+        } catch (error) {
+            console.error("Erro ao comentar:", error);
+        } finally {
+            sending = false;
+        }
+    }
+});
+
+createAttachMenu({ photoButton: sendImgBtn, stickers });

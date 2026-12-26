@@ -62,6 +62,10 @@ export function enableSwipe(item, onDelete) {
             return;
         }
 
+        if (event.target.closest("button")) {
+            return;
+        }
+
         closeOtherItems(item);
 
         startX = event.clientX;
@@ -71,7 +75,6 @@ export function enableSwipe(item, onDelete) {
         moved = false;
         options.classList.add("active");
         content.style.transition = "none";
-        content.setPointerCapture(event.pointerId);
     });
 
     content.addEventListener("pointermove", function(event) {
@@ -94,8 +97,13 @@ export function enableSwipe(item, onDelete) {
             position = -swipeWidth;
         }
 
-        if (Math.abs(difference) > 5) {
+        if (!moved && Math.abs(difference) > 5) {
             moved = true;
+            content.setPointerCapture(event.pointerId);
+        }
+
+        if (!moved) {
+            return;
         }
 
         content.style.transform = "translateX(" + position + "px)";

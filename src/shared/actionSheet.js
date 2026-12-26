@@ -1,16 +1,12 @@
 import { t } from "/src/i18n/i18n.js";
+import { loadStyle } from "/src/shared/loadStyle.js";
 
 const STYLE_HREF = "/src/styles/shared/action-sheet.css";
 const CLOSE_MS = 320;
 
 let closeCurrent = null;
 
-if (!document.querySelector(`link[href="${STYLE_HREF}"]`)) {
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = STYLE_HREF;
-  document.head.append(link);
-}
+loadStyle(STYLE_HREF);
 
 function createButton(label, className, onClick) {
   const button = document.createElement("button");

@@ -12,12 +12,12 @@ export function renderUsers( chatId, uid, fullName, userPfp, lastMessage, messag
 
     item.innerHTML = `
         <div class="user-pfp-area" data-presence-uid="${uid}">
-            <img src="${userPfp}" onerror="this.onerror=null; this.src='./public/img/default.jpg';">
+            <img src="${escapeHTML(userPfp)}" onerror="this.onerror=null; this.src='./public/img/default.jpg';">
         </div>
 
         <div class="user-list-box-infos">
-            <div class="user-box-displayname ${unread ? "active" : ""}">${fullName}</div>
-            <div class="last-msg ${unread ? "active" : ""}">${lastMessage}</div>
+            <div class="user-box-displayname ${unread ? "active" : ""}">${escapeHTML(fullName)}</div>
+            <div class="last-msg ${unread ? "active" : ""}">${escapeHTML(lastMessage)}</div>
         </div>
 
         <div class="user-list-box-more">

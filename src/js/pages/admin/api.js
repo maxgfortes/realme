@@ -33,7 +33,8 @@ export const api = {
   setConfig: callable("adminSetConfig"),
   clearErrors: callable("adminClearErrors"),
   socialGraph: callable("adminSocialGraph"),
-  algorithm: callable("adminAlgorithm")
+  algorithm: callable("adminAlgorithm"),
+  mediaBank: callable("adminMediaBank")
 };
 
 export const ROLE_LEVEL = { moderator: 1, admin: 2, owner: 3 };
