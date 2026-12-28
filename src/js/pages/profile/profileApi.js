@@ -1,4 +1,4 @@
-import { Timestamp } from "/src/http/firestore.js";
+import { Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { auth } from "./firebase.js";
 import { fetchWithLimit } from "/src/shared/fetchWithLimit.js";
 

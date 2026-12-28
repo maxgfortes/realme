@@ -16,11 +16,11 @@ import {
     getDoc,
     updateDoc,
     Timestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import {
     onAuthStateChanged
-} from "/src/http/auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 import { formatDate } from "./formatDate.js";
 import { getUser } from "./getUser.js";

@@ -1,7 +1,7 @@
 import { auth, db } from "/src/config/config.js";
 import {
   collection, doc, getDocs, limit, query, serverTimestamp, updateDoc, where
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const MAX_ARCHIVED = 300;
 const VISIBILITY_EVENT = "realme:post-visibility";

@@ -4,7 +4,7 @@ import {
     doc,
     updateDoc,
     serverTimestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { auth, db } from "../../../config/config.js";
 import { t } from "/src/i18n/i18n.js";

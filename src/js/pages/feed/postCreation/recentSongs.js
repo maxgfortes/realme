@@ -1,5 +1,5 @@
 import { auth, db } from "/src/config/config.js";
-import { collection, getDocs, limit, orderBy, query, where } from "/src/http/firestore.js";
+import { collection, getDocs, limit, orderBy, query, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getYoutubeSong, youtubeId } from "/src/shared/youtubeSong.js";
 
 const MAX_SONGS = 20;

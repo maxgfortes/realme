@@ -1,3 +1,17 @@
+importScripts("https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js");
+
+firebase.initializeApp({
+  apiKey: "AIzaSyB2N41DiH0-Wjdos19dizlWSKOlkpPuOWs",
+  authDomain: "ifriendmatch.firebaseapp.com",
+  projectId: "ifriendmatch",
+  storageBucket: "ifriendmatch.appspot.com",
+  messagingSenderId: "306331636603",
+  appId: "1:306331636603:web:c0ae0bd22501803995e3de"
+});
+
+const messaging = firebase.messaging();
+
 const DEFAULT_ICON = "/public/img/icon.png";
 const DEFAULT_URL = "/feed.html";
 const EVENTS_URL = "https://us-central1-ifriendmatch.cloudfunctions.net/feed";
@@ -17,53 +31,30 @@ let version;
 
 const TRUSTED_HOSTS = ["socialrealme.com", "www.socialrealme.com"];
 
-async function visiblePages() {
-  const pages = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  return pages.some((page) => page.visibilityState === "visible") ? pages : [];
-}
+messaging.onBackgroundMessage((payload) => {
 
-function readPush(event) {
-  try {
-    return event.data?.json() || null;
-  } catch {
-    return null;
-  }
-}
+  if (payload.notification) return;
 
-async function handlePush(payload) {
-  const pages = await visiblePages();
+  const d = payload.data || {};
 
-  if (pages.length) {
-    pages.forEach((page) => page.postMessage({ ...payload, messageType: "push-received", isFirebaseMessaging: true }));
-    return;
-  }
-
-  const d = { ...payload.notification, ...payload.data };
-
-  await Promise.all([
-    self.registration.showNotification(
-      d.title || "RealMe",
-      {
-        body: d.body || "Você tem uma nova notificação",
-        icon: d.icon || DEFAULT_ICON,
-        badge: d.badge || DEFAULT_ICON,
-        image: d.image || undefined,
-        tag: d.tag || undefined,
-        renotify: Boolean(d.tag),
-        vibrate: [100, 50, 100],
-        data: {
-          url: safeTarget(d.url || d.click_action || DEFAULT_URL),
-          rid: d.rid || ""
-        }
+  const shown = self.registration.showNotification(
+    d.title || "RealMe",
+    {
+      body: d.body || "Você tem uma nova notificação",
+      icon: d.icon || DEFAULT_ICON,
+      badge: d.badge || DEFAULT_ICON,
+      image: d.image || undefined,
+      tag: d.tag || undefined,
+      renotify: Boolean(d.tag),
+      vibrate: [100, 50, 100],
+      data: {
+        url: safeTarget(d.url || DEFAULT_URL),
+        rid: d.rid || ""
       }
-    ),
-    reportStage(d.rid, "delivered")
-  ]);
-}
+    }
+  );
 
-self.addEventListener("push", (event) => {
-  const payload = readPush(event);
-  if (payload) event.waitUntil(handlePush(payload));
+  return Promise.all([shown, reportStage(d.rid, "delivered")]);
 });
 
 function reportStage(rid, stage) {
@@ -101,6 +92,8 @@ function safeTarget(rawUrl) {
 }
 
 self.addEventListener("notificationclick", (event) => {
+  if (event.notification.data?.FCM_MSG) return;
+
   event.notification.close();
 
   const target = safeTarget(

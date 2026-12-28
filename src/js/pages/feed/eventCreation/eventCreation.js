@@ -4,7 +4,7 @@ import {
   addDoc,
   serverTimestamp,
   Timestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { closeCreationModal } from '../postCreation/open-creation-modal.js';
 import { showProgress, hideProgress } from '../postCreation/progressBar.js';
 import { uploadBanner } from '../postCreation/imageUpload.js';

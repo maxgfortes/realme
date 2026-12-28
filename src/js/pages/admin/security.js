@@ -1,7 +1,7 @@
 import { db } from "/src/config/config.js";
 import {
   collection, doc, getDoc, onSnapshot, query, orderBy, limit
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { api, can, session, ROLE_LABEL } from "./api.js";
 import { getPerson } from "./people.js";
 import { $, esc, fmtAgo, toast, confirmAction, emptyState, errorState, DEFAULT_PFP } from "./ui.js";

@@ -2,7 +2,7 @@ import { t } from "/src/i18n/i18n.js";
 import { db } from "../../../../config/config.js";
 
 import { hashtagFragment } from "/src/shared/hashtags.js";
-import { doc, getDoc } from "/src/http/firestore.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const DEFAULT_PHOTO = "/public/img/default.jpg";
 

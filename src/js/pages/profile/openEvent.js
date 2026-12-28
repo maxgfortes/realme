@@ -8,7 +8,7 @@ import {
   collection,
   writeBatch,
   serverTimestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const OPEN_EVENT = "realme:open-event";
 const GOING_CHANGED = "realme:event-going-changed";

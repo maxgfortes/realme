@@ -1,6 +1,6 @@
 import { auth, db } from "/src/config/config.js";
-import { doc, onSnapshot } from "/src/http/firestore.js";
-import { onAuthStateChanged } from "/src/http/auth.js";
+import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const CACHE_KEY = "realme.currentUser";
 const LEGACY_KEY = "greeting";

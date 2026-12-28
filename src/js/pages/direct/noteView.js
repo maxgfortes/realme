@@ -7,7 +7,7 @@ import {
     addDoc,
     updateDoc,
     serverTimestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { auth, db } from "../../../config/config.js";
 import { formatTimeAgo } from "./formatRelativeTime.js";

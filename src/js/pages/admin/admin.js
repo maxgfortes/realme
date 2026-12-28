@@ -1,5 +1,5 @@
 import { auth } from "/src/config/config.js";
-import { onAuthStateChanged } from "/src/http/auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { api, can, session, ROLE_LABEL } from "./api.js";
 import { $, esc } from "./ui.js";
 import { loadOverview } from "./overview.js";

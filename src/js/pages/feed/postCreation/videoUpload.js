@@ -6,7 +6,7 @@ import {
   uploadBytes,
   uploadBytesResumable,
   getDownloadURL
-} from "/src/http/storage.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
 export const MAX_MEDIA = 12;
 export const MAX_VIDEO_SECONDS = 60;

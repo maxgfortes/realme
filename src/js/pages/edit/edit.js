@@ -3,13 +3,13 @@ import { PROFILE_THEMES, isSelectableTheme } from "/src/shared/profileThemes.js"
 import { app, db, auth } from "/src/config/config.js";
 import {
   doc, getDoc, setDoc
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import {
   onAuthStateChanged
-} from "/src/http/auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
   getFunctions, httpsCallable
-} from "/src/http/functions.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
 import { storeImage } from "/src/shared/imageStorage.js";
 import { withLimit, TIMED_OUT } from "/src/shared/withLimit.js";
 import "/src/shared/desktopAlert.js";

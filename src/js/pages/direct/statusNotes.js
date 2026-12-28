@@ -1,8 +1,8 @@
 import { t } from "/src/i18n/i18n.js";
 import {
     doc, collection, getDoc, setDoc, deleteDoc, onSnapshot, serverTimestamp
-} from "/src/http/firestore.js";
-import { onAuthStateChanged } from "/src/http/auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { auth, db } from "../../../config/config.js";
 import { openNoteView } from "./noteView.js";
 import { watchOwnNoteLikes } from "./noteLikes.js";

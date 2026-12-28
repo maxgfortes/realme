@@ -3,7 +3,7 @@ import { db } from "../../../config/config.js";
 import {
     doc,
     updateDoc
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 export function deleteNotification(notificationId) {
 

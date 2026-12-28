@@ -1,5 +1,5 @@
 import { auth, db } from "/src/config/config.js";
-import { onAuthStateChanged } from "/src/http/auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
     collection,
     doc,
@@ -7,7 +7,7 @@ import {
     deleteDoc,
     onSnapshot,
     serverTimestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const STORE_KEY = "realme.savedPosts.v1";
 

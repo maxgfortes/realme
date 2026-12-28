@@ -1,4 +1,4 @@
-import { onAuthStateChanged } from "/src/http/auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { auth } from "./firebase.js";
 import { state, createEmptyProfileData } from "./state.js";
 import { LOGIN_PAGE } from "./constants.js";

@@ -1,6 +1,6 @@
 import { loadEvent } from "./loadEvent.js";
 import { auth } from "/src/config/config.js";
-import { onAuthStateChanged } from "/src/http/auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const feedPage = document.getElementById("feedPage");
 const eventLayer = document.getElementById("eventLayer");

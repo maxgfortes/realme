@@ -10,7 +10,7 @@ import {
     orderBy,
     limit,
     getDocs
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 export async function deleteMessage(chatId, messageId) {
     if (!chatId || !messageId) {

@@ -6,7 +6,7 @@ import {
   getCountFromServer,
   query,
   limit
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { getUserName } from "/src/js/pages/feed/render/postCard.js";
 

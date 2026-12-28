@@ -4,7 +4,7 @@ import {
   deleteToken,
   onMessage,
   isSupported
-} from "/src/http/messaging.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging.js";
 
 import {
   doc,
@@ -13,9 +13,9 @@ import {
   updateDoc,
   deleteField,
   serverTimestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-import { onAuthStateChanged } from "/src/http/auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 import { app, db, auth } from "/src/config/config.js";
 import { FEED_ENDPOINT } from "/src/shared/algoEvents.js";

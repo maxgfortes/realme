@@ -1,6 +1,6 @@
 import { auth, db } from "/src/config/config.js";
-import { signOut } from "/src/http/auth.js";
-import { terminate, clearIndexedDbPersistence } from "/src/http/firestore.js";
+import { signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { terminate, clearIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const KEEP_KEYS = ["realme.lang", "realme.theme", "realme.radius"];
 

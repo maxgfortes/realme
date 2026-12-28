@@ -9,7 +9,7 @@ import {
     startAfter,
     updateDoc,
     serverTimestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { renderMessages } from "./renderMessages.js";
 import { watchQuery } from "/src/shared/liveQuery.js";

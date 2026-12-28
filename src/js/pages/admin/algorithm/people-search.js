@@ -1,5 +1,5 @@
 import { db } from "/src/config/config.js";
-import { collection, getDocs, limit, orderBy, query, startAt, endAt } from "/src/http/firestore.js";
+import { collection, getDocs, limit, orderBy, query, startAt, endAt } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { fullName, getPerson } from "../people.js";
 
 const MAX = 8;

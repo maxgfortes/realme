@@ -9,11 +9,11 @@ import {
     where,
     orderBy,
     limit
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import {
     onAuthStateChanged
-} from "/src/http/auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 import { renderUsers, renderGroup, groupAvatarHTML } from "./renderUsers.js";
 import { getUserSummary, peekUserSummary } from "/src/shared/userSummary.js";

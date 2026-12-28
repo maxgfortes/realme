@@ -25,15 +25,6 @@
   <meta name="twitter:description" content="Conecte-se com amigos, conheça pessoas novas e compartilhe sua vida com quem importa no RealMe.">
   <meta name="twitter:image" content="https://socialrealme.com/public/img/share-icon.png">
   <link rel="stylesheet" href="./src/styles/shared/tokens.css">
-  <link rel="modulepreload" href="/src/config/config.js">
-  <link rel="modulepreload" href="/src/http/app.js">
-  <link rel="modulepreload" href="/src/http/auth.js">
-  <link rel="modulepreload" href="/src/http/hosts.js">
-  <link rel="modulepreload" href="/src/http/idb.js">
-  <link rel="modulepreload" href="/src/http/firestore.js">
-  <link rel="modulepreload" href="/src/http/values.js">
-  <link rel="modulepreload" href="/src/http/watch.js">
-  <link rel="modulepreload" href="/src/http/channel.js">
 </head>
 <style>
 
@@ -322,7 +313,7 @@ body {
     import {
         collection,
         onSnapshot
-    } from "/src/http/firestore.js";
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     import { db } from "./src/config/config.js";
 

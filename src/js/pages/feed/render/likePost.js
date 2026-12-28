@@ -7,7 +7,7 @@ import {
     setDoc,
     deleteDoc,
     serverTimestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import "./dbClickLike.js";
 

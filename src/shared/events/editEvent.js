@@ -1,6 +1,6 @@
 import { t, formatDate as formatIntlDate } from "/src/i18n/i18n.js";
 import { db } from "/src/config/config.js";
-import { doc, updateDoc, Timestamp } from "/src/http/firestore.js";
+import { doc, updateDoc, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { uploadBanner } from "/src/js/pages/feed/postCreation/imageUpload.js";
 import { getActiveEvent } from "./loadEvent.js";
 

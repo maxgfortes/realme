@@ -3,19 +3,19 @@ import { auth, app, db } from "/src/config/config.js";
 
 import {
   onAuthStateChanged
-} from "/src/http/auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 import {
   getFunctions,
   httpsCallable
-} from "/src/http/functions.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
 
 import {
   doc,
   getDoc,
   setDoc,
   serverTimestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import {
   setCurrentUserId,

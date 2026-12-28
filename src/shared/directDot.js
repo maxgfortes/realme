@@ -8,9 +8,9 @@ import {
     orderBy,
     limit,
     onSnapshot
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-import { onAuthStateChanged } from "/src/http/auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const CACHE_KEY = "hasUnreadDm";
 const RECENT_MESSAGES = 30;

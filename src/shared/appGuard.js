@@ -1,9 +1,9 @@
 import { t } from "/src/i18n/i18n.js";
 import { auth, db } from "/src/config/config.js";
-import { onAuthStateChanged } from "/src/http/auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import {
     doc, getDoc, updateDoc, onSnapshot, serverTimestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import "/src/shared/errorReporter.js";
 import "/src/shared/activityDot.js";
 

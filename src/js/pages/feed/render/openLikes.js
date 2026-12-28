@@ -7,7 +7,7 @@ import {
     getDocs,
     getDoc,
     doc
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const likesMenuArea = document.getElementById("likesMenuArea");
 const likesMenuOverlay = document.getElementById("likesMenuOverlay");

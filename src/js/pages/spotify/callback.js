@@ -1,7 +1,7 @@
 import { t } from "/src/i18n/i18n.js";
 import { app, auth } from "/src/config/config.js";
-import { onAuthStateChanged } from "/src/http/auth.js";
-import { getFunctions, httpsCallable } from "/src/http/functions.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
 
 const textEl = document.getElementById("spotifyCallbackText");
 const backLink = document.getElementById("spotifyCallbackBack");

@@ -1,5 +1,5 @@
 import { auth, db } from "/src/config/config.js";
-import { addDoc, collection, serverTimestamp } from "/src/http/firestore.js";
+import { addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 export async function submitReport(type, targetPath, reason = "outro") {
     const user = auth.currentUser;

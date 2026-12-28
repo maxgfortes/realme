@@ -11,8 +11,8 @@ import {
     limit,
     onSnapshot,
     serverTimestamp
-} from "/src/http/firestore.js";
-import { getFunctions, httpsCallable } from "/src/http/functions.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
 import { getUserSummary, peekUserSummary } from "/src/shared/userSummary.js";
 import { createPostMessage } from "/src/shared/sharePost/postMessage.js";
 import { createSticker } from "/src/shared/stickers/catalog.js";

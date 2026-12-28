@@ -1,7 +1,7 @@
 import { app, auth } from "/src/config/config.js";
 import {
   getDownloadURL, getStorage, ref, uploadBytes
-} from "/src/http/storage.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
 const LIMIT_MS = 60 * 1000;
 const CACHE = "public,max-age=31536000,immutable";

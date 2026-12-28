@@ -1,7 +1,7 @@
 import { db } from "/src/config/config.js";
 import {
   collection, getDocs, addDoc, setDoc, deleteDoc, doc, query, orderBy, Timestamp
-} from "/src/http/firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { $, esc, toast, confirmAction, emptyState, errorState } from "./ui.js";
 
 let messages = [];

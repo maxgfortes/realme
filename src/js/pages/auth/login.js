@@ -1,6 +1,6 @@
 import { t } from "/src/i18n/i18n.js";
 import { signInWithEmailAndPassword, onAuthStateChanged }
-from "/src/http/auth.js";
+from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 import { auth } from "../../../config/config.js";
 

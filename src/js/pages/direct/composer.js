@@ -12,8 +12,8 @@ import {
     limit,
     startAt,
     endAt
-} from "/src/http/firestore.js";
-import { getFunctions, httpsCallable } from "/src/http/functions.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
 import { getUserSummary, peekUserSummary } from "/src/shared/userSummary.js";
 import { openChatById, closeActiveChat } from "./openChat.js";
 
