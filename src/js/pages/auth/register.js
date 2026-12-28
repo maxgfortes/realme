@@ -1,5 +1,5 @@
 import { t } from "/src/i18n/i18n.js";
-import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { signInWithEmailAndPassword } from "/src/http/auth.js";
 import { auth, IS_LOCAL } from "../../../config/config.js";
 
 function nextPage() {

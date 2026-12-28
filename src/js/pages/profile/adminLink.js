@@ -1,6 +1,6 @@
 import { auth, db } from "/src/config/config.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { doc, getDoc } from "/src/http/firestore.js";
+import { onAuthStateChanged } from "/src/http/auth.js";
 
 const link = document.getElementById("adminPanelLink");
 

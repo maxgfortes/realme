@@ -1,5 +1,5 @@
 import { db } from "/src/config/config.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { doc, getDoc } from "/src/http/firestore.js";
 import { DEFAULT_PFP } from "./ui.js";
 
 const cache = new Map();

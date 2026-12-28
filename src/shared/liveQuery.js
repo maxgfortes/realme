@@ -1,4 +1,4 @@
-import { onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { onSnapshot } from "/src/http/firestore.js";
 import { reconnect } from "./reconnect.js";
 
 const RETRY_MS = [1000, 3000, 8000, 20000];

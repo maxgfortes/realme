@@ -1,7 +1,7 @@
 import { db } from "/src/config/config.js";
 import {
   collection, doc, getDoc, getDocs, limit, query, serverTimestamp, setDoc, where
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 const KEY = "realme.onboarding";
 const NEW_ACCOUNT_MS = 30 * 24 * 60 * 60 * 1000;

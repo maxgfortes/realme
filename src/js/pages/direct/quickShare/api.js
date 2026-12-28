@@ -1,5 +1,5 @@
 import { app, auth } from "/src/config/config.js";
-import { getStorage, ref, uploadBytes } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+import { getStorage, ref, uploadBytes } from "/src/http/storage.js";
 
 const ENDPOINT = "https://us-central1-ifriendmatch.cloudfunctions.net/quickShare";
 const LIMIT_MS = 45 * 1000;

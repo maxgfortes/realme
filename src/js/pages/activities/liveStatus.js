@@ -2,8 +2,8 @@ import { t } from "/src/i18n/i18n.js";
 import { timeAgo } from "/src/i18n/time.js";
 import { getYoutubeSong, youtubeId } from "/src/shared/youtubeSong.js";
 import { auth, db } from "/src/config/config.js";
-import { collection, doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { collection, doc, getDoc, onSnapshot } from "/src/http/firestore.js";
+import { onAuthStateChanged } from "/src/http/auth.js";
 
 const STALE_AFTER_MS = 3 * 60 * 1000;
 const PSN_STALE_AFTER_MS = 15 * 60 * 1000;

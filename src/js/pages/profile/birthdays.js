@@ -1,5 +1,5 @@
 import { t, getLocale } from "/src/i18n/i18n.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
+import { getFunctions, httpsCallable } from "/src/http/functions.js";
 import { app, auth } from "./firebase.js";
 
 const functions = getFunctions(app, "us-central1");

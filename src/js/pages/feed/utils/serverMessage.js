@@ -11,11 +11,11 @@ import {
     limit,
     serverTimestamp,
     onSnapshot
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 import {
     onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+} from "/src/http/auth.js";
 
 onAuthStateChanged(auth, async (user) => {
 

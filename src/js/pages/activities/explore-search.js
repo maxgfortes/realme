@@ -1,8 +1,8 @@
 import { t } from "/src/i18n/i18n.js";
 import { collection, query, orderBy, startAt, endAt, getDocs, doc, getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
-import { limit, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { limit, where } from "/src/http/firestore.js";
 import { db } from "../../../config/config.js";
 import { createPostThumb } from "/src/shared/postThumb.js";
 

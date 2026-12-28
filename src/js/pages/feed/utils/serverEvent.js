@@ -4,7 +4,7 @@ import { db } from "../../../../config/config.js";
 import {
     doc,
     getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 const logo = document.getElementById("logo");
 

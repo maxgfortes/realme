@@ -1,5 +1,5 @@
 import { db } from "/src/config/config.js";
-import { disableNetwork, enableNetwork } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { disableNetwork, enableNetwork } from "/src/http/firestore.js";
 
 const AWAY_MS = 20 * 1000;
 const MIN_GAP_MS = 5 * 1000;

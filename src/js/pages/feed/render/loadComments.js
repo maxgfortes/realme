@@ -13,7 +13,7 @@ import {
     getDocs,
     writeBatch,
     increment
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 import { hashtagFragment } from "/src/shared/hashtags.js";
 import { createSticker } from "/src/shared/stickers/catalog.js";

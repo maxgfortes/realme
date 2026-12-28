@@ -1,5 +1,5 @@
 import { db } from "/src/config/config.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { doc, getDoc } from "/src/http/firestore.js";
 
 const STORE_KEY = "realme.userSummaries.v1";
 const TTL_MS = 20 * 60 * 1000;

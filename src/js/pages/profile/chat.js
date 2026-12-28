@@ -1,5 +1,5 @@
 import { auth, db } from "/src/config/config.js";
-import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { doc, getDoc, setDoc } from "/src/http/firestore.js";
 
 export async function startChat(targetId) {
   const myId = auth.currentUser?.uid;

@@ -3,7 +3,7 @@ import { auth, db } from "../../config/config.js";
 
 import {
     onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+} from "/src/http/auth.js";
 
 import {
     collection,
@@ -14,7 +14,7 @@ import {
     onSnapshot,
     doc,
     getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 const STORAGE_KEY = "shownNotifications";
 const DEFAULT_PFP = "./public/img/default.jpg";

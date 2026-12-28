@@ -8,7 +8,7 @@ import {
     getDocs,
     writeBatch,
     deleteDoc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 const ATTENDANCE_LISTS = ["going", "maybe"];
 

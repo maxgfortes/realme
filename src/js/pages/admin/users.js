@@ -1,5 +1,5 @@
 import { db } from "/src/config/config.js";
-import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { collection, onSnapshot } from "/src/http/firestore.js";
 import { api, can, session, ROLE_LABEL } from "./api.js";
 import { getPerson, forgetPerson, fullName } from "./people.js";
 import { $, esc, num, toast, toDate, fmtDate, fmtAgo, confirmAction, emptyState, errorState, DEFAULT_PFP } from "./ui.js";

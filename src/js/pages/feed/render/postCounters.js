@@ -5,7 +5,7 @@ import { updateLikeIcon } from "./likePost.js";
 import {
     collection,
     onSnapshot
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 import { renderLikersFooter, getLikersName } from "./postFooter.js";
 import { renderCommentsPreview } from "./commentsPreview.js";

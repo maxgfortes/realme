@@ -1,6 +1,6 @@
 import { t } from "/src/i18n/i18n.js";
 import { auth } from "/src/config/config.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { onAuthStateChanged } from "/src/http/auth.js";
 import { openCreationModal } from "/src/js/pages/feed/postCreation/open-creation-modal.js";
 import { finish, hasPost, isFinished, loadProgress } from "./state.js";
 

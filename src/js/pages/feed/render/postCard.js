@@ -2,7 +2,7 @@ import { timeAgo } from "/src/i18n/time.js";
 import { t, getLocale } from "/src/i18n/i18n.js";
 import { db } from "../../../../config/config.js";
 
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { doc, getDoc } from "/src/http/firestore.js";
 
 import "./deletePost.js";
 import "./openComments.js";

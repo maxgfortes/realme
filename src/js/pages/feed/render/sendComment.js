@@ -9,7 +9,7 @@ import {
     collection,
     addDoc,
     serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 export const MAX_COMMENT_DEPTH = 3;
 

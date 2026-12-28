@@ -3,11 +3,11 @@ import { db, auth } from "/src/config/config.js";
 import {
   collection, query, where, orderBy, limit,
   getDocs, getDoc, doc, deleteDoc, Timestamp, onSnapshot
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 import { getActivitiesSeenAt, markActivitiesSeen } from "/src/shared/activityDot.js";
 import {
   onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+} from "/src/http/auth.js";
 
 
 function esperarAuth() {

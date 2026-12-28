@@ -2,8 +2,8 @@ import { auth, db } from "/src/config/config.js";
 import { createSignal, countByGroup } from "/src/shared/createSignal.js";
 import {
     collection, query, where, orderBy, limit, onSnapshot, Timestamp
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+} from "/src/http/firestore.js";
+import { onAuthStateChanged } from "/src/http/auth.js";
 
 const CACHE_KEY = "hasNewActivity";
 const SEEN_PREFIX = "realme.activitiesSeenAt.";

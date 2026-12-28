@@ -1,6 +1,6 @@
 import { auth } from "/src/config/config.js";
 import { rtdb } from "/src/config/realtime.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { onAuthStateChanged } from "/src/http/auth.js";
 import {
   ref,
   push,
@@ -9,7 +9,7 @@ import {
   onValue,
   onDisconnect,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+} from "/src/http/database.js";
 
 const STYLE_HREF = "/src/styles/shared/presence.css";
 const ATTRIBUTE = "data-presence-uid";

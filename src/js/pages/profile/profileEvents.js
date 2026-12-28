@@ -10,7 +10,7 @@ import {
   getDoc,
   deleteDoc,
   doc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 import { addTab, removeTab } from "./profileTabs.js";
 import { EVENT_ICON_SVG, eventCardHTML, loadEventGoing } from "./eventCard.js";
