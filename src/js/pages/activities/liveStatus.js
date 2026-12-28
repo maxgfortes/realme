@@ -1,9 +1,10 @@
+import { getPerson } from "/src/shared/people.js";
 import { t } from "/src/i18n/i18n.js";
 import { timeAgo } from "/src/i18n/time.js";
 import { getYoutubeSong, youtubeId } from "/src/shared/youtubeSong.js";
 import { auth, db } from "/src/config/config.js";
-import { collection, doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { collection, doc, onSnapshot } from "/src/http/firestore.js";
+import { onAuthStateChanged } from "/src/http/auth.js";
 
 const STALE_AFTER_MS = 3 * 60 * 1000;
 const PSN_STALE_AFTER_MS = 15 * 60 * 1000;
@@ -110,17 +111,11 @@ function saveProfile(uid, profile) {
 
 function getProfile(uid) {
     if (!profiles.has(uid)) {
-        profiles.set(uid, Promise.all([
-            getDoc(doc(db, "users", uid)).catch(() => null),
-            getDoc(doc(db, "users", uid, "user-infos", "user-media")).catch(() => null)
-        ]).then(([userSnap, mediaSnap]) => {
-            const data = userSnap?.exists() ? userSnap.data() : {};
-            const media = mediaSnap?.exists() ? mediaSnap.data() : {};
-
+        profiles.set(uid, getPerson(uid).catch(() => null).then(person => {
             const profile = {
-                name: [data.name, data.surname].filter(Boolean).join(" ") || data.username || t("common.user"),
-                photo: media.userphoto || media.pfp || DEFAULT_PFP,
-                song: typeof media.musicTheme === "string" ? media.musicTheme : ""
+                name: person?.fullName || person?.username || t("common.user"),
+                photo: person?.photo || person?.pfp || DEFAULT_PFP,
+                song: person?.song || ""
             };
 
             const previous = loadedProfiles.get(uid);

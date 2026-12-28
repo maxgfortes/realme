@@ -1,5 +1,5 @@
 import { t } from "/src/i18n/i18n.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
+import { getFunctions, httpsCallable } from "/src/http/functions.js";
 import { app, db } from "./firebase.js";
 import { doc, onSnapshot } from "./firestore.js";
 import { state } from "./state.js";

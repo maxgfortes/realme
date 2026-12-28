@@ -1,3 +1,4 @@
+import { getPerson } from "/src/shared/people.js";
 import { t } from "/src/i18n/i18n.js";
 import { db } from "../../../../config/config.js";
 import { postSegments } from "./postPath.js";
@@ -7,7 +8,7 @@ import {
     getDocs,
     getDoc,
     doc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 const likesMenuArea = document.getElementById("likesMenuArea");
 const likesMenuOverlay = document.getElementById("likesMenuOverlay");
@@ -30,7 +31,7 @@ async function getUser(uid) {
         return {
             name: t("common.user"),
             username: "",
-            photo: "/src/public/img/default.jpg"
+            photo: "/public/img/default.jpg"
         };
     }
 
@@ -40,51 +41,12 @@ async function getUser(uid) {
 
     const promise = (async () => {
         try {
-            const userSnapshot = await getDoc(
-                doc(db, "users", uid)
-            );
-
-            if (!userSnapshot.exists()) {
-                return {
-                    name: t("common.user"),
-                    username: "",
-                    photo: "/src/public/img/default.jpg"
-                };
-            }
-
-            const userData = userSnapshot.data();
-
-            const name = userData.name || "";
-            const surname = userData.surname || "";
-
-            const fullName =
-                `${name} ${surname}`.trim() || t("common.user");
-
-            const username =
-                userData.username || "";
-
-            const mediaSnapshot = await getDoc(
-                doc(
-                    db,
-                    "users",
-                    uid,
-                    "user-infos",
-                    "user-media"
-                )
-            );
-
-            let photo = "/src/public/img/default.jpg";
-
-            if (mediaSnapshot.exists()) {
-                photo =
-                    mediaSnapshot.data().userphoto ||
-                    photo;
-            }
+            const person = await getPerson(uid);
 
             return {
-                name: fullName,
-                username,
-                photo
+                name: person.fullName || t("common.user"),
+                username: person.username,
+                photo: person.photo || "/public/img/default.jpg"
             };
 
         } catch (error) {
@@ -97,7 +59,7 @@ async function getUser(uid) {
             return {
                 name: t("common.user"),
                 username: "",
-                photo: "/src/public/img/default.jpg"
+                photo: "/public/img/default.jpg"
             };
         }
     })();

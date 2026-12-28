@@ -1,9 +1,10 @@
+import { refreshPost } from "./postCounters.js";
 import { db, auth } from "../../../../config/config.js";
 import { postSegments } from "./postPath.js";
 import {
     doc,
     deleteDoc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 const swipeWidth = 90;
 let openedItem = null;
@@ -314,6 +315,8 @@ export function enableCommentSwipe(
                 await deleteDoc(
                     commentRef
                 );
+
+                refreshPost(postId);
 
                 const height =
                     item.offsetHeight;

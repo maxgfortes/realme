@@ -8,7 +8,7 @@ import {
     deleteDoc,
     onSnapshot,
     serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 import { getUserSummary } from "/src/shared/userSummary.js";
 
 const likeButton = document.getElementById("likeNoteBtn");

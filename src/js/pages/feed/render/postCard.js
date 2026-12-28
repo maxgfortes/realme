@@ -1,8 +1,9 @@
+import { getPerson } from "/src/shared/people.js";
 import { timeAgo } from "/src/i18n/time.js";
 import { t, getLocale } from "/src/i18n/i18n.js";
-import { db } from "../../../../config/config.js";
 
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+
 
 import "./deletePost.js";
 import "./openComments.js";
@@ -131,42 +132,19 @@ export function getCachedCreator(uid) {
 async function getCreator(creatorid) {
     const defaultCreator = {
         name: "Name Surname",
-        photo: "/src/public/img/default.jpg"
+        photo: "/public/img/default.jpg"
     };
 
     if (!creatorid) return defaultCreator;
 
     try {
-        const userRef = doc(db, "users", creatorid);
-        const userSnapshot = await getDoc(userRef);
+        const person = await getPerson(creatorid);
 
-        if (!userSnapshot.exists()) return defaultCreator;
-
-        const userData = userSnapshot.data();
-        const name = userData.name || "";
-        const surname = userData.surname || "";
-        const alias = `${name} ${surname}`.trim();
-
-        const mediaRef = doc(
-            db,
-            "users",
-            creatorid,
-            "user-infos",
-            "user-media"
-        );
-
-        const mediaSnapshot = await getDoc(mediaRef);
-
-        let photo = defaultCreator.photo;
-
-        if (mediaSnapshot.exists()) {
-            const mediaData = mediaSnapshot.data();
-            photo = mediaData.userphoto || defaultCreator.photo;
-        }
+        if (!person.found) return defaultCreator;
 
         return {
-            name: alias || t("common.user"),
-            photo,
+            name: person.fullName || t("common.user"),
+            photo: person.photo || defaultCreator.photo,
             found: true
         };
     } catch (error) {
@@ -178,15 +156,8 @@ export function getUserName(uid) {
     if (!userNameCache.has(uid)) {
         userNameCache.set(
             uid,
-            getDoc(doc(db, "users", uid))
-                .then(snap => {
-                    if (!snap.exists()) return t("common.user");
-
-                    const data = snap.data();
-                    const fullName = `${data.name || ""} ${data.surname || ""}`.trim();
-
-                    return fullName || t("common.user");
-                })
+            getPerson(uid)
+                .then(person => person.fullName || t("common.user"))
                 .catch(() => t("common.user"))
         );
     }
@@ -1346,9 +1317,6 @@ export function renderPost({ container, postId, content, imgs, creator, dateText
 }
 
 export async function hydratePost(postElement, postId) {
-    const liked = await hasLikedPost(postId);
-
-    updateLikeIcon(postElement, liked);
     trackListeners(postElement, listenPostCount(postId, postElement));
 }
 

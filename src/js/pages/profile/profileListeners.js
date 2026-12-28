@@ -1,3 +1,5 @@
+import { callCards } from "/src/http/cards.js";
+import { revive } from "./profileApi.js";
 import { db } from "./firebase.js";
 import { doc, collection, onSnapshot } from "./firestore.js";
 import { state, unsubscribers, stopListeners } from "./state.js";
@@ -101,15 +103,66 @@ export function applyServerProfile(profile) {
   if (!delivered.has(handleMoreInfos)) handleMoreInfos({ ...moreInfos, bio: profile.bio });
 }
 
+const REFRESH_MS = 45 * 1000;
+const HANDLERS = { "user-media": handleMedia, about: handleAbout, likes: handleLikes, "more-infos": handleMoreInfos, links: handleLinks };
+
+let shown = new Map();
+let watchedUid = null;
+
+function deliver(name, onData, data) {
+  const text = JSON.stringify(data);
+  if (shown.get(name) === text) return;
+
+  shown.set(name, text);
+  delivered.add(onData);
+
+  try {
+    onData(revive(data));
+    scheduleProfileCacheSave();
+  } catch (error) {
+    console.error(`[perfil] ${name}`, error);
+  }
+}
+
+export async function refreshProfile() {
+  const uid = watchedUid;
+  if (!uid) return;
+
+  const result = await callCards("profile", { uid });
+  if (watchedUid !== uid || !result.found) return;
+
+  deliver("user", handleUser, result.user);
+  Object.entries(HANDLERS).forEach(([name, onData]) => deliver(name, onData, result.infos[name] || {}));
+  updateStat("friends", result.friends);
+}
+
+function watchDirect(uid) {
+  watchDocument(doc(db, "users", uid), handleUser);
+  Object.entries(HANDLERS).forEach(([name, onData]) => watchDocument(infoDoc(uid, name), onData));
+  watchFriendsCount(uid);
+}
+
 export function watchProfile(uid) {
   stopListeners();
   delivered.clear();
+  shown = new Map();
+  watchedUid = uid;
 
-  watchDocument(doc(db, "users", uid), handleUser);
-  watchDocument(infoDoc(uid, "user-media"), handleMedia);
-  watchDocument(infoDoc(uid, "about"), handleAbout);
-  watchDocument(infoDoc(uid, "likes"), handleLikes);
-  watchDocument(infoDoc(uid, "more-infos"), handleMoreInfos);
-  watchDocument(infoDoc(uid, "links"), handleLinks);
-  watchFriendsCount(uid);
+  const update = () => {
+    if (!document.hidden) refreshProfile().catch(error => console.warn("[perfil] atualização adiada:", error.message));
+  };
+  const timer = setInterval(update, REFRESH_MS);
+  let stopped = false;
+
+  document.addEventListener("visibilitychange", update);
+  unsubscribers.push(() => {
+    stopped = true;
+    clearInterval(timer);
+    document.removeEventListener("visibilitychange", update);
+  });
+
+  refreshProfile().catch(error => {
+    console.warn("[perfil] leitura direta:", error.message);
+    if (!stopped && watchedUid === uid) watchDirect(uid);
+  });
 }

@@ -1,3 +1,4 @@
+import { getPerson } from "/src/shared/people.js";
 import { timeAgo } from "/src/i18n/time.js";
 import { t } from "/src/i18n/i18n.js";
 import { db, auth } from "../../../../config/config.js";
@@ -13,7 +14,7 @@ import {
     getDocs,
     writeBatch,
     increment
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 import { hashtagFragment } from "/src/shared/hashtags.js";
 import { createSticker } from "/src/shared/stickers/catalog.js";
@@ -60,19 +61,12 @@ function getUserData(uid) {
     if (!uid) return Promise.resolve(fallback);
 
     if (!userCache.has(uid)) {
-        userCache.set(uid, Promise.all([
-            getDoc(doc(db, "users", uid)).catch(() => null),
-            getDoc(doc(db, "users", uid, "user-infos", "user-media")).catch(() => null)
-        ]).then(([userSnap, mediaSnap]) => {
-            if (!userSnap?.exists()) return fallback;
-
-            const data = userSnap.data();
-            const media = mediaSnap?.exists() ? mediaSnap.data() : {};
-
-            return {
-                name: [data.name, data.surname].filter(Boolean).join(" ").trim() || data.username || t("common.user"),
-                photo: media.userphoto || DEFAULT_PFP
-            };
+        userCache.set(uid, getPerson(uid).then(person => person.found ? {
+            name: person.fullName || person.username || t("common.user"),
+            photo: person.photo || DEFAULT_PFP
+        } : fallback).catch(() => {
+            userCache.delete(uid);
+            return fallback;
         }));
     }
 

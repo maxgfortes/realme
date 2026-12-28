@@ -1,17 +1,9 @@
+import { getPerson } from "/src/shared/people.js";
 import { t } from "/src/i18n/i18n.js";
 import { db } from "../../../../config/config.js";
 import { postSegments } from "./postPath.js";
 
-import {
-    collection,
-    query,
-    orderBy,
-    limit,
-    getDocs,
-    getCountFromServer,
-    doc,
-    getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { collection, query, orderBy, limit, getDocs, getCountFromServer } from "/src/http/firestore.js";
 
 const likerNameCache = new Map();
 
@@ -24,21 +16,7 @@ export function getLikersName(uid) {
 }
 
 async function fetchLikerName(uid) {
-
-    const userRef = doc(db, "users", uid);
-
-    const userSnapshot = await getDoc(userRef);
-
-    if (!userSnapshot.exists()) {
-        return t("common.user");
-    }
-
-    const userData = userSnapshot.data();
-
-    const name = userData.name || "";
-    const surname = userData.surname || "";
-
-    return `${name} ${surname}`.trim();
+    return (await getPerson(uid)).fullName || t("common.user");
 }
 
 async function getPostLikers(postId) {

@@ -8,7 +8,7 @@ import {
     getDoc,
     doc,
     onSnapshot
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 const eventLayerBanner = document.getElementById("eventLayerBanner");
 const eventLayerTitle = document.getElementById("eventLayerTitle");

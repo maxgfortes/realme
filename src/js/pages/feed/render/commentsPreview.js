@@ -1,25 +1,20 @@
+import { getPerson } from "/src/shared/people.js";
 import { t } from "/src/i18n/i18n.js";
-import { db } from "../../../../config/config.js";
+
 
 import { hashtagFragment } from "/src/shared/hashtags.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
 
 const DEFAULT_PHOTO = "/public/img/default.jpg";
 
 const authorCache = new Map();
 
 async function fetchAuthor(uid) {
-    const [userSnap, mediaSnap] = await Promise.all([
-        getDoc(doc(db, "users", uid)),
-        getDoc(doc(db, "users", uid, "user-infos", "user-media"))
-    ]);
-
-    const data = userSnap.exists() ? userSnap.data() : {};
-    const media = mediaSnap.exists() ? mediaSnap.data() : {};
+    const person = await getPerson(uid);
 
     return {
-        name: `${data.name || ""} ${data.surname || ""}`.trim() || t("common.user"),
-        photo: media.userphoto || DEFAULT_PHOTO
+        name: person.fullName || t("common.user"),
+        photo: person.photo || DEFAULT_PHOTO
     };
 }
 

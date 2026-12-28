@@ -1,3 +1,4 @@
+import { getPerson } from "/src/shared/people.js";
 import { t } from "/src/i18n/i18n.js";
 import { db, auth } from "/src/config/config.js";
 
@@ -8,7 +9,7 @@ import {
   collection,
   writeBatch,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 const OPEN_EVENT = "realme:open-event";
 const GOING_CHANGED = "realme:event-going-changed";
@@ -91,19 +92,9 @@ function loadUser(uid) {
 
   const promise = (async () => {
     try {
-      const snap = await getDoc(doc(db, "users", uid));
-      const data = snap.exists() ? snap.data() : {};
-
-      const name =
-        [data.name, data.surname].filter(Boolean).join(" ").trim() ||
-        data.displayName || data.username || t("common.user");
-
-      let photo = data.userphoto || "";
-
-      if (!photo) {
-        const media = await getDoc(doc(db, "users", uid, "user-infos", "user-media"));
-        if (media.exists()) photo = media.data().userphoto || "";
-      }
+      const person = await getPerson(uid);
+      const name = person.fullName || person.alias || person.username || t("common.user");
+      const photo = person.photo || person.pfp;
 
       return { name, photo: safeUrl(photo) || DEFAULT_PHOTO };
     } catch {

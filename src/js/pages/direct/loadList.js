@@ -1,19 +1,12 @@
+import { getPerson } from "/src/shared/people.js";
 import { t } from "/src/i18n/i18n.js";
 import { auth, db } from "../../../config/config.js";
 
-import {
-    collection,
-    doc,
-    getDoc,
-    query,
-    where,
-    orderBy,
-    limit
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { collection, query, where, orderBy, limit } from "/src/http/firestore.js";
 
 import {
     onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+} from "/src/http/auth.js";
 
 import { renderUsers, renderGroup, groupAvatarHTML } from "./renderUsers.js";
 import { getUserSummary, peekUserSummary } from "/src/shared/userSummary.js";
@@ -212,43 +205,13 @@ async function fetchUserData(uid) {
     failedUsers.delete(uid);
 
     try {
-        const userRef = doc(db, "users", uid);
+        const person = await getPerson(uid);
 
-        const photoRef = doc(
-            db,
-            "users",
-            uid,
-            "user-infos",
-            "user-media"
-        );
-
-        const [userSnap, photoSnap] = await Promise.all([
-            getDoc(userRef),
-            getDoc(photoRef)
-        ]);
-
-        if (!userSnap.exists()) {
-            return null;
-        }
-
-        const data = userSnap.data();
-
-        const fullName =
-            `${data.name || ""} ${data.surname || ""}`.trim();
-
-        let userPfp = DEFAULT_PFP;
-
-        if (photoSnap.exists()) {
-            const photoData = photoSnap.data();
-
-            if (photoData.userphoto) {
-                userPfp = photoData.userphoto;
-            }
-        }
+        if (!person.found) return null;
 
         return {
-            fullName,
-            userPfp
+            fullName: person.fullName,
+            userPfp: person.photo || DEFAULT_PFP
         };
     } catch (error) {
         console.error(error);

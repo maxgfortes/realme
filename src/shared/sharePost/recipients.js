@@ -1,7 +1,7 @@
 import { auth, db } from "/src/config/config.js";
 import {
   collection, endAt, getDocs, limit, orderBy, query, startAt, where
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 import { getUserSummary } from "/src/shared/userSummary.js";
 
 const MAX_FRIENDS = 100;

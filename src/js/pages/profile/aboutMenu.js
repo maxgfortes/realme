@@ -1,3 +1,4 @@
+import { refreshProfile } from "./profileListeners.js";
 import { t } from "/src/i18n/i18n.js";
 import { db } from "./firebase.js";
 import { doc, setDoc } from "./firestore.js";
@@ -75,6 +76,7 @@ async function saveAbout() {
       setDoc(infoDoc("about"), pickFields(values, aboutDocFields), { merge: true }),
       setDoc(infoDoc("likes"), pickFields(values, likesDocFields), { merge: true }),
     ]), SAVE_LIMIT_MS);
+    await refreshProfile().catch(() => {});
 
     closeEditMode();
     showToast(t("profile.savedInfo"));

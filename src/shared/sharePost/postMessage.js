@@ -1,6 +1,6 @@
 import { t } from "/src/i18n/i18n.js";
 import { db } from "/src/config/config.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { doc, getDoc } from "/src/http/firestore.js";
 import { getUserSummary } from "/src/shared/userSummary.js";
 import { createPostThumb } from "/src/shared/postThumb.js";
 

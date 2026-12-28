@@ -1,12 +1,8 @@
+import { getPerson } from "/src/shared/people.js";
 import { t } from "/src/i18n/i18n.js";
 import { auth, db } from "../../../../config/config.js";
 
-import {
-    collection,
-    getDocs,
-    getDoc,
-    doc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { collection, getDocs } from "/src/http/firestore.js";
 
 import { setupBottomMenu, escapeHTML } from "./bottomMenu.js";
 
@@ -179,16 +175,13 @@ async function getProfile(uid, forceRefresh = false) {
 
     const request = (async () => {
         try {
-            const [userSnap, mediaSnap] = await Promise.all([
-                getDoc(doc(db, "users", uid)),
-                getDoc(doc(db, "users", uid, "user-infos", "user-media"))
-            ]);
+            const person = await getPerson(uid);
 
             if (auth.currentUser?.uid !== ownerUid) {
                 return null;
             }
 
-            if (!userSnap.exists()) {
+            if (!person.found) {
                 return writeCache(
                     key,
                     null,
@@ -197,16 +190,10 @@ async function getProfile(uid, forceRefresh = false) {
                 );
             }
 
-            const data = userSnap.data();
-
             const profile = {
                 uid,
-                name: `${data.name || ""} ${data.surname || ""}`.trim()
-                    || t("common.user"),
-                photo: (
-                    mediaSnap.exists() &&
-                    mediaSnap.data().userphoto
-                ) || DEFAULT_PFP
+                name: person.fullName || t("common.user"),
+                photo: person.photo || DEFAULT_PFP
             };
 
             return writeCache(

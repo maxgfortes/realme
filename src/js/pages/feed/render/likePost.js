@@ -7,9 +7,23 @@ import {
     setDoc,
     deleteDoc,
     serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 import "./dbClickLike.js";
+import { likedState, refreshPost, showLike } from "./postCounters.js";
+
+async function saveLike(postId, liked, write) {
+    const before = likedState(postId);
+    showLike(postId, liked);
+
+    try {
+        await write();
+        refreshPost(postId);
+    } catch (error) {
+        if (before !== undefined) showLike(postId, before);
+        throw error;
+    }
+}
 
 export function likePost(postId) {
 
@@ -26,9 +40,9 @@ export function likePost(postId) {
         userId
     );
 
-    return setDoc(likeRef, {
+    return saveLike(postId, true, () => setDoc(likeRef, {
         timestamp: serverTimestamp()
-    });
+    }));
 }
 
 export function unlikePost(postId) {
@@ -46,7 +60,7 @@ export function unlikePost(postId) {
         userId
     );
 
-    return deleteDoc(likeRef);
+    return saveLike(postId, false, () => deleteDoc(likeRef));
 }
 
 export async function hasLikedPost(postId) {
@@ -54,6 +68,10 @@ export async function hasLikedPost(postId) {
     const user = auth.currentUser;
 
     if (!user) return false;
+
+    const known = likedState(postId);
+
+    if (known !== undefined) return known;
 
     const userId = user.uid;
 

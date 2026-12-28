@@ -1,8 +1,7 @@
+import { getPerson } from "/src/shared/people.js";
 import { t } from "/src/i18n/i18n.js";
-import {
-    doc, collection, getDoc, setDoc, deleteDoc, onSnapshot, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { doc, collection, setDoc, deleteDoc, onSnapshot, serverTimestamp } from "/src/http/firestore.js";
+import { onAuthStateChanged } from "/src/http/auth.js";
 import { auth, db } from "../../../config/config.js";
 import { openNoteView } from "./noteView.js";
 import { watchOwnNoteLikes } from "./noteLikes.js";
@@ -271,17 +270,11 @@ async function loadFriendProfile(friendId, node) {
         let profile = friendProfileCache.get(friendId);
 
         if (!profile) {
-            const [userSnap, mediaSnap] = await Promise.all([
-                getDoc(doc(db, "users", friendId)),
-                getDoc(doc(db, "users", friendId, "user-infos", "user-media"))
-            ]);
-
-            const userData = userSnap.exists() ? userSnap.data() : {};
-            const mediaData = mediaSnap.exists() ? mediaSnap.data() : {};
+            const person = await getPerson(friendId);
 
             profile = {
-                name: [userData.name, userData.surname].filter(Boolean).join(" ") || t("common.user"),
-                photo: mediaData.userphoto || DEFAULT_PFP
+                name: person.fullName || t("common.user"),
+                photo: person.photo || DEFAULT_PFP
             };
 
             friendProfileCache.set(friendId, profile);

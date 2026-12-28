@@ -1,3 +1,4 @@
+import { refreshPost } from "./postCounters.js";
 import { t } from "/src/i18n/i18n.js";
 import { db, auth } from "../../../../config/config.js";
 import { postSegments } from "./postPath.js";
@@ -9,7 +10,7 @@ import {
     collection,
     addDoc,
     serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 export const MAX_COMMENT_DEPTH = 3;
 
@@ -158,6 +159,7 @@ async function sendComment(postId, content, sticker = "") {
     }
 
     await addDoc(collection(db, ...postSegments(postId), "coments"), data);
+    refreshPost(postId);
 }
 
 sendImgBtn?.addEventListener("click", async event => {

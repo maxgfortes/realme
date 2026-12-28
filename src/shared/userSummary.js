@@ -1,5 +1,6 @@
-import { db } from "/src/config/config.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getPerson } from "/src/shared/people.js";
+
+
 
 const STORE_KEY = "realme.userSummaries.v1";
 const TTL_MS = 20 * 60 * 1000;
@@ -42,22 +43,16 @@ export function peekUserSummary(uid) {
 }
 
 async function fetchSummary(uid) {
-    const [userSnap, mediaSnap] = await Promise.all([
-        getDoc(doc(db, "users", uid)),
-        getDoc(doc(db, "users", uid, "user-infos", "user-media")).catch(() => null)
-    ]);
-
-    const user = userSnap.exists() ? userSnap.data() : {};
-    const media = mediaSnap?.exists() ? mediaSnap.data() : {};
+    const person = await getPerson(uid);
 
     const summary = {
-        name: `${user.name || ""} ${user.surname || ""}`.trim() || user.username || "",
-        username: user.username || "",
-        photo: media.userphoto || media.pfp || DEFAULT_PHOTO,
+        name: person.fullName || person.username,
+        username: person.username,
+        photo: person.photo || person.pfp || DEFAULT_PHOTO,
         at: Date.now()
     };
 
-    if (userSnap.exists()) {
+    if (person.found) {
         store[uid] = summary;
         persist();
     }

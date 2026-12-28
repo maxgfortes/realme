@@ -41,6 +41,15 @@
   <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/public/img/splash/splash-1242x2208.png">
   <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/public/img/splash/splash-750x1334.png">
   <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/public/img/splash/splash-640x1136.png">
+  <link rel="modulepreload" href="/src/config/config.js">
+  <link rel="modulepreload" href="/src/http/app.js">
+  <link rel="modulepreload" href="/src/http/auth.js">
+  <link rel="modulepreload" href="/src/http/hosts.js">
+  <link rel="modulepreload" href="/src/http/idb.js">
+  <link rel="modulepreload" href="/src/http/firestore.js">
+  <link rel="modulepreload" href="/src/http/values.js">
+  <link rel="modulepreload" href="/src/http/watch.js">
+  <link rel="modulepreload" href="/src/http/channel.js">
 </head>
 <style>
 
@@ -340,7 +349,7 @@ body {
         getDocs,
         query,
         orderBy
-    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    } from "/src/http/firestore.js";
 
     import { db } from "./src/config/config.js";
 

@@ -1,7 +1,7 @@
 import {
     doc,
     onSnapshot
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 import { db, auth } from "../../../config/config.js";
 

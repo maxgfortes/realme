@@ -1,8 +1,8 @@
+import { getPerson } from "/src/shared/people.js";
 import { t } from "/src/i18n/i18n.js";
-import { collection, query, orderBy, startAt, endAt, getDocs, doc, getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { collection, query, orderBy, startAt, endAt, getDocs } from "/src/http/firestore.js";
 
-import { limit, where } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { limit, where } from "/src/http/firestore.js";
 import { db } from "../../../config/config.js";
 import { createPostThumb } from "/src/shared/postThumb.js";
 
@@ -289,25 +289,8 @@ async function renderRecentSearches() {
 }
 
 async function getUserPhoto(uid) {
-  try {
-    const photoRef = doc(
-      db,
-      "users",
-      uid,
-      "user-infos",
-      "user-media"
-    );
-
-    const snapshot = await getDoc(photoRef);
-
-    if (!snapshot.exists()) {
-      return DEFAULT_PHOTO;
-    }
-
-    return snapshot.data().userphoto || DEFAULT_PHOTO;
-  } catch {
-    return DEFAULT_PHOTO;
-  }
+  const person = await getPerson(uid).catch(() => null);
+  return person?.photo || DEFAULT_PHOTO;
 }
 
 function escapeHtml(value) {

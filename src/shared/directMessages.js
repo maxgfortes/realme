@@ -1,7 +1,7 @@
 import { auth, db } from "/src/config/config.js";
 import {
   addDoc, collection, doc, getDoc, serverTimestamp, setDoc, updateDoc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 export async function ensureChat(targetId) {
   const participants = [auth.currentUser.uid, targetId].sort();

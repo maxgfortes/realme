@@ -1,4 +1,4 @@
-import { doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { doc, updateDoc } from "/src/http/firestore.js";
 import { db, auth } from "../../../config/config.js";
 
 let typingTimeout = null;

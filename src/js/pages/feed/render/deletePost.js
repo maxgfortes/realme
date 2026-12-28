@@ -8,7 +8,7 @@ import { announceVisibility, canArchive, isArchived, setArchived } from "/src/sh
 import {
     doc,
     deleteDoc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 let selectedPostId = null;
 let actionType = null;

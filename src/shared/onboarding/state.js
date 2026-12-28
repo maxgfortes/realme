@@ -1,7 +1,7 @@
 import { db } from "/src/config/config.js";
 import {
   collection, doc, getDoc, getDocs, limit, query, serverTimestamp, setDoc, where
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 const KEY = "realme.onboarding";
 const NEW_ACCOUNT_MS = 30 * 24 * 60 * 60 * 1000;
@@ -37,9 +37,14 @@ export function rememberTip(uid, id) {
 
 const seenRef = uid => doc(db, "users", uid, "seenMessages", "onboarding");
 
-export function finish(uid) {
+export async function finish(uid) {
   updateLocal(uid, { status: "done" });
-  return setDoc(seenRef(uid), { seenAt: serverTimestamp() }).catch(() => undefined);
+
+  try {
+    if (!(await getDoc(seenRef(uid))).exists()) await setDoc(seenRef(uid), { seenAt: serverTimestamp() });
+  } catch {
+    return;
+  }
 }
 
 async function hasAny(source) {

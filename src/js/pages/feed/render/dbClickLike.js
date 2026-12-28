@@ -44,7 +44,7 @@ function doubleClick(postId, content, event) {
         content._clickY = event.clientY;
 
         likeAnimation(content);
-        likePost(postId);
+        likePost(postId)?.catch(error => console.error("Erro ao curtir:", error));
         return;
     }
 

@@ -1,13 +1,14 @@
+import { getPerson } from "/src/shared/people.js";
 import { t, getLanguage, getLocale } from "/src/i18n/i18n.js";
 import { db, auth } from "/src/config/config.js";
 import {
   collection, query, where, orderBy, limit,
   getDocs, getDoc, doc, deleteDoc, Timestamp, onSnapshot
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 import { getActivitiesSeenAt, markActivitiesSeen } from "/src/shared/activityDot.js";
 import {
   onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+} from "/src/http/auth.js";
 
 
 function esperarAuth() {
@@ -110,13 +111,10 @@ async function fetchPhotoFromFirestore(uid) {
   }
 
   try {
-    const mediaSnap = await getDoc(doc(db, `users/${uid}/user-infos/user-media`));
-    if (mediaSnap.exists()) {
-      const url = mediaSnap.data().userphoto || DEFAULT_PHOTO;
-      salvarPhotoCacheLS(uid, url);
-      _photoCacheLS[uid] = { url, t: Date.now() };
-      return url;
-    }
+    const url = (await getPerson(uid)).photo || DEFAULT_PHOTO;
+    salvarPhotoCacheLS(uid, url);
+    _photoCacheLS[uid] = { url, t: Date.now() };
+    return url;
   } catch (_) {}
   return DEFAULT_PHOTO;
 }
@@ -152,13 +150,13 @@ async function resolveUser(uid) {
 
   try {
     const [snap, foto] = await Promise.all([
-      getDoc(doc(db, 'users', uid)),
+      getPerson(uid),
       fetchPhotoFromFirestore(uid)
     ]);
 
     const data = { username: uid, nome: uid, photo: foto, photoFetchedAt: Date.now() };
-    if (snap.exists()) {
-      const d = snap.data();
+    if (snap.found) {
+      const d = snap;
       data.username = d.username || uid;
       const nomeCompleto = [d.name, d.surname]
         .map(v => (typeof v === 'string' ? v.trim() : ''))
@@ -752,44 +750,10 @@ async function buscarDocsAtividades(uid) {
   return snaps.flatMap(snap => snap.docs);
 }
 
-const NOVOS_TTL_MS = 2 * 60 * 1000;
-let novosCache = { at: 0, items: [] };
-
-async function buscarNovosUsuarios(desde) {
-  if (Date.now() - novosCache.at < NOVOS_TTL_MS) return novosCache.items;
-
-  try {
-    const nuSnap = await getDocs(query(
-      collection(db, 'newusers'),
-      where('createat', '>=', desde),
-      orderBy('createat', 'desc'),
-      limit(30)
-    ));
-
-    novosCache = {
-      at: Date.now(),
-      items: nuSnap.docs.map(d => ({
-        activityId: `_newuser_${d.id}`,
-        type: 'new_user',
-        actorUid: d.id,
-        createdAt: d.data().createat,
-        visible: true
-      }))
-    };
-  } catch (e) {
-    console.warn('[activities-render] Erro ao varrer newusers:', e);
-  }
-
-  return novosCache.items;
-}
-
 async function fetchEMontarHtml(uid, docsPrecarregados = null) {
-  const duasSemanasAtras = Timestamp.fromMillis(Date.now() - UM_MES_MS);
-
-  const [docs, amigosSet, novos] = await Promise.all([
+  const [docs, amigosSet] = await Promise.all([
     docsPrecarregados ? Promise.resolve(docsPrecarregados) : buscarDocsAtividades(uid),
-    buscarAmigos(uid),
-    buscarNovosUsuarios(duasSemanasAtras)
+    buscarAmigos(uid)
   ]);
 
   const relevante = act => act.actorUid === uid || amigosSet.has(act.actorUid);
@@ -797,12 +761,6 @@ async function fetchEMontarHtml(uid, docsPrecarregados = null) {
   let atividades = docs
     .map(d => ({ activityId: d.id, ...d.data() }))
     .filter(relevante);
-
-  for (const novo of novos) {
-    if (!relevante(novo)) continue;
-    if (atividades.some(a => a.type === 'new_user' && a.actorUid === novo.actorUid)) continue;
-    atividades.push({ ...novo });
-  }
 
   const uids = new Set();
   atividades.forEach(act => {

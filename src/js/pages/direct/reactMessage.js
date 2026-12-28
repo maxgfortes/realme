@@ -4,7 +4,7 @@ import {
     doc,
     updateDoc,
     deleteField
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+} from "/src/http/firestore.js";
 
 export async function toggleHeartReaction(chatId, message) {
     if (!chatId || !message?.id || !auth.currentUser) {

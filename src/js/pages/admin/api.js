@@ -1,5 +1,5 @@
 import { app } from "/src/config/config.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-functions.js";
+import { getFunctions, httpsCallable } from "/src/http/functions.js";
 
 const functions = getFunctions(app, "us-central1");
 

@@ -1,20 +1,12 @@
+import { getPerson } from "/src/shared/people.js";
 import { t } from "/src/i18n/i18n.js";
 import { auth, db } from "../../config/config.js";
 
 import {
     onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+} from "/src/http/auth.js";
 
-import {
-    collection,
-    query,
-    where,
-    orderBy,
-    limit,
-    onSnapshot,
-    doc,
-    getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { collection, query, where, orderBy, limit, onSnapshot, doc } from "/src/http/firestore.js";
 
 const STORAGE_KEY = "shownNotifications";
 const DEFAULT_PFP = "./public/img/default.jpg";
@@ -54,26 +46,16 @@ async function getUser(uid) {
 
     if (userCache[uid]) return userCache[uid];
 
-    let data = {};
-    let media = {};
+    const person = await getPerson(uid).catch(error => {
+        console.error("Erro ao buscar usuário:", error);
+        return null;
+    });
 
-    try {
-        const [userSnap, mediaSnap] = await Promise.all([
-            getDoc(doc(db, "users", uid)),
-            getDoc(doc(db, "users", uid, "user-infos", "user-media"))
-        ]);
-
-        if (userSnap.exists()) data = userSnap.data();
-        if (mediaSnap.exists()) media = mediaSnap.data();
-    } catch (e) {
-        console.error("Erro ao buscar usuário:", e);
-    }
-
-    const fullName = `${data.name || ""} ${data.surname || ""}`.trim();
+    if (!person) return { name: t("common.user"), pfp: DEFAULT_PFP };
 
     userCache[uid] = {
-        name: fullName || t("common.user"),
-        pfp: media.userphoto || DEFAULT_PFP
+        name: person.fullName || t("common.user"),
+        pfp: person.photo || DEFAULT_PFP
     };
 
     return userCache[uid];
