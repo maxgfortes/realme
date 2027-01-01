@@ -1,3 +1,4 @@
+import "/src/shared/newYear.js";
 import "/src/config/authGuard.js";
 import "/src/shared/nav-pic.js";
 import "/src/shared/desktopAlert.js";

@@ -229,6 +229,7 @@ export default {
   "common.seu_amigo": "Seu amigo",
   "common.sobre": "Sobre",
   "common.sobrenome": "Sobrenome",
+  "newYear.wish": "Feliz ano novo",
   "common.user": "Usuário",
   "common.userLower": "usuário",
   "common.vou_ir": "Vou ir",

@@ -1,3 +1,4 @@
+import "/src/shared/newYear.js";
 import { getLocale } from "/src/i18n/i18n.js";
 
 const ENDPOINT = "https://us-central1-ifriendmatch.cloudfunctions.net/publicStats";

@@ -1,3 +1,4 @@
+import "/src/shared/newYear.js";
 import { t } from "/src/i18n/i18n.js";
 import { PROFILE_THEMES, isSelectableTheme } from "/src/shared/profileThemes.js";
 import { app, db, auth } from "/src/config/config.js";

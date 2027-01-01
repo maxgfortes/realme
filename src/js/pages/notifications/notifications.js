@@ -1,3 +1,4 @@
+import "/src/shared/newYear.js";
 import { t } from "/src/i18n/i18n.js";
 import { db, auth } from "../../../config/config.js";
 import "/src/config/authGuard.js";

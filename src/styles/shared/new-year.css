@@ -1,0 +1,70 @@
+.new-year-show {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  background: linear-gradient(rgba(3, 4, 11, 0.99), rgba(7, 7, 16, 0.98) 60%, rgba(20, 14, 16, 0.96));
+  opacity: 0;
+  user-select: none;
+  transition: opacity 900ms ease;
+}
+
+.new-year-show.visible {
+  opacity: 1;
+}
+
+.new-year-light,
+.new-year-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.new-year-wish {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0 24px;
+  color: #fff4dc;
+  font-family: -apple-system, var(--font-family-primary);
+  font-size: clamp(24px, 7vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-shadow: 0 0 28px rgba(255, 205, 120, 0.55);
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(14px);
+  transition: opacity 900ms ease, filter 900ms ease, transform 1100ms cubic-bezier(0.22, 0.75, 0.3, 1);
+}
+
+.new-year-wish.visible {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.new-year-show.still {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.new-year-number {
+  color: #ffd98a;
+  font-family: -apple-system, var(--font-family-primary);
+  font-size: clamp(96px, 30vw, 220px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.new-year-show.still .new-year-wish {
+  position: static;
+  filter: none;
+  transform: none;
+  transition: none;
+}

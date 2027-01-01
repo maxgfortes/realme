@@ -229,6 +229,7 @@ export default {
   "common.seu_amigo": "Ваш друг",
   "common.sobre": "О нас",
   "common.sobrenome": "Фамилия",
+  "newYear.wish": "С Новым годом",
   "common.user": "Пользователь",
   "common.userLower": "пользователь",
   "common.vou_ir": "Пойду",
